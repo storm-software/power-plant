@@ -107,7 +107,7 @@ export interface InterfaceExpressionProps {
 }
 
 export const InterfaceExpression = ensureTypeRefContext(
-  function InterfaceExpression(props: InterfaceExpressionProps) {
+  (props: InterfaceExpressionProps) => {
     const scope = useTSLexicalScope();
     const symbol = createSymbol(TSOutputSymbol, "", undefined, {
       transient: true,
@@ -232,7 +232,7 @@ export function InterfaceMember(props: InterfaceMemberProps) {
 }
 
 const BaseInterfaceDeclaration = ensureTypeRefContext(
-  function InterfaceDeclaration(props: InterfaceDeclarationProps) {
+  (props: InterfaceDeclarationProps) => {
     const ExprSlot = createSymbolSlot();
 
     const children = childrenArray(() => props.children);

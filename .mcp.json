@@ -1,1 +1,16 @@
-/nix/store/q1nq3rv1gf6771lnpv2nihrmyj08143p-mcp.json
+{
+  "mcpServers": {
+    "graphify": {
+      "args": [
+        "tool",
+        "run",
+        "--from",
+        "graphifyy[mcp]",
+        "graphify-mcp",
+        "/home/development/repos/power-plant/graphify-out/graph.json"
+      ],
+      "command": "uv",
+      "type": "stdio"
+    }
+  }
+}
