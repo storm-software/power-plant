@@ -29,7 +29,7 @@ export type CSharpFileProps = Omit<CSharpSourceFileProps, "headerComment"> &
  * A C# source file.
  *
  * @remarks
- * Render it inside the `Namespace` component to declare a file-scoped namespace. `using` directives are added automatically for referenced symbols.
+ * Render it inside the `Namespace` component to declare a file-scoped namespace. `using` directives are added automatically for referenced symbols. References to .NET types are imported from their namespace, for example `import { Generic } from "@alloy-js/csharp/global/System/Collections"`.
  *
  * @param props - The properties for the source file.
  * @returns The rendered source file component.
@@ -41,7 +41,9 @@ export function CSharpFile(props: CSharpFileProps) {
   ]);
 
   return (
-    <SourceFile {...rest} header={<CSharpFileHeader>{header}</CSharpFileHeader>}>
+    <SourceFile
+      {...rest}
+      header={<CSharpFileHeader>{header}</CSharpFileHeader>}>
       {children}
     </SourceFile>
   );

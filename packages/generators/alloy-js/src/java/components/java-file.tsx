@@ -16,11 +16,12 @@
 
  ------------------------------------------------------------------- */
 
-import type { Children, ComponentCreator } from "@alloy-js/core";
-import { Show, SourceFile as CoreSourceFile, splitProps } from "@alloy-js/core";
+import type { Children, ComponentCreator, SymbolCreator } from "@alloy-js/core";
+import { SourceFile as CoreSourceFile, Show, splitProps } from "@alloy-js/core";
 import type { SourceFileProps as JavaSourceFileProps } from "@alloy-js/java";
-import { SourceFile } from "@alloy-js/java";
+import { javaUtil, SourceFile } from "@alloy-js/java";
 import { SingleLineComment } from "../../core/components/single-line-comment";
+import { useExternals } from "../../core/helpers/externals";
 import type { ComponentProps } from "../../core/types/components";
 
 export type JavaFileProps = JavaSourceFileProps &
@@ -29,6 +30,11 @@ export type JavaFileProps = JavaSourceFileProps &
      * Content to render at the top of the file, above the `package` declaration.
      */
     header?: Children;
+
+    /**
+     * Libraries created with `createLibrary` that this file references. `javaUtil` is always available.
+     */
+    externals?: SymbolCreator[];
   };
 
 /**
@@ -41,7 +47,12 @@ export type JavaFileProps = JavaSourceFileProps &
  * @returns The rendered source file component.
  */
 export function JavaFile(props: JavaFileProps) {
-  const [{ header }, rest] = splitProps(props, ["header"]);
+  const [{ header, externals }, rest] = splitProps(props, [
+    "header",
+    "externals"
+  ]);
+
+  useExternals([javaUtil, ...(externals ?? [])]);
 
   // ponytail: upstream has no `header` prop, so its core `SourceFile` element is re-rendered with one. Pass `header` directly once `@alloy-js/java` supports it.
   const file = SourceFile(rest) as ComponentCreator<

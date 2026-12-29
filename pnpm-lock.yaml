@@ -641,25 +641,25 @@ importers:
         version: 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
       '@nx/eslint-plugin':
         specifier: 'catalog:'
-        version: 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-jsx-a11y@6.10.2(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+        version: 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint-plugin-jsx-a11y@6.10.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@nx/js':
         specifier: 'catalog:'
-        version: 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+        version: 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@nx/plugin':
         specifier: 'catalog:'
-        version: 24.2.1(@babel/traverse@7.29.20)(@nx/vitest@24.2.1(08465cc5affa86db4dbf9c80a0201965))(@swc/core@1.7.26)(@types/node@25.9.13)(@zkochan/js-yaml@0.0.7)(babel-plugin-macros@3.1.0)(eslint@10.17.0(jiti@2.7.0))(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+        version: 24.2.1(@babel/traverse@7.29.20)(@nx/vitest@24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8))(@swc/core@1.7.26)(@types/node@25.9.13)(@zkochan/js-yaml@0.0.7)(babel-plugin-macros@3.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@nx/vite':
         specifier: 'catalog:'
-        version: 24.2.1(08465cc5affa86db4dbf9c80a0201965)
+        version: 24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8)
       '@nx/vitest':
         specifier: 'catalog:'
-        version: 24.2.1(08465cc5affa86db4dbf9c80a0201965)
+        version: 24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8)
       '@nx/workspace':
         specifier: 'catalog:'
         version: 24.2.1(@swc/core@1.7.26)(typescript@6.0.3)
       '@powerlines/nx':
         specifier: 'catalog:'
-        version: 0.13.260(fd190b2b821e7c532c2c4e96a5ed6e3c)
+        version: 0.13.260(b7ec80a094c42aee241bf32f3c7654a0)
       '@powerlines/tsconfig':
         specifier: 'catalog:'
         version: 0.4.263(@storm-software/tsconfig@0.48.229)
@@ -677,19 +677,19 @@ importers:
         version: 0.46.230(cspell@10.7.0)
       '@storm-software/eslint':
         specifier: 'catalog:'
-        version: 0.170.199(0f5a9fd11b892dca3f64561fe7925635)
+        version: 0.170.199(84eabde93a38023b8fe90d7850f30a79)
       '@storm-software/eslint-plugin-pnpm':
         specifier: 'catalog:'
-        version: 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+        version: 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
       '@storm-software/eslint-plugin-tsdoc':
         specifier: 'catalog:'
-        version: 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+        version: 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
       '@storm-software/git-tools':
         specifier: 'catalog:'
-        version: 2.133.9(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(debug@4.4.3)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+        version: 2.133.9(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(debug@4.4.3)(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@storm-software/linting-tools':
         specifier: 'catalog:'
-        version: 1.134.94(@types/node@25.9.13)(typescript@6.0.3)
+        version: 1.134.94(@types/node@25.9.13)(supports-color@7.2.0)(typescript@6.0.3)
       '@storm-software/markdownlint':
         specifier: 'catalog:'
         version: 0.30.318
@@ -722,7 +722,7 @@ importers:
         version: 2.4.1
       eslint:
         specifier: 'catalog:'
-        version: 10.17.0(jiti@2.7.0)
+        version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       lefthook:
         specifier: 'catalog:'
         version: 1.13.6
@@ -888,7 +888,7 @@ importers:
         version: 0.3.65(zod@4.6.7)
       '@typescript/vfs':
         specifier: 'catalog:'
-        version: 1.6.6(typescript@6.0.3)
+        version: 1.6.6(supports-color@7.2.0)(typescript@6.0.3)
       '@valibot/to-json-schema':
         specifier: 'catalog:'
         version: 1.8.1(valibot@1.6.0(typescript@6.0.3))
@@ -934,7 +934,7 @@ importers:
     devDependencies:
       '@deepkit/type-compiler':
         specifier: 'catalog:'
-        version: 1.0.19(patch_hash=bd438188cbc12e606ed4d519c25ab921a833fbc2d92357ef8e32f91602e27874)(rollup@4.71.1)(typescript@6.0.3)
+        version: 1.0.19(patch_hash=bd438188cbc12e606ed4d519c25ab921a833fbc2d92357ef8e32f91602e27874)(rollup@4.71.1)(supports-color@7.2.0)(typescript@6.0.3)
       '@powerlines/plugin-tsdown':
         specifier: 'catalog:'
         version: 0.1.621(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(esbuild@0.28.2)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
@@ -1157,7 +1157,7 @@ importers:
     dependencies:
       '@asyncapi/generator':
         specifier: 'catalog:'
-        version: 3.3.0(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.7.26)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)
+        version: 3.3.0(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.7.26)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)(supports-color@7.2.0)
       '@asyncapi/generator-hooks':
         specifier: 'catalog:'
         version: 0.1.2
@@ -17208,7 +17208,7 @@ snapshots:
   '@asyncapi/generator-react-sdk@1.2.0(@types/babel__core@7.20.5)(encoding@0.1.13)':
     dependencies:
       '@asyncapi/parser': 3.6.6(encoding@0.1.13)
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/preset-env': 7.29.20(@babel/core@7.29.21)
       '@babel/preset-react': 7.29.17(@babel/core@7.29.21)
       '@rollup/plugin-babel': 5.3.1(@babel/core@7.29.21)(@types/babel__core@7.20.5)(rollup@2.80.0)
@@ -17222,7 +17222,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@asyncapi/generator@3.3.0(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.7.26)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)':
+  '@asyncapi/generator@3.3.0(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.7.26)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)(supports-color@7.2.0)':
     dependencies:
       '@asyncapi/generator-components': 0.9.4(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.7.26)(@types/babel__core@7.20.5)(encoding@0.1.13)
       '@asyncapi/generator-helpers': 1.2.0
@@ -17230,7 +17230,7 @@ snapshots:
       '@asyncapi/generator-react-sdk': 1.2.0(@types/babel__core@7.20.5)(encoding@0.1.13)
       '@asyncapi/multi-parser': 2.4.0(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(encoding@0.1.13)
       '@asyncapi/parser': 3.6.6(encoding@0.1.13)
-      '@npmcli/arborist': 9.9.4
+      '@npmcli/arborist': 9.9.4(supports-color@7.2.0)
       '@npmcli/config': 8.3.4
       ajv: 8.20.0
       commander: 6.2.1
@@ -17247,7 +17247,7 @@ snapshots:
       resolve-from: 5.0.0
       resolve-pkg: 2.0.0
       semver: 7.8.6
-      simple-git: 4.3.0
+      simple-git: 4.3.0(supports-color@7.2.0)
       ts-node: 10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -17413,26 +17413,6 @@ snapshots:
 
   '@babel/compat-data@8.1.7': {}
 
-  '@babel/core@7.29.21':
-    dependencies:
-      '@babel/code-frame': 7.29.20
-      '@babel/generator': 7.29.21
-      '@babel/helper-compilation-targets': 7.29.17
-      '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)
-      '@babel/helpers': 7.29.20
-      '@babel/parser': 7.29.21
-      '@babel/template': 7.29.17
-      '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.20
-      '@jridgewell/remapping': 2.3.5
-      convert-source-map: 2.0.0
-      debug: 4.4.3(supports-color@7.2.0)
-      gensync: 1.0.0-beta.2
-      json5: 2.2.3
-      semver: 6.3.2
-    transitivePeerDependencies:
-      - supports-color
-
   '@babel/core@7.29.21(supports-color@11.0.0)':
     dependencies:
       '@babel/code-frame': 7.29.20
@@ -17447,6 +17427,26 @@ snapshots:
       '@jridgewell/remapping': 2.3.5
       convert-source-map: 2.0.0
       debug: 4.4.3(supports-color@11.0.0)
+      gensync: 1.0.0-beta.2
+      json5: 2.2.3
+      semver: 6.3.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@babel/core@7.29.21(supports-color@7.2.0)':
+    dependencies:
+      '@babel/code-frame': 7.29.20
+      '@babel/generator': 7.29.21
+      '@babel/helper-compilation-targets': 7.29.17
+      '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)
+      '@babel/helpers': 7.29.20
+      '@babel/parser': 7.29.21
+      '@babel/template': 7.29.17
+      '@babel/traverse': 7.29.20
+      '@babel/types': 7.29.20
+      '@jridgewell/remapping': 2.3.5
+      convert-source-map: 2.0.0
+      debug: 4.4.3(supports-color@7.2.0)
       gensync: 1.0.0-beta.2
       json5: 2.2.3
       semver: 6.3.2
@@ -17525,7 +17525,7 @@ snapshots:
 
   '@babel/helper-create-class-features-plugin@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-member-expression-to-functions': 7.29.18
       '@babel/helper-optimise-call-expression': 7.29.17
@@ -17538,7 +17538,7 @@ snapshots:
 
   '@babel/helper-create-class-features-plugin@7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-member-expression-to-functions': 7.29.18(supports-color@11.0.0)
       '@babel/helper-optimise-call-expression': 7.29.17
@@ -17562,14 +17562,14 @@ snapshots:
 
   '@babel/helper-create-regexp-features-plugin@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       regexpu-core: 6.6.0
       semver: 6.3.2
 
   '@babel/helper-define-polyfill-provider@0.6.8(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       debug: 4.4.3(supports-color@7.2.0)
@@ -17580,7 +17580,7 @@ snapshots:
 
   '@babel/helper-define-polyfill-provider@0.6.8(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       debug: 4.4.3(supports-color@11.0.0)
@@ -17649,7 +17649,7 @@ snapshots:
 
   '@babel/helper-module-transforms@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-imports': 7.29.17
       '@babel/helper-validator-identifier': 7.29.20
       '@babel/traverse': 7.29.20
@@ -17658,7 +17658,7 @@ snapshots:
 
   '@babel/helper-module-transforms@7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-imports': 7.29.17(supports-color@11.0.0)
       '@babel/helper-validator-identifier': 7.29.20
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
@@ -17689,7 +17689,7 @@ snapshots:
 
   '@babel/helper-remap-async-to-generator@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-wrap-function': 7.29.18
       '@babel/traverse': 7.29.20
@@ -17698,7 +17698,7 @@ snapshots:
 
   '@babel/helper-remap-async-to-generator@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-wrap-function': 7.29.18(supports-color@11.0.0)
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
@@ -17707,7 +17707,7 @@ snapshots:
 
   '@babel/helper-replace-supers@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-member-expression-to-functions': 7.29.18
       '@babel/helper-optimise-call-expression': 7.29.17
       '@babel/traverse': 7.29.20
@@ -17716,7 +17716,7 @@ snapshots:
 
   '@babel/helper-replace-supers@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-member-expression-to-functions': 7.29.18(supports-color@11.0.0)
       '@babel/helper-optimise-call-expression': 7.29.17
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
@@ -17810,7 +17810,7 @@ snapshots:
 
   '@babel/plugin-bugfix-firefox-class-in-computed-class-key@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20
     transitivePeerDependencies:
@@ -17818,7 +17818,7 @@ snapshots:
 
   '@babel/plugin-bugfix-firefox-class-in-computed-class-key@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -17826,17 +17826,17 @@ snapshots:
 
   '@babel/plugin-bugfix-safari-class-field-initializer-scope@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-bugfix-safari-rest-destructuring-rhs-array@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
     transitivePeerDependencies:
@@ -17844,7 +17844,7 @@ snapshots:
 
   '@babel/plugin-bugfix-safari-rest-destructuring-rhs-array@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -17852,7 +17852,7 @@ snapshots:
 
   '@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
       '@babel/plugin-transform-optional-chaining': 7.29.17(@babel/core@7.29.21)
@@ -17861,7 +17861,7 @@ snapshots:
 
   '@babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17(supports-color@11.0.0)
       '@babel/plugin-transform-optional-chaining': 7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)
@@ -17870,7 +17870,7 @@ snapshots:
 
   '@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20
     transitivePeerDependencies:
@@ -17878,7 +17878,7 @@ snapshots:
 
   '@babel/plugin-bugfix-v8-static-class-fields-redefine-readonly@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -17886,7 +17886,7 @@ snapshots:
 
   '@babel/plugin-proposal-decorators@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-syntax-decorators': 7.29.17(@babel/core@7.29.21)
@@ -17895,7 +17895,7 @@ snapshots:
 
   '@babel/plugin-proposal-decorators@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-syntax-decorators': 7.29.17(@babel/core@7.29.21)
@@ -17904,61 +17904,61 @@ snapshots:
 
   '@babel/plugin-proposal-private-property-in-object@7.21.0-placeholder-for-preset-env.2(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
 
   '@babel/plugin-syntax-async-generators@7.8.4(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-bigint@7.8.3(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-class-properties@7.12.13(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-class-static-block@7.14.5(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-decorators@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-import-assertions@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-import-attributes@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-import-attributes@7.29.7(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-import-meta@7.10.4(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-json-strings@7.8.3(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-jsx@7.29.17(@babel/core@8.1.9)':
@@ -17968,47 +17968,47 @@ snapshots:
 
   '@babel/plugin-syntax-logical-assignment-operators@7.10.4(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-nullish-coalescing-operator@7.8.3(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-numeric-separator@7.10.4(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-object-rest-spread@7.8.3(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-optional-catch-binding@7.8.3(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-optional-chaining@7.8.3(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-private-property-in-object@7.14.5(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-top-level-await@7.14.5(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-syntax-typescript@8.1.5(@babel/core@8.1.9)':
@@ -18018,18 +18018,18 @@ snapshots:
 
   '@babel/plugin-syntax-unicode-sets-regex@7.18.6(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-arrow-functions@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-async-generator-functions@7.29.18(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-remap-async-to-generator': 7.29.17(@babel/core@7.29.21)
       '@babel/traverse': 7.29.20
@@ -18038,7 +18038,7 @@ snapshots:
 
   '@babel/plugin-transform-async-generator-functions@7.29.18(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-remap-async-to-generator': 7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
@@ -18047,7 +18047,7 @@ snapshots:
 
   '@babel/plugin-transform-async-to-generator@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-imports': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-remap-async-to-generator': 7.29.17(@babel/core@7.29.21)
@@ -18056,7 +18056,7 @@ snapshots:
 
   '@babel/plugin-transform-async-to-generator@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-imports': 7.29.17(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-remap-async-to-generator': 7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)
@@ -18065,17 +18065,17 @@ snapshots:
 
   '@babel/plugin-transform-block-scoped-functions@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-block-scoping@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-class-properties@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18083,7 +18083,7 @@ snapshots:
 
   '@babel/plugin-transform-class-properties@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18091,7 +18091,7 @@ snapshots:
 
   '@babel/plugin-transform-class-static-block@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18099,7 +18099,7 @@ snapshots:
 
   '@babel/plugin-transform-class-static-block@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18107,7 +18107,7 @@ snapshots:
 
   '@babel/plugin-transform-classes@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-globals': 7.29.17
@@ -18119,7 +18119,7 @@ snapshots:
 
   '@babel/plugin-transform-classes@7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-globals': 7.29.17
@@ -18131,13 +18131,13 @@ snapshots:
 
   '@babel/plugin-transform-computed-properties@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/template': 7.29.17
 
   '@babel/plugin-transform-destructuring@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20
     transitivePeerDependencies:
@@ -18145,7 +18145,7 @@ snapshots:
 
   '@babel/plugin-transform-destructuring@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -18153,29 +18153,29 @@ snapshots:
 
   '@babel/plugin-transform-dotall-regex@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-duplicate-keys@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-duplicate-named-capturing-groups-regex@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-dynamic-import@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-explicit-resource-management@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-transform-destructuring': 7.29.17(@babel/core@7.29.21)
     transitivePeerDependencies:
@@ -18183,7 +18183,7 @@ snapshots:
 
   '@babel/plugin-transform-explicit-resource-management@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-transform-destructuring': 7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -18191,17 +18191,17 @@ snapshots:
 
   '@babel/plugin-transform-exponentiation-operator@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-export-namespace-from@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-for-of@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
     transitivePeerDependencies:
@@ -18209,7 +18209,7 @@ snapshots:
 
   '@babel/plugin-transform-for-of@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -18217,7 +18217,7 @@ snapshots:
 
   '@babel/plugin-transform-function-name@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20
@@ -18226,7 +18226,7 @@ snapshots:
 
   '@babel/plugin-transform-function-name@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
@@ -18241,27 +18241,27 @@ snapshots:
 
   '@babel/plugin-transform-json-strings@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-literals@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-logical-assignment-operators@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-member-expression-literals@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-modules-amd@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18269,7 +18269,7 @@ snapshots:
 
   '@babel/plugin-transform-modules-amd@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18277,7 +18277,7 @@ snapshots:
 
   '@babel/plugin-transform-modules-commonjs@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18285,7 +18285,7 @@ snapshots:
 
   '@babel/plugin-transform-modules-commonjs@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18299,7 +18299,7 @@ snapshots:
 
   '@babel/plugin-transform-modules-systemjs@7.29.18(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-identifier': 7.29.20
@@ -18309,7 +18309,7 @@ snapshots:
 
   '@babel/plugin-transform-modules-systemjs@7.29.18(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-identifier': 7.29.20
@@ -18319,7 +18319,7 @@ snapshots:
 
   '@babel/plugin-transform-modules-umd@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18327,7 +18327,7 @@ snapshots:
 
   '@babel/plugin-transform-modules-umd@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18335,28 +18335,28 @@ snapshots:
 
   '@babel/plugin-transform-named-capturing-groups-regex@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-new-target@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-nullish-coalescing-operator@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-numeric-separator@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-object-rest-spread@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-transform-destructuring': 7.29.17(@babel/core@7.29.21)
@@ -18367,7 +18367,7 @@ snapshots:
 
   '@babel/plugin-transform-object-rest-spread@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-transform-destructuring': 7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)
@@ -18378,7 +18378,7 @@ snapshots:
 
   '@babel/plugin-transform-object-super@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-replace-supers': 7.29.17(@babel/core@7.29.21)
     transitivePeerDependencies:
@@ -18386,7 +18386,7 @@ snapshots:
 
   '@babel/plugin-transform-object-super@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-replace-supers': 7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -18394,12 +18394,12 @@ snapshots:
 
   '@babel/plugin-transform-optional-catch-binding@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-optional-chaining@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
     transitivePeerDependencies:
@@ -18407,7 +18407,7 @@ snapshots:
 
   '@babel/plugin-transform-optional-chaining@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -18415,12 +18415,12 @@ snapshots:
 
   '@babel/plugin-transform-parameters@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-private-methods@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18428,7 +18428,7 @@ snapshots:
 
   '@babel/plugin-transform-private-methods@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
     transitivePeerDependencies:
@@ -18436,7 +18436,7 @@ snapshots:
 
   '@babel/plugin-transform-private-property-in-object@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
@@ -18445,7 +18445,7 @@ snapshots:
 
   '@babel/plugin-transform-private-property-in-object@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
@@ -18454,24 +18454,24 @@ snapshots:
 
   '@babel/plugin-transform-property-literals@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-react-display-name@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-react-jsx-development@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/plugin-transform-react-jsx': 7.29.17(@babel/core@7.29.21)
     transitivePeerDependencies:
       - supports-color
 
   '@babel/plugin-transform-react-jsx@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-module-imports': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
@@ -18482,13 +18482,13 @@ snapshots:
 
   '@babel/plugin-transform-react-pure-annotations@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-regenerator@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20
     transitivePeerDependencies:
@@ -18496,7 +18496,7 @@ snapshots:
 
   '@babel/plugin-transform-regenerator@7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -18504,18 +18504,18 @@ snapshots:
 
   '@babel/plugin-transform-regexp-modifiers@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-reserved-words@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-runtime@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-imports': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       babel-plugin-polyfill-corejs2: 0.4.17(@babel/core@7.29.21)
@@ -18527,7 +18527,7 @@ snapshots:
 
   '@babel/plugin-transform-runtime@7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-imports': 7.29.17(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
       babel-plugin-polyfill-corejs2: 0.4.17(@babel/core@7.29.21)(supports-color@11.0.0)
@@ -18539,12 +18539,12 @@ snapshots:
 
   '@babel/plugin-transform-shorthand-properties@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-spread@7.29.18(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
     transitivePeerDependencies:
@@ -18552,7 +18552,7 @@ snapshots:
 
   '@babel/plugin-transform-spread@7.29.18(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17(supports-color@11.0.0)
     transitivePeerDependencies:
@@ -18560,22 +18560,22 @@ snapshots:
 
   '@babel/plugin-transform-sticky-regex@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-template-literals@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-typeof-symbol@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-typescript@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
@@ -18586,7 +18586,7 @@ snapshots:
 
   '@babel/plugin-transform-typescript@7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-annotate-as-pure': 7.29.17
       '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)
       '@babel/helper-plugin-utils': 7.29.17
@@ -18606,31 +18606,31 @@ snapshots:
 
   '@babel/plugin-transform-unicode-escapes@7.29.20(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-unicode-property-regex@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-unicode-regex@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/plugin-transform-unicode-sets-regex@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-create-regexp-features-plugin': 7.29.20(@babel/core@7.29.21)
       '@babel/helper-plugin-utils': 7.29.17
 
   '@babel/preset-env@7.29.20(@babel/core@7.29.21)':
     dependencies:
       '@babel/compat-data': 7.29.17
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-option': 7.29.17
@@ -18707,7 +18707,7 @@ snapshots:
   '@babel/preset-env@7.29.20(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
       '@babel/compat-data': 7.29.17
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-option': 7.29.17
@@ -18783,14 +18783,14 @@ snapshots:
 
   '@babel/preset-modules@0.1.6-no-external-plugins(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/types': 7.29.20
       esutils: 2.0.3
 
   '@babel/preset-react@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-option': 7.29.17
       '@babel/plugin-transform-react-display-name': 7.29.17(@babel/core@7.29.21)
@@ -18802,7 +18802,7 @@ snapshots:
 
   '@babel/preset-typescript@7.29.17(@babel/core@7.29.21)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-option': 7.29.17
       '@babel/plugin-syntax-jsx': 7.29.17(@babel/core@7.29.21)
@@ -18813,7 +18813,7 @@ snapshots:
 
   '@babel/preset-typescript@7.29.17(@babel/core@7.29.21)(supports-color@11.0.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-validator-option': 7.29.17
       '@babel/plugin-syntax-jsx': 7.29.17(@babel/core@7.29.21)
@@ -19299,12 +19299,12 @@ snapshots:
       '@cspell/url': 8.19.4
       import-meta-resolve: 4.2.0
 
-  '@cspell/eslint-plugin@8.19.4(eslint@10.17.0(jiti@2.7.0))':
+  '@cspell/eslint-plugin@8.19.4(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
       '@cspell/cspell-types': 8.19.4
       '@cspell/url': 8.19.4
       cspell-lib: 8.19.4
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       synckit: 0.11.13
 
   '@cspell/filetypes@10.7.0':
@@ -19348,12 +19348,12 @@ snapshots:
 
   '@deepkit/core@1.1.0': {}
 
-  '@deepkit/type-compiler@1.0.19(patch_hash=bd438188cbc12e606ed4d519c25ab921a833fbc2d92357ef8e32f91602e27874)(rollup@4.71.1)(typescript@6.0.3)':
+  '@deepkit/type-compiler@1.0.19(patch_hash=bd438188cbc12e606ed4d519c25ab921a833fbc2d92357ef8e32f91602e27874)(rollup@4.71.1)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@deepkit/type-spec': 1.1.0
       '@marcj/ts-clone-node': 2.2.0(typescript@6.0.3)
       '@rollup/pluginutils': 5.6.1(rollup@4.71.1)
-      '@typescript/vfs': 1.5.0
+      '@typescript/vfs': 1.5.0(supports-color@7.2.0)
       get-tsconfig: 4.14.8
       lz-string: 1.5.0
       micromatch: 4.0.8
@@ -19639,31 +19639,31 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@eslint-community/eslint-utils@4.10.1(eslint@10.17.0(jiti@2.7.0))':
+  '@eslint-community/eslint-utils@4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-visitor-keys: 3.4.3
 
   '@eslint-community/regexpp@4.12.4': {}
 
-  '@eslint/compat@2.1.1(eslint@10.17.0(jiti@2.7.0))':
+  '@eslint/compat@2.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
       '@eslint/core': 1.2.1
     optionalDependencies:
-      eslint: 10.17.0(jiti@2.7.0)
-
-  '@eslint/config-array@0.23.7':
-    dependencies:
-      '@eslint/object-schema': 3.0.5
-      debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.20
-    transitivePeerDependencies:
-      - supports-color
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
   '@eslint/config-array@0.23.7(supports-color@11.0.0)':
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@11.0.0)
+      minimatch: 11.0.20
+    transitivePeerDependencies:
+      - supports-color
+
+  '@eslint/config-array@0.23.7(supports-color@7.2.0)':
+    dependencies:
+      '@eslint/object-schema': 3.0.5
+      debug: 4.4.3(supports-color@7.2.0)
       minimatch: 11.0.20
     transitivePeerDependencies:
       - supports-color
@@ -19888,7 +19888,7 @@ snapshots:
 
   '@graphql-tools/graphql-tag-pluck@8.3.41(graphql@17.1.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/parser': 7.29.21
       '@babel/traverse': 7.29.20
       '@babel/types': 7.29.20
@@ -20513,7 +20513,7 @@ snapshots:
 
   '@jest/transform@30.0.5':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@jest/types': 30.0.5
       '@jridgewell/trace-mapping': 0.3.31
       babel-plugin-istanbul: 7.0.1
@@ -20534,7 +20534,7 @@ snapshots:
 
   '@jest/transform@30.5.2':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@jest/types': 30.5.1
       '@jridgewell/trace-mapping': 0.3.31
       babel-plugin-istanbul: 8.0.0
@@ -20751,7 +20751,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kwsites/file-exists@1.1.1':
+  '@kwsites/file-exists@1.1.1(supports-color@7.2.0)':
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -20797,7 +20797,7 @@ snapshots:
       neverthrow: 2.7.1
       open: 7.4.2
       parse-git-config: 3.0.0
-      simple-git: 4.3.0
+      simple-git: 4.3.0(supports-color@7.2.0)
       slugify: 1.6.9
       yaml: 1.10.3
     transitivePeerDependencies:
@@ -21358,7 +21358,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@npmcli/arborist@9.9.4':
+  '@npmcli/arborist@9.9.4(supports-color@7.2.0)':
     dependencies:
       '@gar/promise-retry': 1.0.3
       '@isaacs/string-locale-compare': 1.1.0
@@ -21384,7 +21384,7 @@ snapshots:
       npm-package-arg: 13.0.2
       npm-pick-manifest: 11.0.3
       npm-registry-fetch: 19.1.1
-      pacote: 21.5.3
+      pacote: 21.5.3(supports-color@7.2.0)
       parse-conflict-json: 5.0.1
       proc-log: 6.1.0
       proggy: 4.0.0
@@ -21473,7 +21473,7 @@ snapshots:
     dependencies:
       cacache: 20.0.4
       json-parse-even-better-errors: 5.0.0
-      pacote: 21.5.3
+      pacote: 21.5.3(supports-color@7.2.0)
       proc-log: 6.1.0
       semver: 7.8.6
     transitivePeerDependencies:
@@ -21568,13 +21568,13 @@ snapshots:
       tslib: 2.9.1
       yargs-parser: 21.1.1
 
-  '@nx/eslint-plugin@23.1.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@11.0.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
+  '@nx/eslint-plugin@23.1.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@11.0.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
       '@nx/devkit': 23.1.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
       '@nx/js': 23.1.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@11.0.0)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@phenomnomnominal/tsquery': 6.2.0(typescript@6.0.3)
-      '@typescript-eslint/type-utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/type-utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       confusing-browser-globals: 1.0.11
       globals: 17.15.0
       jsonc-eslint-parser: 2.4.2
@@ -21582,8 +21582,8 @@ snapshots:
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0))
+      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@swc-node/register'
@@ -21597,22 +21597,22 @@ snapshots:
       - typescript
       - verdaccio
 
-  '@nx/eslint-plugin@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-jsx-a11y@6.10.2(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
+  '@nx/eslint-plugin@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint-plugin-jsx-a11y@6.10.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
-      '@typescript-eslint/utils': 8.73.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@typescript-eslint/utils': 8.73.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       confusing-browser-globals: 1.0.11
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       globals: 17.15.0
       jsonc-eslint-parser: 2.4.2
       picocolors: 1.1.1
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-jsx-a11y: 6.10.2(eslint@10.17.0(jiti@2.7.0))
+      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-jsx-a11y: 6.10.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@babel/traverse'
@@ -21624,11 +21624,11 @@ snapshots:
       - supports-color
       - verdaccio
 
-  '@nx/eslint@24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
+  '@nx/eslint@24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
-      eslint: 10.17.0(jiti@2.7.0)
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       semver: 7.8.6
       tslib: 2.9.1
       typescript: 6.0.3
@@ -21647,7 +21647,7 @@ snapshots:
   '@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       identity-obj-proxy: 3.0.0
       jest-config: 30.5.2(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))
       jest-resolve: 30.5.1
@@ -21676,7 +21676,7 @@ snapshots:
 
   '@nx/js@23.1.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@23.1.1(@swc/core@1.7.26))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/plugin-proposal-decorators': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-transform-class-properties': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-transform-class-static-block': 7.29.17(@babel/core@7.29.21)
@@ -21756,7 +21756,7 @@ snapshots:
 
   '@nx/js@23.1.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/plugin-proposal-decorators': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-transform-class-properties': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-transform-class-static-block': 7.29.17(@babel/core@7.29.21)
@@ -21794,9 +21794,9 @@ snapshots:
       - nx
       - supports-color
 
-  '@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
+  '@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/plugin-proposal-decorators': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-transform-class-properties': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-transform-class-static-block': 7.29.17(@babel/core@7.29.21)
@@ -21895,15 +21895,15 @@ snapshots:
   '@nx/nx-win32-x64-msvc@24.2.1':
     optional: true
 
-  '@nx/plugin@24.2.1(@babel/traverse@7.29.20)(@nx/vitest@24.2.1(08465cc5affa86db4dbf9c80a0201965))(@swc/core@1.7.26)(@types/node@25.9.13)(@zkochan/js-yaml@0.0.7)(babel-plugin-macros@3.1.0)(eslint@10.17.0(jiti@2.7.0))(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
+  '@nx/plugin@24.2.1(@babel/traverse@7.29.20)(@nx/vitest@24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8))(@swc/core@1.7.26)(@types/node@25.9.13)(@zkochan/js-yaml@0.0.7)(babel-plugin-macros@3.1.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/eslint': 24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/eslint': 24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@nx/jest': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       tslib: 2.9.1
     optionalDependencies:
-      '@nx/vitest': 24.2.1(08465cc5affa86db4dbf9c80a0201965)
+      '@nx/vitest': 24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8)
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@swc-node/register'
@@ -21922,11 +21922,11 @@ snapshots:
       - typescript
       - verdaccio
 
-  '@nx/vite@24.2.1(08465cc5affa86db4dbf9c80a0201965)':
+  '@nx/vite@24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8)':
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
-      '@nx/vitest': 24.2.1(08465cc5affa86db4dbf9c80a0201965)
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/vitest': 24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8)
       ajv: 8.20.0
       picomatch: 4.0.7
       semver: 7.8.6
@@ -21945,14 +21945,14 @@ snapshots:
       - verdaccio
       - vitest
 
-  '@nx/vitest@24.2.1(08465cc5affa86db4dbf9c80a0201965)':
+  '@nx/vitest@24.2.1(8c211d1ef7d45073a60e8bc14bbe8aa8)':
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       semver: 7.8.6
       tslib: 2.9.1
     optionalDependencies:
-      '@nx/eslint': 24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/eslint': 24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       typescript: 6.0.3
       vite: 8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       vitest: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.9.13)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -22635,10 +22635,10 @@ snapshots:
       - webpack
       - zod
 
-  '@powerlines/nx@0.13.260(fd190b2b821e7c532c2c4e96a5ed6e3c)':
+  '@powerlines/nx@0.13.260(b7ec80a094c42aee241bf32f3c7654a0)':
     dependencies:
       '@nx/devkit': 23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@storm-software/build-tools': 0.158.323(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)
+      '@storm-software/build-tools': 0.158.323(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)
       '@storm-software/config': 1.138.99(zod@4.6.7)
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
       '@storm-software/workspace-tools': 1.297.35(@babel/traverse@7.29.20)(@napi-rs/cli@3.7.3(@emnapi/runtime@2.0.0-beta.3)(@types/node@25.9.13)(node-addon-api@7.1.1))(@storm-software/pnpm-tools@0.7.177(zod@4.6.7))(@swc/core@1.7.26)(@types/node@25.9.13)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
@@ -22652,7 +22652,7 @@ snapshots:
       defu: 6.1.7
       jiti: 2.7.0
       nx: 24.2.1(@swc/core@1.7.26)(typescript@6.0.3)
-      powerlines: 0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
+      powerlines: 0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@emnapi/core'
@@ -22836,15 +22836,15 @@ snapshots:
     dependencies:
       '@storm-software/tsdoc': 0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13))
 
-  ? '@powerlines/unplugin@0.0.187(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(esbuild@0.28.2)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)'
-  : dependencies:
+  '@powerlines/unplugin@0.0.187(35f35b52452ae1d5f50ecc98a65b4661)':
+    dependencies:
       '@farmfe/cli': 1.0.5
       '@powerlines/core': 0.48.139(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(esbuild@0.28.2)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
       '@rollup/plugin-alias': 6.1.0(rollup@4.71.1)
       '@rollup/plugin-inject': 5.1.0(rollup@4.71.1)
       '@rollup/plugin-node-resolve': 16.1.0(rollup@4.71.1)
       '@rollup/plugin-replace': 6.1.0(rollup@4.71.1)
-      '@storm-software/build-tools': 0.158.323(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)
+      '@storm-software/build-tools': 0.158.323(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)
       '@stryke/convert': 0.7.49
       '@stryke/env': 0.20.137(zod@4.6.7)
       '@stryke/fs': 0.33.120(zod@4.6.7)
@@ -23263,7 +23263,7 @@ snapshots:
 
   '@rollup/plugin-babel@5.3.1(@babel/core@7.29.21)(@types/babel__core@7.20.5)(rollup@2.80.0)':
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-module-imports': 7.29.17
       '@rollup/pluginutils': 3.1.0(rollup@2.80.0)
       rollup: 2.80.0
@@ -23464,10 +23464,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@sigstore/tuf@4.0.2':
+  '@sigstore/tuf@4.0.2(supports-color@7.2.0)':
     dependencies:
       '@sigstore/protobuf-specs': 0.5.2
-      tuf-js: 4.1.0
+      tuf-js: 4.1.0(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -23676,10 +23676,10 @@ snapshots:
       '@stoplight/yaml-ast-parser': 0.0.50
       tslib: 2.9.1
 
-  '@storm-software/build-tools@0.158.323(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)':
+  '@storm-software/build-tools@0.158.323(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)':
     dependencies:
       '@nx/devkit': 23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@storm-software/config': 1.138.99(zod@4.6.7)
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
       '@swc/core': 1.7.26
@@ -23697,7 +23697,7 @@ snapshots:
   '@storm-software/build-tools@0.158.323(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)':
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))
-      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/js': 24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@storm-software/config': 1.138.99(zod@4.6.7)
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
       '@swc/core': 1.7.26
@@ -23736,25 +23736,25 @@ snapshots:
     dependencies:
       cspell: 10.7.0
 
-  '@storm-software/eslint-plugin-banner@0.0.128(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@storm-software/eslint-plugin-banner@0.0.128(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@storm-software/package-constants': 0.1.175
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       defu: 6.1.7
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
       - typescript
 
-  '@storm-software/eslint-plugin-pnpm@0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@storm-software/eslint-plugin-pnpm@0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)':
     dependencies:
       '@eslint/core': 1.2.1
       '@storm-software/package-constants': 0.1.175
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
       defu: 6.1.7
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       fdir: 6.5.0(picomatch@4.0.7)
       find-up-simple: 1.0.1
       jsonc-eslint-parser: 2.4.2
@@ -23772,15 +23772,15 @@ snapshots:
       - tsrs
       - typescript
 
-  '@storm-software/eslint-plugin-tsdoc@0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@storm-software/eslint-plugin-tsdoc@0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@microsoft/tsdoc': 0.16.0
       '@microsoft/tsdoc-config': 0.18.3
       '@storm-software/package-constants': 0.1.175
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       defu: 6.1.7
       es-errors: 1.3.0
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       fast-deep-equal: 3.1.3
       function-bind: 1.1.2
       hasown: 2.0.4
@@ -23798,15 +23798,15 @@ snapshots:
       - tsrs
       - typescript
 
-  '@storm-software/eslint-plugin-tsdoc@0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@storm-software/eslint-plugin-tsdoc@0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)':
     dependencies:
       '@microsoft/tsdoc': 0.16.0
       '@microsoft/tsdoc-config': 0.18.3
       '@storm-software/package-constants': 0.1.175
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
       defu: 6.1.7
       es-errors: 1.3.0
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       fast-deep-equal: 3.1.3
       function-bind: 1.1.2
       hasown: 2.0.4
@@ -23824,54 +23824,54 @@ snapshots:
       - tsrs
       - typescript
 
-  '@storm-software/eslint@0.170.199(0f5a9fd11b892dca3f64561fe7925635)':
+  '@storm-software/eslint@0.170.199(84eabde93a38023b8fe90d7850f30a79)':
     dependencies:
       '@antfu/install-pkg': 1.1.0
       '@clack/prompts': 0.10.1
-      '@cspell/eslint-plugin': 8.19.4(eslint@10.17.0(jiti@2.7.0))
+      '@cspell/eslint-plugin': 8.19.4(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint/eslintrc': 3.3.7(supports-color@11.0.0)
       '@eslint/markdown': 6.6.0(supports-color@11.0.0)
-      '@nx/eslint': 24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
-      '@nx/eslint-plugin': 23.1.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@11.0.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/eslint': 24.2.1(@babel/traverse@7.29.20)(@nx/jest@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(jest@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@swc/core@1.7.26)(@zkochan/js-yaml@0.0.7)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
+      '@nx/eslint-plugin': 23.1.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@11.0.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))
       '@prettier/plugin-xml': 3.4.1(prettier@3.10.3)
       '@storm-software/config': 1.138.99(zod@4.6.7)
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
-      '@storm-software/eslint-plugin-banner': 0.0.128(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      '@storm-software/eslint-plugin-tsdoc': 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@storm-software/eslint-plugin-banner': 0.0.128(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@storm-software/eslint-plugin-tsdoc': 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       '@storm-software/package-constants': 0.1.175
-      '@stylistic/eslint-plugin': 4.4.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)(vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.9.13)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
+      '@stylistic/eslint-plugin': 4.4.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)(vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.9.13)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
       ajv: 6.15.0
       chalk: 4.1.2
       cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       defu: 6.1.7
       eslint: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
-      eslint-config-flat-gitignore: 2.4.0(eslint@10.17.0(jiti@2.7.0))
-      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0))
+      eslint-config-flat-gitignore: 2.4.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-flat-config-utils: 2.1.4
-      eslint-import-context: 0.2.2(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(unrs-resolver@1.13.0)
-      eslint-merge-processors: 2.0.0(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-jsdoc: 50.8.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)
+      eslint-import-context: 0.2.2(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(unrs-resolver@1.13.0)
+      eslint-merge-processors: 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-jsdoc: 50.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)
       eslint-plugin-json: 4.0.1
-      eslint-plugin-jsonc: 2.21.1(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-jsx-a11y: 6.10.2(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-markdown: 5.1.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)
-      eslint-plugin-markdownlint: 0.10.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)
-      eslint-plugin-n: 17.24.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-jsonc: 2.21.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-jsx-a11y: 6.10.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-markdown: 5.1.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)
+      eslint-plugin-markdownlint: 0.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)
+      eslint-plugin-n: 17.24.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
       eslint-plugin-no-only-tests: 3.4.0
-      eslint-plugin-no-secrets: 2.3.3(eslint@10.17.0(jiti@2.7.0))
+      eslint-plugin-no-secrets: 2.3.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-paths: 1.1.0
-      eslint-plugin-perfectionist: 4.15.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      eslint-plugin-prettier: 5.5.7(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3)
-      eslint-plugin-regexp: 2.10.0(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-toml: 0.12.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)
-      eslint-plugin-unicorn: 57.0.0(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-unused-imports: 4.4.1(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-yml: 1.19.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)
+      eslint-plugin-perfectionist: 4.15.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      eslint-plugin-prettier: 5.5.7(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.3)
+      eslint-plugin-regexp: 2.10.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-toml: 0.12.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)
+      eslint-plugin-unicorn: 57.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-unused-imports: 4.4.1(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-yml: 1.19.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)
       fdir: 6.5.0(picomatch@4.0.7)
       find-up-simple: 1.0.1
       globals: 16.5.0
@@ -23885,7 +23885,7 @@ snapshots:
       yaml-eslint-parser: 1.3.2
       zod-validation-error: 5.0.1(zod@4.6.7)
     optionalDependencies:
-      '@storm-software/eslint-plugin-pnpm': 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@storm-software/eslint-plugin-pnpm': 0.0.126(@storm-software/tsdoc@0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
       '@storm-software/tsdoc': 0.13.315(@microsoft/api-extractor@7.61.2(@types/node@25.9.13))
       zod: 4.6.7
     transitivePeerDependencies:
@@ -23907,7 +23907,7 @@ snapshots:
       - verdaccio
       - vitest
 
-  '@storm-software/git-tools@2.133.9(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(debug@4.4.3)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
+  '@storm-software/git-tools@2.133.9(@babel/traverse@7.29.20)(@swc/core@1.7.26)(@types/node@25.9.13)(debug@4.4.3)(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0))':
     dependencies:
       '@commitlint/ensure': 19.8.1
       '@commitlint/rules': 19.8.1
@@ -23918,7 +23918,7 @@ snapshots:
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
       '@storm-software/package-constants': 0.1.175
       '@textlint/ast-node-types': 14.8.4
-      '@textlint/markdown-to-ast': 14.8.4
+      '@textlint/markdown-to-ast': 14.8.4(supports-color@7.2.0)
       anchor-markdown-header: 0.7.0
       any-shell-escape: 0.1.1
       axios: 1.8.2(debug@4.4.3)
@@ -23936,7 +23936,7 @@ snapshots:
       prettier-plugin-organize-imports: 4.3.0(prettier@3.10.3)(typescript@6.0.3)
       prettier-plugin-sh: 0.15.0(prettier@3.10.3)
       semver: 7.8.6
-      simple-git: 4.3.0
+      simple-git: 4.3.0(supports-color@7.2.0)
       tsconfig-paths: 4.2.0
       underscore: 1.13.8
       update-section: 0.3.3
@@ -23956,10 +23956,10 @@ snapshots:
       - verdaccio
       - vue-tsc
 
-  '@storm-software/linting-tools@1.134.94(@types/node@25.9.13)(typescript@6.0.3)':
+  '@storm-software/linting-tools@1.134.94(@types/node@25.9.13)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@manypkg/get-packages': 3.1.0
-      alex: 11.0.1
+      alex: 11.0.1(supports-color@7.2.0)
       check-dependency-version-consistency: 4.1.1
       commander: 12.1.0
       cspell: 10.7.0
@@ -23984,7 +23984,7 @@ snapshots:
       sembear: 0.7.0
       spawndamnit: 2.0.0
       unified: 11.0.5
-      unified-engine: 11.3.0
+      unified-engine: 11.3.0(supports-color@7.2.0)
       vfile-reporter: 8.1.1
     transitivePeerDependencies:
       - '@types/node'
@@ -24432,10 +24432,10 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
-  '@stylistic/eslint-plugin@4.4.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@stylistic/eslint-plugin@4.4.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      eslint: 10.17.0(jiti@2.7.0)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-visitor-keys: 4.2.1
       espree: 10.4.0
       estraverse: 5.3.0
@@ -24535,7 +24535,7 @@ snapshots:
 
   '@textlint/ast-node-types@14.8.4': {}
 
-  '@textlint/markdown-to-ast@14.8.4':
+  '@textlint/markdown-to-ast@14.8.4(supports-color@7.2.0)':
     dependencies:
       '@textlint/ast-node-types': 14.8.4
       debug: 4.4.3(supports-color@7.2.0)
@@ -24767,15 +24767,15 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
-      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.77.0
-      '@typescript-eslint/type-utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/type-utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.77.0
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       ignore: 7.0.18
       natural-compare: 1.4.0
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -24785,21 +24785,21 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.77.0
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/typescript-estree': 8.77.0(supports-color@11.0.0)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3(supports-color@11.0.0)
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
 
-  '@typescript-eslint/project-service@8.73.0(typescript@6.0.3)':
+  '@typescript-eslint/project-service@8.73.0(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/tsconfig-utils': 8.77.0(typescript@6.0.3)
       '@typescript-eslint/types': 8.77.0
@@ -24844,13 +24844,13 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  '@typescript-eslint/type-utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@typescript-eslint/type-utils@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/typescript-estree': 8.77.0(supports-color@11.0.0)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       debug: 4.4.3(supports-color@11.0.0)
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -24862,9 +24862,9 @@ snapshots:
 
   '@typescript-eslint/types@8.77.0': {}
 
-  '@typescript-eslint/typescript-estree@8.73.0(typescript@6.0.3)':
+  '@typescript-eslint/typescript-estree@8.73.0(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/project-service': 8.73.0(typescript@6.0.3)
+      '@typescript-eslint/project-service': 8.73.0(supports-color@7.2.0)(typescript@6.0.3)
       '@typescript-eslint/tsconfig-utils': 8.73.0(typescript@6.0.3)
       '@typescript-eslint/types': 8.73.0
       '@typescript-eslint/visitor-keys': 8.73.0
@@ -24907,38 +24907,38 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.73.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.73.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@typescript-eslint/scope-manager': 8.73.0
       '@typescript-eslint/types': 8.73.0
-      '@typescript-eslint/typescript-estree': 8.73.0(typescript@6.0.3)
-      eslint: 10.17.0(jiti@2.7.0)
+      '@typescript-eslint/typescript-estree': 8.73.0(supports-color@7.2.0)(typescript@6.0.3)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@typescript-eslint/scope-manager': 8.77.0
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/typescript-estree': 8.77.0(supports-color@11.0.0)(typescript@6.0.3)
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
       - tsrs
 
-  '@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@typescript-eslint/scope-manager': 8.77.0
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/typescript-estree': 8.77.0(typescript@6.0.3)
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
@@ -24986,13 +24986,13 @@ snapshots:
       '@typescript/native-preview-win32-arm64': 7.0.0-dev.20251218.3
       '@typescript/native-preview-win32-x64': 7.0.0-dev.20251218.3
 
-  '@typescript/vfs@1.5.0':
+  '@typescript/vfs@1.5.0(supports-color@7.2.0)':
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript/vfs@1.6.6(typescript@6.0.3)':
+  '@typescript/vfs@1.6.6(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
       typescript: 6.0.3
@@ -25247,13 +25247,13 @@ snapshots:
       minimatch: 7.4.6
       semver: 7.6.3
 
-  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)(vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.9.13)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))':
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)(vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.9.13)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))':
     dependencies:
       '@typescript-eslint/scope-manager': 8.77.0
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      eslint: 10.17.0(jiti@2.7.0)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
     optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       typescript: 6.0.3
       vitest: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.9.13)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -25549,7 +25549,7 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  alex@11.0.1:
+  alex@11.0.1(supports-color@7.2.0):
     dependencies:
       '@types/mdast': 3.0.15
       '@types/nlcst': 1.0.4
@@ -25566,8 +25566,8 @@ snapshots:
       retext-equality: 6.6.0
       retext-profanities: 7.2.2
       unified: 10.1.2
-      unified-diff: 4.0.1
-      unified-engine: 10.1.0
+      unified-diff: 4.0.1(supports-color@7.2.0)
+      unified-engine: 10.1.0(supports-color@7.2.0)
       update-notifier: 6.0.2
       vfile: 5.3.7
       vfile-reporter: 7.0.5
@@ -25805,7 +25805,7 @@ snapshots:
 
   babel-jest@30.0.5(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@jest/transform': 30.0.5
       '@types/babel__core': 7.20.5
       babel-plugin-istanbul: 7.0.1
@@ -25819,7 +25819,7 @@ snapshots:
 
   babel-jest@30.5.2(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@jest/transform': 30.5.2
       '@types/babel__core': 7.20.5
       babel-plugin-istanbul: 8.0.0
@@ -25832,7 +25832,7 @@ snapshots:
 
   babel-plugin-const-enum@1.2.0(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-syntax-typescript': 7.29.17(@babel/core@7.29.21)
       '@babel/traverse': 7.29.20
@@ -25841,7 +25841,7 @@ snapshots:
 
   babel-plugin-const-enum@1.2.0(@babel/core@7.29.21)(supports-color@11.0.0):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/plugin-syntax-typescript': 7.29.17(@babel/core@7.29.21)
       '@babel/traverse': 7.29.20(supports-color@11.0.0)
@@ -25895,7 +25895,7 @@ snapshots:
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.29.21):
     dependencies:
       '@babel/compat-data': 7.29.17
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)
       semver: 6.3.2
     transitivePeerDependencies:
@@ -25904,7 +25904,7 @@ snapshots:
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.29.21)(supports-color@11.0.0):
     dependencies:
       '@babel/compat-data': 7.29.17
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)(supports-color@11.0.0)
       semver: 6.3.2
     transitivePeerDependencies:
@@ -25912,7 +25912,7 @@ snapshots:
 
   babel-plugin-polyfill-corejs3@0.13.0(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)
       core-js-compat: 3.52.0
     transitivePeerDependencies:
@@ -25920,7 +25920,7 @@ snapshots:
 
   babel-plugin-polyfill-corejs3@0.13.0(@babel/core@7.29.21)(supports-color@11.0.0):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)(supports-color@11.0.0)
       core-js-compat: 3.52.0
     transitivePeerDependencies:
@@ -25928,7 +25928,7 @@ snapshots:
 
   babel-plugin-polyfill-corejs3@0.14.2(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)
       core-js-compat: 3.52.0
     transitivePeerDependencies:
@@ -25936,7 +25936,7 @@ snapshots:
 
   babel-plugin-polyfill-corejs3@0.14.2(@babel/core@7.29.21)(supports-color@11.0.0):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)(supports-color@11.0.0)
       core-js-compat: 3.52.0
     transitivePeerDependencies:
@@ -25944,14 +25944,14 @@ snapshots:
 
   babel-plugin-polyfill-regenerator@0.6.8(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)
     transitivePeerDependencies:
       - supports-color
 
   babel-plugin-polyfill-regenerator@0.6.8(@babel/core@7.29.21)(supports-color@11.0.0):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.21)(supports-color@11.0.0)
     transitivePeerDependencies:
       - supports-color
@@ -25966,14 +25966,14 @@ snapshots:
 
   babel-plugin-transform-typescript-metadata@0.3.2(@babel/core@7.29.21)(@babel/traverse@7.29.20):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.17
     optionalDependencies:
       '@babel/traverse': 7.29.20
 
   babel-preset-current-node-syntax@1.2.0(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/plugin-syntax-async-generators': 7.8.4(@babel/core@7.29.21)
       '@babel/plugin-syntax-bigint': 7.8.3(@babel/core@7.29.21)
       '@babel/plugin-syntax-class-properties': 7.12.13(@babel/core@7.29.21)
@@ -25992,14 +25992,14 @@ snapshots:
 
   babel-preset-jest@30.0.1(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       babel-plugin-jest-hoist: 30.0.1
       babel-preset-current-node-syntax: 1.2.0(@babel/core@7.29.21)
     optional: true
 
   babel-preset-jest@30.5.0(@babel/core@7.29.21):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       babel-plugin-jest-hoist: 30.5.0
       babel-preset-current-node-syntax: 1.2.0(@babel/core@7.29.21)
 
@@ -27826,62 +27826,62 @@ snapshots:
 
   escape-string-regexp@5.0.0: {}
 
-  eslint-compat-utils@0.5.1(eslint@10.17.0(jiti@2.7.0)):
+  eslint-compat-utils@0.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       semver: 7.8.6
 
-  eslint-compat-utils@0.6.5(eslint@10.17.0(jiti@2.7.0)):
+  eslint-compat-utils@0.6.5(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       semver: 7.8.6
 
-  eslint-config-flat-gitignore@2.4.0(eslint@10.17.0(jiti@2.7.0)):
+  eslint-config-flat-gitignore@2.4.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      '@eslint/compat': 2.1.1(eslint@10.17.0(jiti@2.7.0))
-      eslint: 10.17.0(jiti@2.7.0)
+      '@eslint/compat': 2.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)):
+  eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
   eslint-flat-config-utils@2.1.4:
     dependencies:
       pathe: 2.0.3
 
-  eslint-import-context@0.2.2(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(unrs-resolver@1.13.0):
+  eslint-import-context@0.2.2(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(unrs-resolver@1.13.0):
     dependencies:
       get-tsconfig: 4.14.8
       stable-hash-x: 0.2.0
     optionalDependencies:
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
       unrs-resolver: 1.13.0
 
-  eslint-json-compat-utils@0.2.3(eslint@10.17.0(jiti@2.7.0))(jsonc-eslint-parser@2.4.2):
+  eslint-json-compat-utils@0.2.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(jsonc-eslint-parser@2.4.2):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       esquery: 1.7.0
       jsonc-eslint-parser: 2.4.2
 
-  eslint-merge-processors@2.0.0(eslint@10.17.0(jiti@2.7.0)):
+  eslint-merge-processors@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  eslint-plugin-es-x@7.8.0(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-es-x@7.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint-community/regexpp': 4.12.4
-      eslint: 10.17.0(jiti@2.7.0)
-      eslint-compat-utils: 0.5.1(eslint@10.17.0(jiti@2.7.0))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-compat-utils: 0.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
 
-  eslint-plugin-jsdoc@50.8.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0):
+  eslint-plugin-jsdoc@50.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0):
     dependencies:
       '@es-joy/jsdoccomment': 0.50.2
       are-docs-informative: 0.0.2
       comment-parser: 1.4.1
       debug: 4.4.3(supports-color@11.0.0)
       escape-string-regexp: 4.0.0
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       espree: 10.4.0
       esquery: 1.7.0
       parse-imports-exports: 0.2.4
@@ -27895,13 +27895,13 @@ snapshots:
       lodash: 4.18.1
       vscode-json-languageservice: 4.2.1
 
-  eslint-plugin-jsonc@2.21.1(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-jsonc@2.21.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       diff-sequences: 27.5.1
-      eslint: 10.17.0(jiti@2.7.0)
-      eslint-compat-utils: 0.6.5(eslint@10.17.0(jiti@2.7.0))
-      eslint-json-compat-utils: 0.2.3(eslint@10.17.0(jiti@2.7.0))(jsonc-eslint-parser@2.4.2)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-compat-utils: 0.6.5(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-json-compat-utils: 0.2.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(jsonc-eslint-parser@2.4.2)
       espree: 10.4.0
       graphemer: 1.4.0
       jsonc-eslint-parser: 2.4.2
@@ -27910,7 +27910,7 @@ snapshots:
     transitivePeerDependencies:
       - '@eslint/json'
 
-  eslint-plugin-jsx-a11y@6.10.2(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-jsx-a11y@6.10.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
       aria-query: 5.3.2
       array-includes: 3.2.1
@@ -27920,7 +27920,7 @@ snapshots:
       axobject-query: 4.1.0
       damerau-levenshtein: 1.0.8
       emoji-regex: 9.2.2
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       hasown: 2.0.4
       jsx-ast-utils: 3.3.5
       language-tags: 1.0.9
@@ -27929,27 +27929,27 @@ snapshots:
       safe-regex-test: 1.1.0
       string.prototype.includes: 2.0.1
 
-  eslint-plugin-markdown@5.1.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0):
+  eslint-plugin-markdown@5.1.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       mdast-util-from-markdown: 0.8.5(supports-color@11.0.0)
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-markdownlint@0.10.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0):
+  eslint-plugin-markdownlint@0.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       json5: 2.2.3
       markdownlint: 0.40.0(supports-color@11.0.0)
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-n@17.24.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
+  eslint-plugin-n@17.24.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       enhanced-resolve: 5.27.3
-      eslint: 10.17.0(jiti@2.7.0)
-      eslint-plugin-es-x: 7.8.0(eslint@10.17.0(jiti@2.7.0))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-plugin-es-x: 7.8.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       get-tsconfig: 4.14.8
       globals: 15.15.0
       globrex: 0.1.2
@@ -27961,19 +27961,19 @@ snapshots:
 
   eslint-plugin-no-only-tests@3.4.0: {}
 
-  eslint-plugin-no-secrets@2.3.3(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-no-secrets@2.3.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
   eslint-plugin-paths@1.1.0:
     dependencies:
       comment-json: 4.6.2
 
-  eslint-plugin-perfectionist@4.15.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3):
+  eslint-plugin-perfectionist@4.15.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3):
     dependencies:
       '@typescript-eslint/types': 8.77.0
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
-      eslint: 10.17.0(jiti@2.7.0)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       natural-orderby: 5.0.0
     transitivePeerDependencies:
       - '@typescript/native'
@@ -27981,44 +27981,44 @@ snapshots:
       - tsrs
       - typescript
 
-  eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(prettier@3.10.3):
+  eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.3):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       prettier: 3.10.3
       prettier-linter-helpers: 1.0.1
       synckit: 0.12.3
     optionalDependencies:
-      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0))
+      eslint-config-prettier: 10.2.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
 
-  eslint-plugin-regexp@2.10.0(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-regexp@2.10.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint-community/regexpp': 4.12.4
       comment-parser: 1.4.11
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       jsdoc-type-pratt-parser: 4.8.0
       refa: 0.12.1
       regexp-ast-analysis: 0.7.1
       scslre: 0.3.0
 
-  eslint-plugin-toml@0.12.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0):
+  eslint-plugin-toml@0.12.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0):
     dependencies:
       debug: 4.4.3(supports-color@11.0.0)
-      eslint: 10.17.0(jiti@2.7.0)
-      eslint-compat-utils: 0.6.5(eslint@10.17.0(jiti@2.7.0))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-compat-utils: 0.6.5(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       lodash: 4.18.1
       toml-eslint-parser: 0.10.1
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-unicorn@57.0.0(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-unicorn@57.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
       '@babel/helper-validator-identifier': 7.29.20
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       ci-info: 4.5.0
       clean-regexp: 1.0.0
       core-js-compat: 3.52.0
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       esquery: 1.7.0
       globals: 15.15.0
       indent-string: 5.0.0
@@ -28031,19 +28031,19 @@ snapshots:
       semver: 7.8.6
       strip-indent: 4.1.1
 
-  eslint-plugin-unused-imports@4.4.1(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-unused-imports@4.4.1(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
     optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0)(typescript@6.0.3)
 
-  eslint-plugin-yml@1.19.1(eslint@10.17.0(jiti@2.7.0))(supports-color@11.0.0):
+  eslint-plugin-yml@1.19.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@11.0.0):
     dependencies:
       debug: 4.4.3(supports-color@11.0.0)
       diff-sequences: 27.5.1
       escape-string-regexp: 4.0.0
-      eslint: 10.17.0(jiti@2.7.0)
-      eslint-compat-utils: 0.6.5(eslint@10.17.0(jiti@2.7.0))
+      eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-compat-utils: 0.6.5(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       natural-compare: 1.4.0
       yaml-eslint-parser: 1.3.2
     transitivePeerDependencies:
@@ -28060,11 +28060,11 @@ snapshots:
 
   eslint-visitor-keys@5.0.1: {}
 
-  eslint@10.17.0(jiti@2.7.0):
+  eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint-community/regexpp': 4.12.4
-      '@eslint/config-array': 0.23.7
+      '@eslint/config-array': 0.23.7(supports-color@11.0.0)
       '@eslint/config-helpers': 0.7.0
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
@@ -28074,7 +28074,7 @@ snapshots:
       '@types/estree': 1.0.11
       ajv: 6.15.0
       cross-spawn: 7.1.2
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3(supports-color@11.0.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.3
       eslint-visitor-keys: 5.0.1
@@ -28097,11 +28097,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0):
+  eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint-community/regexpp': 4.12.4
-      '@eslint/config-array': 0.23.7(supports-color@11.0.0)
+      '@eslint/config-array': 0.23.7(supports-color@7.2.0)
       '@eslint/config-helpers': 0.7.0
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
@@ -28111,7 +28111,7 @@ snapshots:
       '@types/estree': 1.0.11
       ajv: 6.15.0
       cross-spawn: 7.1.2
-      debug: 4.4.3(supports-color@11.0.0)
+      debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.3
       eslint-visitor-keys: 5.0.1
@@ -28707,9 +28707,9 @@ snapshots:
 
   git-config-path@2.0.0: {}
 
-  git-diff-tree@1.1.0:
+  git-diff-tree@1.1.0(supports-color@7.2.0):
     dependencies:
-      git-spawned-stream: 1.0.1
+      git-spawned-stream: 1.0.1(supports-color@7.2.0)
       pump-chain: 1.0.0
       split-transform-stream: 0.1.1
       through2: 2.0.0
@@ -28718,7 +28718,7 @@ snapshots:
 
   git-hooks-list@4.3.1: {}
 
-  git-spawned-stream@1.0.1:
+  git-spawned-stream@1.0.1(supports-color@7.2.0):
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
       spawn-to-readstream: 0.1.3
@@ -29691,7 +29691,7 @@ snapshots:
 
   istanbul-lib-instrument@6.0.3:
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/parser': 7.29.21
       '@istanbuljs/schema': 0.1.6
       istanbul-lib-coverage: 3.2.2
@@ -29815,7 +29815,7 @@ snapshots:
 
   jest-config@30.0.5(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@jest/get-type': 30.0.1
       '@jest/pattern': 30.0.1
       '@jest/test-sequencer': 30.0.5
@@ -29849,7 +29849,7 @@ snapshots:
 
   jest-config@30.0.5(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@jest/get-type': 30.0.1
       '@jest/pattern': 30.0.1
       '@jest/test-sequencer': 30.0.5
@@ -29883,7 +29883,7 @@ snapshots:
 
   jest-config@30.5.2(@types/node@25.9.13)(babel-plugin-macros@3.1.0)(ts-node@10.9.2(@swc/core@1.7.26)(@types/node@25.9.13)(typescript@6.0.3)):
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@jest/get-type': 30.5.0
       '@jest/pattern': 30.5.0
       '@jest/test-sequencer': 30.5.2
@@ -30225,7 +30225,7 @@ snapshots:
 
   jest-snapshot@30.0.5:
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/generator': 7.29.21
       '@babel/plugin-syntax-jsx': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-syntax-typescript': 7.29.17(@babel/core@7.29.21)
@@ -30252,7 +30252,7 @@ snapshots:
 
   jest-snapshot@30.5.2:
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/generator': 7.29.21
       '@babel/plugin-syntax-jsx': 7.29.17(@babel/core@7.29.21)
       '@babel/plugin-syntax-typescript': 7.29.17(@babel/core@7.29.21)
@@ -33419,7 +33419,7 @@ snapshots:
     dependencies:
       find-up-simple: 1.0.1
 
-  pacote@21.5.3:
+  pacote@21.5.3(supports-color@7.2.0):
     dependencies:
       '@gar/promise-retry': 1.0.3
       '@npmcli/git': 7.0.2
@@ -33435,7 +33435,7 @@ snapshots:
       npm-pick-manifest: 11.0.3
       npm-registry-fetch: 19.1.1
       proc-log: 6.1.0
-      sigstore: 4.1.1
+      sigstore: 4.1.1(supports-color@7.2.0)
       ssri: 13.0.1
       tar: 7.5.24
     transitivePeerDependencies:
@@ -33763,13 +33763,13 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  powerlines@0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7):
+  powerlines@0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7):
     dependencies:
       '@babel/types': 8.1.8
       '@power-plant/schema': link:packages/base/schema
       '@powerlines/core': 0.48.139(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(esbuild@0.28.2)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
       '@powerlines/engine': 0.49.141(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(esbuild@0.28.2)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
-      '@powerlines/unplugin': 0.0.187(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(esbuild@0.28.2)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
+      '@powerlines/unplugin': 0.0.187(35f35b52452ae1d5f50ecc98a65b4661)
       '@storm-software/config': 1.138.99(zod@4.6.7)
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
       '@stryke/convert': 0.7.49
@@ -35005,20 +35005,20 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  sigstore@4.1.1:
+  sigstore@4.1.1(supports-color@7.2.0):
     dependencies:
       '@sigstore/bundle': 4.0.0
       '@sigstore/core': 3.2.1
       '@sigstore/protobuf-specs': 0.5.2
       '@sigstore/sign': 4.1.1
-      '@sigstore/tuf': 4.0.2
+      '@sigstore/tuf': 4.0.2(supports-color@7.2.0)
       '@sigstore/verify': 3.1.1
     transitivePeerDependencies:
       - supports-color
 
-  simple-git@4.3.0:
+  simple-git@4.3.0(supports-color@7.2.0):
     dependencies:
-      '@kwsites/file-exists': 1.1.1
+      '@kwsites/file-exists': 1.1.1(supports-color@7.2.0)
       '@kwsites/promise-deferred': 1.1.1
       '@simple-git/args-pathspec': 1.0.4
       '@simple-git/argv-parser': 3.1.3
@@ -35854,7 +35854,7 @@ snapshots:
 
   tty-browserify@0.0.1: {}
 
-  tuf-js@4.1.0:
+  tuf-js@4.1.0(supports-color@7.2.0):
     dependencies:
       '@tufjs/models': 4.1.0
       debug: 4.4.3(supports-color@7.2.0)
@@ -36017,14 +36017,14 @@ snapshots:
 
   unicorn-magic@0.1.0: {}
 
-  unified-diff@4.0.1:
+  unified-diff@4.0.1(supports-color@7.2.0):
     dependencies:
-      git-diff-tree: 1.1.0
+      git-diff-tree: 1.1.0(supports-color@7.2.0)
       vfile-find-up: 6.1.0
     transitivePeerDependencies:
       - supports-color
 
-  unified-engine@10.1.0:
+  unified-engine@10.1.0(supports-color@7.2.0):
     dependencies:
       '@types/concat-stream': 2.0.3
       '@types/debug': 4.1.13
@@ -36051,7 +36051,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  unified-engine@11.3.0:
+  unified-engine@11.3.0(supports-color@7.2.0):
     dependencies:
       '@types/debug': 4.1.13
       '@types/is-empty': 1.2.3
@@ -36336,7 +36336,7 @@ snapshots:
 
   untyped@1.5.2:
     dependencies:
-      '@babel/core': 7.29.21
+      '@babel/core': 7.29.21(supports-color@7.2.0)
       '@babel/standalone': 7.29.21
       '@babel/types': 7.29.20
       citty: 0.1.6

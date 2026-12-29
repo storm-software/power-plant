@@ -1,12 +1,12 @@
-import { nxCopyAssetsPlugin } from "@nx/vite/plugins/nx-copy-assets.plugin";
-import { nxViteTsPaths } from "@nx/vite/plugins/nx-tsconfig-paths.plugin";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig(() => ({
+  resolve: {
+    tsconfigPaths: true
+  },
   root: import.meta.dirname,
   cacheDir:
     "../../../node_modules/.vite/packages/generators/openapi-typescript",
-  plugins: [nxViteTsPaths(), nxCopyAssetsPlugin(["*.md"])],
   test: {
     name: "openapi-typescript",
     watch: false,

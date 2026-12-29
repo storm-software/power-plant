@@ -16,34 +16,96 @@
 
  ------------------------------------------------------------------- */
 
-import { Show, splitProps } from "@alloy-js/core";
+import type { ComponentCreator, SymbolCreator } from "@alloy-js/core";
+import {
+  SourceFile as CoreSourceFile,
+  Show,
+  SourceDirectoryContext,
+  splitProps,
+  useContext
+} from "@alloy-js/core";
 import type { SourceFileProps as PythonSourceFileProps } from "@alloy-js/python";
-import { SourceFile } from "@alloy-js/python";
+import {
+  abcModule,
+  dataclassesModule,
+  enumModule,
+  pydanticModule,
+  pydanticSettingsModule,
+  requestsModule,
+  SourceFile,
+  typingModule
+} from "@alloy-js/python";
+import { replacePath } from "@stryke/path/replace";
 import { SingleLineComment } from "../../core/components/single-line-comment";
+import { useExecution } from "../../core/contexts/execution";
+import { useExternals } from "../../core/helpers/externals";
 import type { ComponentProps } from "../../core/types/components";
 
 export type PythonFileProps = Omit<PythonSourceFileProps, "headerComment"> &
-  ComponentProps;
+  ComponentProps & {
+    /**
+     * Libraries created with `createModule` that this file references. The modules exported by `@alloy-js/python` are always available.
+     */
+    externals?: SymbolCreator[];
+  };
 
 /**
  * A Python source file.
  *
  * @remarks
- * `import` statements are added automatically for symbols referenced from other files and modules.
+ * `import` statements are added automatically for symbols referenced from other files and modules. Module names are relative to the output root.
  *
  * @param props - The properties for the source file.
  * @returns The rendered source file component.
  */
 export function PythonFile(props: PythonFileProps) {
-  const [{ children, header }, rest] = splitProps(props, [
-    "children",
-    "header"
+  const [{ externals }, rest] = splitProps(props, ["externals"]);
+
+  useExternals([
+    abcModule,
+    dataclassesModule,
+    enumModule,
+    pydanticModule,
+    pydanticSettingsModule,
+    requestsModule,
+    typingModule,
+    ...(externals ?? [])
   ]);
 
+  const directory = useContext(SourceDirectoryContext)!;
+  const { cwd } = useExecution();
+
+  // Upstream turns the whole directory path into the module name, and the output root is an absolute path here. Only the module name should see the relative path, so the real directory is restored around the rendered file.
   return (
-    <SourceFile {...rest} header={<PythonFileHeader>{header}</PythonFileHeader>}>
-      {children}
-    </SourceFile>
+    <SourceDirectoryContext.Provider
+      value={{
+        ...directory,
+        path: directory.path === cwd ? "" : replacePath(directory.path, cwd)
+      }}>
+      <PythonFileContent {...rest} directory={directory} />
+    </SourceDirectoryContext.Provider>
+  );
+}
+
+function PythonFileContent(
+  props: Omit<PythonFileProps, "externals"> & {
+    directory: SourceDirectoryContext;
+  }
+) {
+  const [{ header, directory }, rest] = splitProps(props, [
+    "header",
+    "directory"
+  ]);
+
+  const file = SourceFile({
+    ...rest,
+    header: <PythonFileHeader>{header}</PythonFileHeader>
+  }) as ComponentCreator<Parameters<typeof CoreSourceFile>[0]>;
+
+  return (
+    <SourceDirectoryContext.Provider value={directory}>
+      <CoreSourceFile {...file.props} />
+    </SourceDirectoryContext.Provider>
   );
 }
 

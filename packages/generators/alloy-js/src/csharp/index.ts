@@ -18,5 +18,3 @@
 
 export * from "./components";
 export * from "@alloy-js/csharp";
-export { default as Microsoft } from "@alloy-js/csharp/global/Microsoft";
-export { default as System } from "@alloy-js/csharp/global/System";

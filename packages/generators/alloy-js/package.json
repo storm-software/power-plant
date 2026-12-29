@@ -255,6 +255,20 @@
         "default": "./dist/core/helpers/code.mjs"
       }
     },
+    "./core/helpers/externals": {
+      "require": {
+        "types": "./dist/core/helpers/externals.d.cts",
+        "default": "./dist/core/helpers/externals.cjs"
+      },
+      "import": {
+        "types": "./dist/core/helpers/externals.d.mts",
+        "default": "./dist/core/helpers/externals.mjs"
+      },
+      "default": {
+        "types": "./dist/core/helpers/externals.d.mts",
+        "default": "./dist/core/helpers/externals.mjs"
+      }
+    },
     "./core/helpers/header-constants": {
       "require": {
         "types": "./dist/core/helpers/header-constants.d.cts",
