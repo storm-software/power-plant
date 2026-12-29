@@ -17,4 +17,6 @@
  ------------------------------------------------------------------- */
 
 export * from "./code";
+export * from "./dprint";
 export * from "./externals";
+export * from "./format";

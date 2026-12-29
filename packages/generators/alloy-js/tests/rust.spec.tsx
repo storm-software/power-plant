@@ -26,6 +26,7 @@ import { renderBase } from "../src/render";
 import {
   CrateDirectory,
   Field,
+  formatRust,
   FunctionDeclaration,
   ImplBlock,
   RustFile,
@@ -37,9 +38,10 @@ const hasCargo = spawnSync("cargo", ["--version"]).status === 0;
 const hasRustfmt = spawnSync("rustfmt", ["--version"]).status === 0;
 
 async function renderFiles(cwd: string, template: Children) {
-  const documents = await renderBase(
-    { cwd, logger: { debug() {} } } as any,
-    template
+  const documents = await formatRust(
+    {},
+    {},
+    (await renderBase({ cwd, logger: { debug() {} } } as any, template)) as any
   );
 
   return Object.fromEntries(

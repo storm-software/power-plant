@@ -17,4 +17,5 @@
  ------------------------------------------------------------------- */
 
 export * from "./components";
+export * from "./format";
 export * from "@alloy-js/java";

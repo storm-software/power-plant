@@ -28,6 +28,10 @@ catalog:
   "@babel/core": ^8.1.9
   "@babel/preset-typescript": ^8.1.8
   "@content-collections/core": ^0.15.6
+  "@dprint/csharpier": ^0.3.3
+  "@dprint/formatter": ^0.6.0
+  "@dprint/rustfmt": ^0.7.1
+  "@dprint/terraform": ^0.3.0
   "@graphql-codegen/core": ^6.2.2
   "@graphql-codegen/plugin-helpers": ^7.4.2
   "@graphql-tools/apollo-engine-loader": ^8.0.40
@@ -104,6 +108,7 @@ catalog:
   "@typescript/native-preview": 7.0.0-dev.20251218.3
   "@valibot/to-json-schema": ^1.8.1
   "@wasm-fmt/gofmt": ^0.8.0
+  "@wasm-fmt/ruff_fmt": ^0.17.7
   typescript: ^6.0.3
   ai: ^7.1.21
   c12: ^3.3.4
@@ -119,6 +124,7 @@ catalog:
   picomatch: ^4.0.7
   powerlines: ^0.47.220
   prettier: ^3.10.3
+  prettier-plugin-java: ^2.12.0
   rimraf: ^6.1.6
   style-dictionary: ^5.8.1
   to-regex-range: ^5.0.1

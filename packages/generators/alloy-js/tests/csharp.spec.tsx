@@ -28,6 +28,7 @@ import {
   ClassDeclaration,
   CSharpFile,
   CsprojFile,
+  formatCSharp,
   Method,
   Namespace,
   Property
@@ -37,9 +38,10 @@ import { renderBase } from "../src/render";
 const hasToolchain = spawnSync("dotnet", ["--version"]).status === 0;
 
 async function renderFiles(cwd: string, template: Children) {
-  const documents = await renderBase(
-    { cwd, logger: { debug() {} } } as any,
-    template
+  const documents = await formatCSharp(
+    {},
+    {},
+    (await renderBase({ cwd, logger: { debug() {} } } as any, template)) as any
   );
 
   return Object.fromEntries(

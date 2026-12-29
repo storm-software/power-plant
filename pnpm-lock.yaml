@@ -274,6 +274,18 @@ catalogs:
     '@deepkit/type-spec':
       specifier: ^1.1.0
       version: 1.1.0
+    '@dprint/csharpier':
+      specifier: ^0.3.3
+      version: 0.3.3
+    '@dprint/formatter':
+      specifier: ^0.6.0
+      version: 0.6.0
+    '@dprint/rustfmt':
+      specifier: ^0.7.1
+      version: 0.7.1
+    '@dprint/terraform':
+      specifier: ^0.3.0
+      version: 0.3.0
     '@graphql-codegen/core':
       specifier: ^6.2.2
       version: 6.2.2
@@ -478,6 +490,9 @@ catalogs:
     '@wasm-fmt/gofmt':
       specifier: ^0.8.0
       version: 0.8.0
+    '@wasm-fmt/ruff_fmt':
+      specifier: ^0.17.7
+      version: 0.17.7
     ai:
       specifier: ^7.1.21
       version: 7.1.21
@@ -541,6 +556,9 @@ catalogs:
     prettier:
       specifier: ^3.10.3
       version: 3.10.3
+    prettier-plugin-java:
+      specifier: ^2.12.0
+      version: 2.12.0
     prettier-plugin-organize-imports:
       specifier: ^4.3.0
       version: 4.3.0
@@ -1091,6 +1109,18 @@ importers:
       '@alloy-js/typescript':
         specifier: 'catalog:'
         version: 0.26.0
+      '@dprint/csharpier':
+        specifier: 'catalog:'
+        version: 0.3.3
+      '@dprint/formatter':
+        specifier: 'catalog:'
+        version: 0.6.0
+      '@dprint/rustfmt':
+        specifier: 'catalog:'
+        version: 0.7.1
+      '@dprint/terraform':
+        specifier: 'catalog:'
+        version: 0.3.0
       '@power-plant/core':
         specifier: workspace:*
         version: link:../../base/core
@@ -1124,9 +1154,18 @@ importers:
       '@wasm-fmt/gofmt':
         specifier: 'catalog:'
         version: 0.8.0
+      '@wasm-fmt/ruff_fmt':
+        specifier: 'catalog:'
+        version: 0.17.7
       defu:
         specifier: 'catalog:'
         version: 6.1.7
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.3
+      prettier-plugin-java:
+        specifier: 'catalog:'
+        version: 2.12.0(prettier@3.10.3)
     devDependencies:
       '@alloy-js/babel-preset':
         specifier: 'catalog:'
@@ -3444,6 +3483,18 @@ packages:
   '@dotenvx/dotenvx@1.35.0':
     resolution: {integrity: sha512-MOBRAdEAd9lUKUmd8bfs9KKYEJtZQAqPqa574O6I4K+/9A8JNHQr0dfNSMAA9025TArYNLovKnwIM5f+ejsA/Q==}
     hasBin: true
+
+  '@dprint/csharpier@0.3.3':
+    resolution: {integrity: sha512-vsGK3kwf23Le3twfaQas7f5+MwPHwfgrlCcULn7YCOz5s9GS3JjBOgcYjpvxM6MdYKpt1K6AhCgd/g/IrONqtg==}
+
+  '@dprint/formatter@0.6.0':
+    resolution: {integrity: sha512-otnYh2jmGWbekYkAd4xiF416lpdZwNCbhkDrLQcAanvvutp0PhTNSJrwJ4DKBEu6xtP36NUX70t9YQw3oC/ONg==}
+
+  '@dprint/rustfmt@0.7.1':
+    resolution: {integrity: sha512-ZczUeRpjvLSsz5YAAIhvn95fBatNP//L05LfLfYmsIxNiGs5Vr3YMeUkd/QN+Ipk3ctW48oVfGuDQgebVhG7zg==}
+
+  '@dprint/terraform@0.3.0':
+    resolution: {integrity: sha512-fkCnxcBczj1rwb+HwQhsOFzquXuKra7ZYF6ADw9BeUyOTscu3aHXWwYOJkvmLdVgZbk3EQ+RpB6iXbCbZuGCFA==}
 
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
@@ -8065,6 +8116,9 @@ packages:
 
   '@wasm-fmt/gofmt@0.8.0':
     resolution: {integrity: sha512-QJzbRk5W6vK7DNpK4KK3RGeL7wWYKbcW6JxjH+4FD+zZY6L+9YnB443Jjs4eFd7HWn8e8IpZN14amAjPIrtwYA==}
+
+  '@wasm-fmt/ruff_fmt@0.17.7':
+    resolution: {integrity: sha512-GXrDQtQ0Q5rwm3Zfh1QlL2glAXUUV5vKZ5hNRWwQw/XVX3zn7/jrM37fKin1WUO8AWtdx9yLCB9IkXh+KUUEIQ==}
 
   '@wasm-fmt/runtime@0.2.1':
     resolution: {integrity: sha512-MMEcnEKGtUmxga18vgGVUXFl4zBeDV8OC5b7us0lOZOF1N7Rfk/u8Y3MgOVzj3f7J7+nbFIt6OPBX9nFsfJ+4g==}
@@ -14299,6 +14353,11 @@ packages:
     resolution: {integrity: sha512-SxToR7P8Y2lWmv/kTzVLC1t/GDI2WGjMwNhLLE9qtH8Q13C+aEmuRlzDst4Up4s0Wc8sF2M+J57iB3cMLqftfg==}
     engines: {node: '>=6.0.0'}
 
+  prettier-plugin-java@2.12.0:
+    resolution: {integrity: sha512-0uWedEdr2ZUZHyPPCA/L9/cYzuP5X0P8D7Wtfl71Rm6TDvpOxrbk0Htel49/CEAyk/40/XJpb8bUXcvivoRD/A==}
+    peerDependencies:
+      prettier: ^3.0.0
+
   prettier-plugin-jsdoc@1.8.1:
     resolution: {integrity: sha512-XuMqBWTc3b/8eCOe+OlZlFy9Z413a7WOmF4i5hDGtjbtIFOdvRrVtGjXR2Feye3TrLWhkkkHheNXPTyYKxw3nA==}
     engines: {node: '>=14.13.1 || >=16.0.0'}
@@ -16683,6 +16742,9 @@ packages:
   web-streams-polyfill@3.3.3:
     resolution: {integrity: sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw==}
     engines: {node: '>= 8'}
+
+  web-tree-sitter@0.27.2:
+    resolution: {integrity: sha512-ZRo86GKI4aOSBAqOrPmCtriExI3xIzu1sNw/V6v3b4QGxrEmO19FGwbMNdyhw3MJLAZIw0xAV0oSpqX361eAyQ==}
 
   webapi-parser@0.5.0:
     resolution: {integrity: sha512-fPt6XuMqLSvBz8exwX4QE1UT+pROLHa00EMDCdO0ybICduwQ1V4f7AWX4pNOpCp+x+0FjczEsOxtQU0d8L3QKw==}
@@ -19383,6 +19445,14 @@ snapshots:
       object-treeify: 1.1.33
       picomatch: 4.0.7
       which: 4.0.0
+
+  '@dprint/csharpier@0.3.3': {}
+
+  '@dprint/formatter@0.6.0': {}
+
+  '@dprint/rustfmt@0.7.1': {}
+
+  '@dprint/terraform@0.3.0': {}
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
@@ -25309,6 +25379,10 @@ snapshots:
   '@vue/shared@3.5.48': {}
 
   '@wasm-fmt/gofmt@0.8.0':
+    dependencies:
+      '@wasm-fmt/runtime': 0.2.1
+
+  '@wasm-fmt/ruff_fmt@0.17.7':
     dependencies:
       '@wasm-fmt/runtime': 0.2.1
 
@@ -33901,6 +33975,11 @@ snapshots:
     dependencies:
       fast-diff: 1.3.0
 
+  prettier-plugin-java@2.12.0(prettier@3.10.3):
+    dependencies:
+      prettier: 3.10.3
+      web-tree-sitter: 0.27.2
+
   prettier-plugin-jsdoc@1.8.1(prettier@3.10.3):
     dependencies:
       binary-searching: 2.0.5
@@ -36743,6 +36822,8 @@ snapshots:
   web-namespaces@2.0.1: {}
 
   web-streams-polyfill@3.3.3: {}
+
+  web-tree-sitter@0.27.2: {}
 
   webapi-parser@0.5.0:
     dependencies:

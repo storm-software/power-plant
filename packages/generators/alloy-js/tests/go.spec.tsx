@@ -156,13 +156,17 @@ describe("GoFile", () => {
     expect(files["/w/main.tf"]).toContain('\n  required_version = ">= 1.0"\n');
   });
 
-  it("rejects invalid Go and leaves other documents alone", () => {
+  it("rejects invalid Go and leaves other documents alone", async () => {
     const document = (path: string) => ({
       [path]: { path, chunks: [{ content: "func {" }] }
     });
 
-    expect(() => formatGo({}, {}, document("/w/bad.go"))).toThrow(/bad\.go/);
-    expect(formatGo({}, {}, document("/w/a.md"))).toEqual(document("/w/a.md"));
+    await expect(formatGo({}, {}, document("/w/bad.go"))).rejects.toThrow(
+      /bad\.go/
+    );
+    await expect(formatGo({}, {}, document("/w/a.md"))).resolves.toEqual(
+      document("/w/a.md")
+    );
   });
 
   it.skipIf(!hasGo)(

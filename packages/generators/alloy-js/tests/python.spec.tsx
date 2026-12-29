@@ -25,6 +25,7 @@ import { dirname, join } from "node:path";
 import {
   createModule,
   DataclassDeclaration,
+  formatPython,
   FunctionDeclaration,
   PythonFile,
   VariableDeclaration
@@ -34,9 +35,10 @@ import { renderBase } from "../src/render";
 const hasToolchain = spawnSync("python3", ["--version"]).status === 0;
 
 async function renderFiles(cwd: string, template: Children) {
-  const documents = await renderBase(
-    { cwd, logger: { debug() {} } } as any,
-    template
+  const documents = await formatPython(
+    {},
+    {},
+    (await renderBase({ cwd, logger: { debug() {} } } as any, template)) as any
   );
 
   return Object.fromEntries(

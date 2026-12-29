@@ -255,6 +255,20 @@
         "default": "./dist/core/helpers/code.mjs"
       }
     },
+    "./core/helpers/dprint": {
+      "require": {
+        "types": "./dist/core/helpers/dprint.d.cts",
+        "default": "./dist/core/helpers/dprint.cjs"
+      },
+      "import": {
+        "types": "./dist/core/helpers/dprint.d.mts",
+        "default": "./dist/core/helpers/dprint.mjs"
+      },
+      "default": {
+        "types": "./dist/core/helpers/dprint.d.mts",
+        "default": "./dist/core/helpers/dprint.mjs"
+      }
+    },
     "./core/helpers/externals": {
       "require": {
         "types": "./dist/core/helpers/externals.d.cts",
@@ -267,6 +281,20 @@
       "default": {
         "types": "./dist/core/helpers/externals.d.mts",
         "default": "./dist/core/helpers/externals.mjs"
+      }
+    },
+    "./core/helpers/format": {
+      "require": {
+        "types": "./dist/core/helpers/format.d.cts",
+        "default": "./dist/core/helpers/format.cjs"
+      },
+      "import": {
+        "types": "./dist/core/helpers/format.d.mts",
+        "default": "./dist/core/helpers/format.mjs"
+      },
+      "default": {
+        "types": "./dist/core/helpers/format.d.mts",
+        "default": "./dist/core/helpers/format.mjs"
       }
     },
     "./core/helpers/header-constants": {
@@ -351,6 +379,20 @@
       "default": {
         "types": "./dist/csharp/components/csharp-file.d.mts",
         "default": "./dist/csharp/components/csharp-file.mjs"
+      }
+    },
+    "./csharp/format": {
+      "require": {
+        "types": "./dist/csharp/format.d.cts",
+        "default": "./dist/csharp/format.cjs"
+      },
+      "import": {
+        "types": "./dist/csharp/format.d.mts",
+        "default": "./dist/csharp/format.mjs"
+      },
+      "default": {
+        "types": "./dist/csharp/format.d.mts",
+        "default": "./dist/csharp/format.mjs"
       }
     },
     "./generate": {
@@ -507,6 +549,20 @@
         "default": "./dist/hcl/components/terraform-file.mjs"
       }
     },
+    "./hcl/format": {
+      "require": {
+        "types": "./dist/hcl/format.d.cts",
+        "default": "./dist/hcl/format.cjs"
+      },
+      "import": {
+        "types": "./dist/hcl/format.d.mts",
+        "default": "./dist/hcl/format.mjs"
+      },
+      "default": {
+        "types": "./dist/hcl/format.d.mts",
+        "default": "./dist/hcl/format.mjs"
+      }
+    },
     "./java": {
       "require": {
         "types": "./dist/java/index.d.cts",
@@ -547,6 +603,20 @@
       "default": {
         "types": "./dist/java/components/java-file.d.mts",
         "default": "./dist/java/components/java-file.mjs"
+      }
+    },
+    "./java/format": {
+      "require": {
+        "types": "./dist/java/format.d.cts",
+        "default": "./dist/java/format.cjs"
+      },
+      "import": {
+        "types": "./dist/java/format.d.mts",
+        "default": "./dist/java/format.mjs"
+      },
+      "default": {
+        "types": "./dist/java/format.d.mts",
+        "default": "./dist/java/format.mjs"
       }
     },
     "./markdown": {
@@ -718,6 +788,20 @@
         "default": "./dist/python/components/python-file.mjs"
       }
     },
+    "./python/format": {
+      "require": {
+        "types": "./dist/python/format.d.cts",
+        "default": "./dist/python/format.cjs"
+      },
+      "import": {
+        "types": "./dist/python/format.d.mts",
+        "default": "./dist/python/format.mjs"
+      },
+      "default": {
+        "types": "./dist/python/format.d.mts",
+        "default": "./dist/python/format.mjs"
+      }
+    },
     "./render": {
       "require": {
         "types": "./dist/render.d.cts",
@@ -772,6 +856,20 @@
       "default": {
         "types": "./dist/rust/components/rust-file.d.mts",
         "default": "./dist/rust/components/rust-file.mjs"
+      }
+    },
+    "./rust/format": {
+      "require": {
+        "types": "./dist/rust/format.d.cts",
+        "default": "./dist/rust/format.cjs"
+      },
+      "import": {
+        "types": "./dist/rust/format.d.mts",
+        "default": "./dist/rust/format.mjs"
+      },
+      "default": {
+        "types": "./dist/rust/format.d.mts",
+        "default": "./dist/rust/format.mjs"
       }
     },
     "./typescript": {
@@ -1126,6 +1224,10 @@
     "@alloy-js/python": "catalog:",
     "@alloy-js/rust": "catalog:",
     "@alloy-js/typescript": "catalog:",
+    "@dprint/csharpier": "catalog:",
+    "@dprint/formatter": "catalog:",
+    "@dprint/rustfmt": "catalog:",
+    "@dprint/terraform": "catalog:",
     "@power-plant/core": "workspace:*",
     "@power-plant/schema": "workspace:*",
     "@power-plant/noop-output": "workspace:*",
@@ -1137,7 +1239,10 @@
     "@stryke/type-checks": "catalog:",
     "@stryke/types": "catalog:",
     "@wasm-fmt/gofmt": "catalog:",
-    "defu": "catalog:"
+    "@wasm-fmt/ruff_fmt": "catalog:",
+    "defu": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-java": "catalog:"
   },
   "devDependencies": {
     "@power-plant/tools-config": "workspace:*",

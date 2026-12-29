@@ -24,6 +24,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import {
   Class,
+  formatJava,
   JavaFile,
   javaUtil,
   Method,
@@ -36,9 +37,10 @@ import { renderBase } from "../src/render";
 const hasToolchain = spawnSync("javac", ["-version"]).status === 0;
 
 async function renderFiles(cwd: string, template: Children) {
-  const documents = await renderBase(
-    { cwd, logger: { debug() {} } } as any,
-    template
+  const documents = await formatJava(
+    {},
+    {},
+    (await renderBase({ cwd, logger: { debug() {} } } as any, template)) as any
   );
 
   return Object.fromEntries(
