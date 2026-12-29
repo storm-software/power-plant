@@ -1,5 +1,7 @@
+import { Schema } from "effect";
 import { describe, expect, it } from "vitest";
 import {
+  isEffectSchema,
   isJsonSchema,
   isJsonSchemaAllOf,
   isJsonSchemaAny,
@@ -170,6 +172,14 @@ describe("standard, valibot, schema, and untyped guards", () => {
     };
 
     expect(isValibotSchema(valibotLike)).toBe(true);
+  });
+
+  it("validates effect schema outputs", () => {
+    expect(isEffectSchema(Schema.String)).toBe(true);
+    expect(isEffectSchema(Schema.Struct({ a: Schema.String }))).toBe(true);
+    expect(isEffectSchema(() => {})).toBe(false);
+    expect(isEffectSchema({ type: "string" })).toBe(false);
+    expect(isEffectSchema(undefined)).toBe(false);
   });
 
   it("validates schema container outputs", () => {

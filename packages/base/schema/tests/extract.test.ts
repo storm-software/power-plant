@@ -1,3 +1,4 @@
+import { JsonSchema, Schema } from "effect";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
@@ -37,6 +38,19 @@ describe("schema/src/extract.ts", () => {
     } as any) as any;
 
     expect(bundled.properties.user.$ref).toContain("#");
+  });
+
+  it("bundleReferences keeps JSON Pointer references on their target", () => {
+    const schema = {
+      type: "object",
+      properties: { user: { $ref: "#/$defs/User" } },
+      $defs: {
+        User: { type: "object", properties: { name: { type: "string" } } },
+        Other: { type: "string" }
+      }
+    } as any;
+
+    expect(bundleReferences(schema)).toEqual(schema);
   });
 
   it("extractHash creates deterministic hashes for the same input", () => {
@@ -90,6 +104,157 @@ describe("schema/src/extract.ts", () => {
     expect(extracted.variant).toBe("json-schema");
     expect(extracted.schema).toEqual({ type: "string" });
     expect(extracted.hash.length).toBeGreaterThan(0);
+  });
+
+  describe("effect schemas", () => {
+    class User extends Schema.Class<User>("User")({ name: Schema.String }) {}
+
+    it("extracts the encoded JSON Schema from structs", async () => {
+      const input = Schema.Struct({
+        id: Schema.NumberFromString,
+        tags: Schema.optionalKey(Schema.Array(Schema.String))
+      });
+      const result = await extractSchemaWithSource(input);
+
+      expect(result.variant).toBe("effect");
+      expect(result.source.variant).toBe("effect");
+      expect(result.source.schema).toBe(input);
+      expect(result.schema).toMatchObject({
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          tags: { type: "array", items: { type: "string" } }
+        },
+        required: ["id"]
+      });
+    });
+
+    it("supports wrapped, class, and recursive schemas", async () => {
+      interface Tree {
+        readonly children: readonly Tree[];
+      }
+      const Tree = Schema.Struct({
+        children: Schema.Array(Schema.suspend((): Schema.Codec<Tree> => Tree))
+      }).annotate({ identifier: "Tree" });
+
+      const user = (await extract({ schema: User } as any)).schema as any;
+      const userKey = user.$ref.replace("#/$defs/", "");
+      expect(user.$defs[userKey].properties).toEqual({
+        name: { type: "string" }
+      });
+
+      const tree = (await extract(Tree)).schema as any;
+      expect(tree.$ref).toBe("#/$defs/Tree");
+      expect(tree.$defs.Tree.properties.children.items.$ref).toBe(
+        "#/$defs/Tree"
+      );
+    });
+
+    it("hashes by schema structure", () => {
+      const hash = (schema: any) => extractHash("effect", schema);
+
+      expect(hash(Schema.Struct({ a: Schema.String }))).toBe(
+        hash(Schema.Struct({ a: Schema.String }))
+      );
+      expect(hash(Schema.Struct({ a: Schema.String }))).not.toBe(
+        hash(Schema.Struct({ a: Schema.Boolean }))
+      );
+    });
+
+    it("resolves file references to exported schemas", async () => {
+      const result = await extract(
+        `${tsTypeFixtures}/effect.ts#Account`,
+        extractTsOptions
+      );
+
+      expect((result as any).source.variant).toBe("effect");
+      expect(result.schema).toMatchObject({
+        type: "object",
+        properties: { email: { type: "string" } }
+      });
+    }, 30_000);
+  });
+
+  describe("effect JsonSchema", () => {
+    const document = Schema.toJsonSchemaDocument(
+      Schema.Struct({
+        user: Schema.Struct({
+          age: Schema.Finite.check(Schema.isGreaterThan(0))
+        }).annotate({ identifier: "User" })
+      })
+    );
+    const expected = {
+      type: "object",
+      properties: { user: { $ref: "#/$defs/User" } },
+      $defs: {
+        User: {
+          type: "object",
+          properties: { age: { type: "number", exclusiveMinimum: 0 } }
+        }
+      }
+    };
+    const openapi = JsonSchema.toMultiDocumentOpenApi3_1({
+      dialect: "draft-2020-12",
+      schemas: [document.schema],
+      definitions: document.definitions
+    });
+
+    it.each([
+      ["draft-2020-12", document],
+      ["draft-07", JsonSchema.toDocumentDraft07(document)],
+      ["draft-04", JsonSchema.toDocumentDraft04(document)],
+      [
+        "openapi-3.1",
+        {
+          dialect: openapi.dialect,
+          schema: openapi.schemas[0],
+          definitions: openapi.definitions
+        }
+      ],
+      [
+        "openapi-3.0",
+        {
+          dialect: "openapi-3.0",
+          schema: {
+            type: "object",
+            properties: { user: { $ref: "#/components/schemas/User" } }
+          },
+          definitions: {
+            User: {
+              type: "object",
+              properties: {
+                age: { type: "number", minimum: 0, exclusiveMinimum: true }
+              }
+            }
+          }
+        }
+      ]
+    ] as const)("keeps the definitions of %s documents", async (_, input) => {
+      for (const config of [input, { schema: input }]) {
+        const result = await extract(config as any);
+        expect(result.variant).toBe("json-schema");
+        expect(result.schema).toMatchObject(expected);
+      }
+      await expect(extractSchema(input as any)).resolves.toMatchObject(
+        expected
+      );
+    });
+
+    it("accepts plain JsonSchema objects", async () => {
+      const schemas: JsonSchema.JsonSchema[] = [
+        document.schema,
+        { anyOf: [{ type: "string" }, { type: "null" }] },
+        { type: "string", enum: ["a", "b"] },
+        { type: "array", items: { type: "number" } },
+        { $ref: "#/$defs/A", $defs: { A: { type: "string" } } }
+      ];
+
+      for (const schema of schemas) {
+        const result = await extract(schema as any);
+        expect(result.variant).toBe("json-schema");
+        expect(result.schema).toEqual(schema);
+      }
+    });
   });
 
   describe("extractTSType", () => {

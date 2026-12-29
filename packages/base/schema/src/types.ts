@@ -19,6 +19,8 @@
 import type { ReceiveType, Type } from "@deepkit/type";
 import type { StandardJSONSchemaV1 } from "@standard-schema/spec";
 import type { InferLoadOptions, LoadReference } from "@stryke/resolve/types";
+import type { Dialect, Document } from "effect/JsonSchema";
+import type { ConstraintEncoder } from "effect/Schema";
 import type { Storage } from "unstorage";
 import type { InputObject, Schema as UntypedBaseSchema } from "untyped";
 import type { BaseIssue, BaseSchema } from "valibot";
@@ -1713,6 +1715,7 @@ export type SchemaSourceVariant =
   | "zod3"
   | "untyped"
   | "valibot"
+  | "effect"
   | "reflection";
 
 /**
@@ -1744,6 +1747,21 @@ export type ValibotSchema<
 > = BaseSchema<TInput, TOutput, TIssue>;
 
 /**
+ * An Effect (v4) Schema instance.
+ *
+ * @template TEncoded - The encoded (input) type accepted by the schema.
+ */
+export type EffectSchema<TEncoded = unknown> = ConstraintEncoder<
+  TEncoded,
+  unknown
+>;
+
+/**
+ * A JSON Schema document from Effect's `JsonSchema` module, which stores its shared definitions separately from the root schema.
+ */
+export type EffectJsonSchemaDocument = Document<Dialect>;
+
+/**
  * Raw schema source input union before normalization.
  */
 export type SchemaSourceConfig<TSpec = any> =
@@ -1753,6 +1771,8 @@ export type SchemaSourceConfig<TSpec = any> =
   | UntypedConfigObject
   | UntypedSchema
   | ValibotSchema<TSpec>
+  | EffectSchema<TSpec>
+  | EffectJsonSchemaDocument
   | Type
   | ReceiveType<TSpec>;
 
@@ -1769,7 +1789,7 @@ export type SchemaSourceConfig<TSpec = any> =
  * - A file reference string (this value can include both a path to the TypeScript module and the name of the module export separated by a ":", "#", or ";" character - for example: `"./src/types.ts#ExampleExport"`).
  * - A {@link FileReference} object, which contains information about a file reference.
  * - A {@link URL} object, which represents a URL to fetch the file from.
- * - A {@link SchemaSourceConfig} object, which represents a raw schema input in one of the supported formats (Standard Schema, JSON Schema, Zod v3, Untyped, or Valibot).
+ * - A {@link SchemaSourceConfig} object, which represents a raw schema input in one of the supported formats (Standard Schema, JSON Schema, Zod v3, Untyped, Valibot, or Effect).
  *
  * @template TSpec - The original TypeScript type for which the schema is being extracted. This type parameter is used to derive the appropriate JSON Schema representation based on the structure and constraints of `T`.
  *
@@ -1849,7 +1869,7 @@ export interface SchemaEnvelope<TJsonSchema extends JsonSchema = JsonSchema> {
 }
 
 /**
- * A normalized JSON Schema extracted from a source input of type `T`. This type represents the result of the schema extraction process, where a raw schema input (which could be in various formats such as Zod, Untyped, Valibot, or as a type definition in TypeScript source code) is transformed into a standardized JSON Schema format. The `SchemaOf<T>` type captures the normalized JSON Schema along with metadata about the source variant and a content hash for caching or identification purposes.
+ * A normalized JSON Schema extracted from a source input of type `T`. This type represents the result of the schema extraction process, where a raw schema input (which could be in various formats such as Zod, Untyped, Valibot, Effect, or as a type definition in TypeScript source code) is transformed into a standardized JSON Schema format. The `SchemaOf<T>` type captures the normalized JSON Schema along with metadata about the source variant and a content hash for caching or identification purposes.
  *
  * @template TSpec - The original TypeScript type for which the schema is being extracted. This type parameter is used to derive the appropriate JSON Schema representation based on the structure and constraints of `T`.
  *
@@ -1935,6 +1955,19 @@ export interface ValibotSchemaSource<
 }
 
 /**
+ * Source descriptor for Effect Schema inputs.
+ */
+export interface EffectSchemaSource<
+  TSpec = any
+> extends BaseSchemaSource<TSpec> {
+  /** Indicates the source input is an Effect Schema. */
+  variant: "effect";
+
+  /** The original Effect Schema input. */
+  schema: EffectSchema<TSpec>;
+}
+
+/**
  * Source descriptor for Deepkit reflection type inputs.
  */
 export interface ReflectionSchemaSource<
@@ -1956,6 +1989,7 @@ export type SchemaSource<TSpec = any> =
   | Zod3SchemaSource<TSpec>
   | UntypedSchemaSource<TSpec>
   | ValibotSchemaSource<TSpec>
+  | EffectSchemaSource<TSpec>
   | ReflectionSchemaSource<TSpec>;
 
 /**

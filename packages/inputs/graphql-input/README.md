@@ -33,7 +33,7 @@ The Power Plant monorepo is a collection of packages that are designed to work t
 
 <h3 align="center">💻 Visit <a href="https://stormsoftware.com" target="_blank">stormsoftware.com</a> to stay up to date with this developer</h3><br />
 
-[![Version](https://img.shields.io/badge/version-0.0.91-1fb2a6.svg?style=for-the-badge&color=1fb2a6)](https://docs.stormsoftware.com/projects/power-plant)&nbsp;[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg?style=for-the-badge&logo=commitlint&color=1fb2a6)](http://commitizen.github.io/cz-cli/)&nbsp;![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg?style=for-the-badge&color=1fb2a6)&nbsp;![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/storm-software/power-plant/release.yml?style=for-the-badge&logo=github-actions&color=1fb2a6)
+[![Version](https://img.shields.io/badge/version-0.0.95-1fb2a6.svg?style=for-the-badge&color=1fb2a6)](https://docs.stormsoftware.com/projects/power-plant)&nbsp;[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg?style=for-the-badge&logo=commitlint&color=1fb2a6)](http://commitizen.github.io/cz-cli/)&nbsp;![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg?style=for-the-badge&color=1fb2a6)&nbsp;![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/storm-software/power-plant/release.yml?style=for-the-badge&logo=github-actions&color=1fb2a6)
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -86,6 +86,18 @@ yarn add -D @power-plant/graphql-input
 ```
 
 </details>
+
+## Effect operations
+
+`inputPath` also accepts operations and groups defined with [`effect/graphql`](https://effect.website/docs/v4/api/effect/graphql/GraphQL), either directly or as a reference to a module export such as `"./operations.ts#Viewer"`.
+
+Effect's GraphQL module describes client operations, not a server schema. The resulting schema is derived from the operations, so it only contains the types, fields, and arguments they use:
+
+- Types are named after fragments or `__typename` literals, or otherwise after the path of the field (for example `QueryViewer`).
+- `ID` and custom scalars are only recognized in variables. In results they become the type they are encoded as, such as `String`.
+- Enums in results become `String` when they are defined with `GraphQL.enumLiterals`, because it accepts any string.
+
+Use the SDL or endpoint of the server instead when you need the complete schema.
 
 ## Building
 

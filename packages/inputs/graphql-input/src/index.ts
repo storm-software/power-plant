@@ -28,7 +28,7 @@ export default defineInput<GraphQLSchema, Options>({
     description:
       "An input extension that reads the specification from a GraphQL schema document using loaders defined in GraphQL-Tools packages.",
     usage:
-      "Reads the GraphQL schema from a file path, remote URL, or schema loader source configured via inputPath.",
+      "Reads the GraphQL schema from a file path, remote URL, or schema loader source configured via inputPath, or derives it from operations defined with `effect/graphql`.",
     version: packageJson.version,
     tags: ["graphql"],
     links: [
@@ -47,6 +47,10 @@ export default defineInput<GraphQLSchema, Options>({
       {
         href: "https://the-guild.dev/graphql/tools/docs/documents-loading",
         description: "GraphQL specification - Documents Loading"
+      },
+      {
+        href: "https://effect.website/docs/v4/api/effect/graphql/GraphQL",
+        description: "Effect - GraphQL"
       }
     ]
   },

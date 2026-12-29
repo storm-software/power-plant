@@ -20,9 +20,8 @@ import type {
   GeneratorOptions,
   TemplateRenderResult
 } from "@asyncapi/generator";
-import { Generator } from "@asyncapi/generator";
 import type { AsyncAPIDocumentInterface } from "@asyncapi/parser";
-import { isAsyncAPIDocument } from "@asyncapi/parser/esm/document";
+import { isAsyncAPIDocument } from "@asyncapi/parser";
 import schema from "@power-plant/asyncapi-schema";
 import type {
   GeneratorFunctionResult,
@@ -101,6 +100,15 @@ export default defineGenerator<AsyncAPIDocumentInterface, Options, void>({
       throw new Error("Invalid AsyncAPI schema");
     }
 
+    // Loaded on use because it throws on import when npm isn't installed globally
+    const { default: Generator } = await import("@asyncapi/generator").catch(
+      cause => {
+        throw new Error(
+          "Failed to load `@asyncapi/generator`. It requires npm to be installed alongside Node.js.",
+          { cause }
+        );
+      }
+    );
     const generatorOptions: GeneratorOptions = {
       ...rest,
       entrypoint,

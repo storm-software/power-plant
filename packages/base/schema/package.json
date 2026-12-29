@@ -6,6 +6,7 @@
   "keywords": [
     "zod",
     "valibot",
+    "effect",
     "untyped",
     "standard-schema",
     "ajv",
@@ -180,15 +181,20 @@
     "@deepkit/type-compiler": "catalog:",
     "@powerlines/plugin-tsdown": "catalog:",
     "@types/node": "catalog:",
+    "effect": "catalog:",
     "powerlines": "catalog:",
     "valibot": "catalog:",
     "zod": "catalog:"
   },
   "peerDependencies": {
+    "effect": "^4.0.0",
     "valibot": "^1.4.0 || ^1.5.0",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
+    "effect": {
+      "optional": true
+    },
     "valibot": {
       "optional": true
     },

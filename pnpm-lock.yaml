@@ -511,6 +511,9 @@ catalogs:
     defu:
       specifier: ^6.1.7
       version: 6.1.7
+    effect:
+      specifier: ^4.2.2
+      version: 4.2.2
     esbuild:
       specifier: ^0.28.2
       version: 0.28.2
@@ -619,6 +622,7 @@ overrides:
   '@power-plant/dtcg-schema': workspace:*
   '@power-plant/prisma-schema': workspace:*
   '@power-plant/prisma-input': workspace:*
+  '@power-plant/openapi-input': workspace:*
   '@power-plant/capnp-schema': workspace:*
   '@power-plant/capnp-input': workspace:*
   '@power-plant/hey-api': workspace:*
@@ -626,6 +630,7 @@ overrides:
   '@power-plant/graphql-codegen': workspace:*
   '@power-plant/alloy-js': workspace:*
   '@power-plant/handlebars': workspace:*
+  '@power-plant/effect': workspace:*
   '@power-plant/terrazzo': workspace:*
   '@power-plant/style-dictionary': workspace:*
   '@power-plant/content-collections': workspace:*
@@ -959,6 +964,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.13
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.2
       powerlines:
         specifier: 'catalog:'
         version: 0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
@@ -1309,6 +1317,34 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
 
+  packages/generators/effect:
+    dependencies:
+      '@power-plant/core':
+        specifier: workspace:*
+        version: link:../../base/core
+      '@stryke/type-checks':
+        specifier: 'catalog:'
+        version: 0.6.52
+      '@stryke/types':
+        specifier: 'catalog:'
+        version: 0.12.47
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.2
+    devDependencies:
+      '@power-plant/tools-config':
+        specifier: workspace:*
+        version: link:../../../tools/config
+      '@powerlines/plugin-tsdown':
+        specifier: 'catalog:'
+        version: 0.1.621(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(esbuild@0.28.2)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.13
+      powerlines:
+        specifier: 'catalog:'
+        version: 0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
+
   packages/generators/graphql-codegen:
     dependencies:
       '@graphql-codegen/core':
@@ -1450,9 +1486,21 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
+      '@alloy-js/babel-preset':
+        specifier: 'catalog:'
+        version: 0.4.0(@babel/core@8.1.9)
+      '@babel/core':
+        specifier: 'catalog:'
+        version: 8.1.9
+      '@babel/preset-typescript':
+        specifier: 'catalog:'
+        version: 8.1.8(@babel/core@8.1.9)
       '@power-plant/tools-config':
         specifier: workspace:*
         version: link:../../../tools/config
+      '@powerlines/plugin-babel':
+        specifier: 'catalog:'
+        version: 0.13.217(2081cb272a916a22a44ec3281d030f97)
       '@powerlines/plugin-tsdown':
         specifier: 'catalog:'
         version: 0.1.621(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(esbuild@0.28.2)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
@@ -1720,6 +1768,9 @@ importers:
       '@power-plant/schema':
         specifier: workspace:*
         version: link:../../base/schema
+      '@stryke/convert':
+        specifier: 'catalog:'
+        version: 0.7.50
       '@stryke/resolve':
         specifier: 'catalog:'
         version: 0.0.36(zod@4.6.7)
@@ -1742,6 +1793,46 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.9.13
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.2
+      powerlines:
+        specifier: 'catalog:'
+        version: 0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
+
+  packages/inputs/openapi-input:
+    dependencies:
+      '@power-plant/core':
+        specifier: workspace:*
+        version: link:../../base/core
+      '@power-plant/openapi-schema':
+        specifier: workspace:*
+        version: link:../../schemas/openapi-schema
+      '@power-plant/schema':
+        specifier: workspace:*
+        version: link:../../base/schema
+      '@stryke/resolve':
+        specifier: 'catalog:'
+        version: 0.0.36(zod@4.6.7)
+      '@stryke/type-checks':
+        specifier: 'catalog:'
+        version: 0.6.52
+      '@stryke/types':
+        specifier: 'catalog:'
+        version: 0.12.47
+    devDependencies:
+      '@power-plant/tools-config':
+        specifier: workspace:*
+        version: link:../../../tools/config
+      '@powerlines/plugin-tsdown':
+        specifier: 'catalog:'
+        version: 0.1.621(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(esbuild@0.28.2)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.13
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.2
       powerlines:
         specifier: 'catalog:'
         version: 0.47.220(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@farmfe/cli@1.0.5)(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(@typescript/native-preview@7.0.0-dev.20251218.3)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(oxc-resolver@11.25.0)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))(rolldown@1.6.0)(rollup@4.71.1)(tsdown@0.22.14(@typescript/native-preview@7.0.0-dev.20251218.3)(oxc-resolver@11.25.0)(tsx@4.23.16)(typescript@6.0.3))(typescript@6.0.3)(vite@8.4.6(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
@@ -1837,6 +1928,9 @@ importers:
       '@power-plant/schema':
         specifier: workspace:*
         version: link:../../base/schema
+      '@stryke/convert':
+        specifier: 'catalog:'
+        version: 0.7.50
       '@stryke/path':
         specifier: 'catalog:'
         version: 0.29.46
@@ -10153,6 +10247,9 @@ packages:
 
   effect@3.21.0:
     resolution: {integrity: sha512-PPN80qRokCd1f015IANNhrwOnLO7GrrMQfk4/lnZRE/8j7UPWrNNjPV0uBrZutI/nHzernbW+J0hdqQysHiSnQ==}
+
+  effect@4.2.2:
+    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
 
   ejs@5.0.1:
     resolution: {integrity: sha512-COqBPFMxuPTPspXl2DkVYaDS3HtrD1GpzOGkNTJ1IYkifq/r9h8SVEFrjA3D9/VJGOEoMQcrlhpntcSUrM8k6A==}
@@ -22585,7 +22682,7 @@ snapshots:
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
       '@storm-software/prettier': 0.59.216(prettier-plugin-jsdoc@1.8.1(prettier@3.10.3))(prettier-plugin-organize-imports@4.3.0(prettier@3.10.3)(typescript@6.0.3))(prettier-plugin-packagejson@3.1.0(prettier@3.10.3))(prettier-plugin-sh@0.15.0(prettier@3.10.3))(prettier-plugin-toml@2.0.6(prettier@3.10.3))
       '@stryke/capnp': 0.12.147(typescript@6.0.3)(zod@4.6.7)
-      '@stryke/convert': 0.7.49
+      '@stryke/convert': 0.7.50
       '@stryke/env': 0.20.137(zod@4.6.7)
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/hash': 0.13.73(zod@4.6.7)
@@ -22593,7 +22690,7 @@ snapshots:
       '@stryke/json': 0.15.42
       '@stryke/path': 0.29.45
       '@stryke/string-format': 0.17.60
-      '@stryke/type-checks': 0.6.51
+      '@stryke/type-checks': 0.6.52
       '@stryke/unique-id': 0.3.131(zod@4.6.7)
       birpc: 4.2.0
       bundle-require: 5.1.0(esbuild@0.28.2)
@@ -22651,7 +22748,7 @@ snapshots:
       '@storm-software/config': 1.138.99(zod@4.6.7)
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
       '@stryke/async': 0.1.46
-      '@stryke/convert': 0.7.49
+      '@stryke/convert': 0.7.50
       '@stryke/env': 0.20.137(zod@4.6.7)
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/hash': 0.13.73(zod@4.6.7)
@@ -22659,7 +22756,7 @@ snapshots:
       '@stryke/json': 0.15.42
       '@stryke/path': 0.29.45
       '@stryke/string-format': 0.17.60
-      '@stryke/type-checks': 0.6.51
+      '@stryke/type-checks': 0.6.52
       '@stryke/unique-id': 0.3.131(zod@4.6.7)
       '@stryke/url': 0.4.70(zod@4.6.7)
       birpc: 4.2.0
@@ -22915,15 +23012,15 @@ snapshots:
       '@rollup/plugin-node-resolve': 16.1.0(rollup@4.71.1)
       '@rollup/plugin-replace': 6.1.0(rollup@4.71.1)
       '@storm-software/build-tools': 0.158.323(@nx/devkit@23.3.3(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(supports-color@7.2.0)(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)
-      '@stryke/convert': 0.7.49
+      '@stryke/convert': 0.7.50
       '@stryke/env': 0.20.137(zod@4.6.7)
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/helpers': 0.10.58
       '@stryke/json': 0.15.42
       '@stryke/path': 0.29.45
       '@stryke/string-format': 0.17.60
-      '@stryke/type-checks': 0.6.51
-      '@stryke/types': 0.12.46
+      '@stryke/type-checks': 0.6.52
+      '@stryke/types': 0.12.47
       '@stryke/unique-id': 0.3.131(zod@4.6.7)
       defu: 6.1.7
       glob: 13.0.7
@@ -22976,15 +23073,15 @@ snapshots:
       '@rollup/plugin-node-resolve': 16.1.0(rollup@4.71.1)
       '@rollup/plugin-replace': 6.1.0(rollup@4.71.1)
       '@storm-software/build-tools': 0.158.323(@nx/devkit@24.2.1(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3)))(@nx/js@24.2.1(@babel/traverse@7.29.20)(@swc/core@1.7.26)(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(verdaccio@6.0.5(bare-buffer@3.7.4)(encoding@0.1.13)(typanion@3.14.0)))(nx@24.2.1(@swc/core@1.7.26)(typescript@6.0.3))(typescript@6.0.3)(zod@4.6.7)
-      '@stryke/convert': 0.7.49
+      '@stryke/convert': 0.7.50
       '@stryke/env': 0.20.137(zod@4.6.7)
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/helpers': 0.10.58
       '@stryke/json': 0.15.42
       '@stryke/path': 0.29.45
       '@stryke/string-format': 0.17.60
-      '@stryke/type-checks': 0.6.51
-      '@stryke/types': 0.12.46
+      '@stryke/type-checks': 0.6.52
+      '@stryke/types': 0.12.47
       '@stryke/unique-id': 0.3.131(zod@4.6.7)
       defu: 6.1.7
       glob: 13.0.7
@@ -24218,10 +24315,10 @@ snapshots:
     dependencies:
       '@storm-software/config': 1.138.99(zod@4.6.7)
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
-      '@stryke/convert': 0.7.49
+      '@stryke/convert': 0.7.50
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/path': 0.29.45
-      '@stryke/types': 0.12.46
+      '@stryke/types': 0.12.47
       defu: 6.1.7
       hex2dec: 1.1.2
       nanotar: 0.2.1
@@ -24248,8 +24345,8 @@ snapshots:
 
   '@stryke/convert@0.7.49':
     dependencies:
-      '@stryke/type-checks': 0.6.51
-      '@stryke/types': 0.12.46
+      '@stryke/type-checks': 0.6.52
+      '@stryke/types': 0.12.47
 
   '@stryke/convert@0.7.50':
     dependencies:
@@ -24261,7 +24358,7 @@ snapshots:
   '@stryke/env@0.20.137(zod@4.6.7)':
     dependencies:
       '@dotenvx/dotenvx': 1.35.0
-      '@stryke/convert': 0.7.49
+      '@stryke/convert': 0.7.50
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/path': 0.29.45
       '@stryke/string-format': 0.17.60
@@ -24286,13 +24383,13 @@ snapshots:
     dependencies:
       '@antfu/install-pkg': 1.1.0
       '@storm-software/config-tools': 1.190.163(zod@4.6.7)
-      '@stryke/convert': 0.7.49
+      '@stryke/convert': 0.7.50
       '@stryke/helpers': 0.10.58
       '@stryke/json': 0.15.42
       '@stryke/path': 0.29.45
       '@stryke/string-format': 0.17.60
-      '@stryke/type-checks': 0.6.51
-      '@stryke/types': 0.12.46
+      '@stryke/type-checks': 0.6.52
+      '@stryke/types': 0.12.47
       acorn: 8.19.2
       chalk: 5.6.2
       defu: 6.1.7
@@ -24340,7 +24437,7 @@ snapshots:
     dependencies:
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/json': 0.15.42
-      '@stryke/type-checks': 0.6.51
+      '@stryke/type-checks': 0.6.52
       js-xxhash: 4.0.0
       ohash: 2.0.12
     transitivePeerDependencies:
@@ -24360,9 +24457,9 @@ snapshots:
 
   '@stryke/helpers@0.10.58':
     dependencies:
-      '@stryke/convert': 0.7.49
-      '@stryke/type-checks': 0.6.51
-      '@stryke/types': 0.12.46
+      '@stryke/convert': 0.7.50
+      '@stryke/type-checks': 0.6.52
+      '@stryke/types': 0.12.47
 
   '@stryke/helpers@0.10.59':
     dependencies:
@@ -24384,8 +24481,8 @@ snapshots:
 
   '@stryke/json@0.15.42':
     dependencies:
-      '@stryke/type-checks': 0.6.51
-      '@stryke/types': 0.12.46
+      '@stryke/type-checks': 0.6.52
+      '@stryke/types': 0.12.47
       buffer: 6.0.3
       jsonc-parser: 3.3.1
       lines-and-columns: 2.0.4
@@ -24402,9 +24499,9 @@ snapshots:
 
   '@stryke/path@0.29.45':
     dependencies:
-      '@stryke/convert': 0.7.49
-      '@stryke/type-checks': 0.6.51
-      '@stryke/types': 0.12.46
+      '@stryke/convert': 0.7.50
+      '@stryke/type-checks': 0.6.52
+      '@stryke/types': 0.12.47
 
   '@stryke/path@0.29.46':
     dependencies:
@@ -24437,7 +24534,7 @@ snapshots:
     dependencies:
       '@stryke/helpers': 0.10.58
       '@stryke/path': 0.29.45
-      '@stryke/types': 0.12.46
+      '@stryke/types': 0.12.47
 
   '@stryke/string-format@0.17.61':
     dependencies:
@@ -24447,7 +24544,7 @@ snapshots:
 
   '@stryke/type-checks@0.6.51':
     dependencies:
-      '@stryke/types': 0.12.46
+      '@stryke/types': 0.12.47
 
   '@stryke/type-checks@0.6.52':
     dependencies:
@@ -24478,7 +24575,7 @@ snapshots:
       '@stryke/fs': 0.33.120(zod@4.6.7)
       '@stryke/json': 0.15.42
       '@stryke/path': 0.29.45
-      '@stryke/type-checks': 0.6.51
+      '@stryke/type-checks': 0.6.52
     transitivePeerDependencies:
       - magicast
       - zod
@@ -27588,6 +27685,8 @@ snapshots:
     dependencies:
       '@standard-schema/spec': 1.1.0
       fast-check: 3.23.2
+
+  effect@4.2.2: {}
 
   ejs@5.0.1: {}
 

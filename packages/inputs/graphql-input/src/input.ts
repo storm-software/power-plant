@@ -20,9 +20,15 @@ import { loadSchema } from "@graphql-tools/load";
 import { useExecution } from "@power-plant/core/context";
 import type { GraphQLSchema } from "@power-plant/graphql-schema";
 import { defaultSchemaLoadOptions } from "@power-plant/graphql-schema/codegen";
+import type { LoadReference } from "@stryke/resolve/types";
+import { operationsToSDL, toEffectOperations } from "./effect";
 import { createSchemaLoaders } from "./loaders";
 import type { Options } from "./types";
-import { formatLoadError, toSchemaPointer } from "./utilities";
+import {
+  formatLoadError,
+  loadModuleExport,
+  toSchemaPointer
+} from "./utilities";
 
 /**
  * Loads a GraphQL schema from the configured pointer using the same loaders and defaults as GraphQL Code Generator.
@@ -37,7 +43,12 @@ export async function input(options: Options): Promise<GraphQLSchema> {
   const { inputPath, ...rest } = options;
   const { cwd } = useExecution();
 
-  const pointer = toSchemaPointer(inputPath);
+  const operations =
+    toEffectOperations(inputPath) ??
+    toEffectOperations(await loadModuleExport(inputPath as LoadReference, cwd));
+  const pointer = operations
+    ? operationsToSDL(operations)
+    : toSchemaPointer(inputPath as LoadReference);
 
   try {
     return await loadSchema(pointer, {
@@ -57,7 +68,8 @@ export async function input(options: Options): Promise<GraphQLSchema> {
         "- Introspection JSON files",
         "- GraphQL endpoint URLs",
         "- SDL files and glob expressions",
-        "- Inline SDL strings"
+        "- Inline SDL strings",
+        "- Operations and groups defined with `effect/graphql`"
       ].join("\n")
     );
   }

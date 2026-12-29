@@ -16,9 +16,13 @@
 
  ------------------------------------------------------------------- */
 
+import { extractFileReference } from "@stryke/convert/extract-file-reference";
 import { toArray } from "@stryke/convert/to-array";
 import { load } from "@stryke/resolve/load";
 import type { LoadReference } from "@stryke/resolve/types";
+import type { FileReferenceInput } from "@stryke/types/configuration";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { toTokenFilename } from "./utilities";
 
 /**
@@ -48,7 +52,14 @@ export async function loadTokenSources(
 
   for (const reference of toArray(references)) {
     const filename = toTokenFilename(reference, cwd);
-    const src = await load(reference);
+
+    // Files are relative to `cwd`. Anything else, such as a package name or URL, is resolved by `load`.
+    const fileReference = extractFileReference(reference as FileReferenceInput);
+    const path = fileReference && resolve(cwd, fileReference.file);
+    const src = await load(
+      path && existsSync(path) ? { ...fileReference, file: path } : reference,
+      { cwd }
+    );
 
     sources.push({ filename, src });
   }

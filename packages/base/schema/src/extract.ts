@@ -49,6 +49,7 @@ import type { Plugin } from "esbuild";
 import { build } from "esbuild";
 import { createJiti } from "jiti";
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { isAbsolute, resolve } from "node:path";
 import ts, { DiagnosticCategory } from "typescript";
 import type * as z3 from "zod/v3";
@@ -61,6 +62,8 @@ import {
 import { reflectionToJsonSchema } from "./reflection";
 import { mapStorageToFileSystem } from "./storage";
 import {
+  isEffectJsonSchemaDocument,
+  isEffectSchema,
   isFileReference,
   isJsonSchema,
   isJsonSchemaObject,
@@ -75,6 +78,8 @@ import {
 } from "./type-checks";
 import type {
   BaseExtractOptions,
+  EffectJsonSchemaDocument,
+  EffectSchema,
   ExtractedSchemaEnvelope,
   InferExtractOptions,
   JsonSchema,
@@ -108,11 +113,15 @@ function isWrappedSchemaConfig<TSpec = any>(
 function unwrapSchemaConfig<TSpec = any>(
   input: SchemaConfig<TSpec>
 ): SchemaConfig<TSpec> {
-  if (isWrappedSchemaConfig(input)) {
-    return input.schema as SchemaConfig<TSpec>;
-  }
+  // An Effect JSON Schema document also has a `schema` property, but unwrapping it would drop its definitions.
+  const config =
+    !isEffectJsonSchemaDocument(input) && isWrappedSchemaConfig(input)
+      ? (input.schema as SchemaConfig<TSpec>)
+      : input;
 
-  return input;
+  return isEffectJsonSchemaDocument(config)
+    ? (convertEffectDocumentToJsonSchema(config) as SchemaConfig<TSpec>)
+    : config;
 }
 
 function normalizeUri(uri: string): string {
@@ -165,8 +174,13 @@ function collectReferenceTargets(
 
   const currentDocumentUri = stripUriFragment(currentBaseUri);
 
-  uriToPointer.set(currentBaseUri, pointer);
-  uriToPointer.set(currentDocumentUri, pointer);
+  // Only the document root and `$id` nodes establish a base URI.
+  if (path.length === 0 || isSetString(schema.$id)) {
+    uriToPointer.set(currentBaseUri, pointer);
+    if (!uriToPointer.has(currentDocumentUri)) {
+      uriToPointer.set(currentDocumentUri, pointer);
+    }
+  }
 
   if (isSetString(schema.$anchor)) {
     uriToPointer.set(`${currentDocumentUri}#${schema.$anchor}`, pointer);
@@ -202,6 +216,25 @@ function collectReferenceTargets(
   }
 }
 
+function resolveReferencePointer(
+  uri: string,
+  uriToPointer: Map<string, string>
+): string | undefined {
+  const exactPointer = uriToPointer.get(uri);
+  if (exactPointer !== undefined) {
+    return exactPointer;
+  }
+
+  const documentUri = stripUriFragment(uri);
+  const documentPointer = uriToPointer.get(documentUri);
+  const fragment = uri.slice(documentUri.length + 1);
+
+  // A JSON Pointer fragment is relative to the document that contains it.
+  return documentPointer !== undefined && fragment.startsWith("/")
+    ? `${documentPointer}${fragment}`
+    : documentPointer;
+}
+
 function rewriteReferenceTargets(
   value: unknown,
   path: string[],
@@ -221,9 +254,7 @@ function rewriteReferenceTargets(
 
   if (isSetString(schema.$ref)) {
     const resolvedRefUri = resolveUri(schema.$ref, currentBaseUri);
-    const pointer =
-      uriToPointer.get(resolvedRefUri) ??
-      uriToPointer.get(stripUriFragment(resolvedRefUri));
+    const pointer = resolveReferencePointer(resolvedRefUri, uriToPointer);
 
     if (pointer !== undefined) {
       schema.$ref = pointer.length > 0 ? `#${pointer}` : "#";
@@ -240,9 +271,10 @@ function rewriteReferenceTargets(
     if (dynamicFragment) {
       schema.$dynamicRef = dynamicFragment;
     } else {
-      const pointer =
-        uriToPointer.get(resolvedDynamicRefUri) ??
-        uriToPointer.get(stripUriFragment(resolvedDynamicRefUri));
+      const pointer = resolveReferencePointer(
+        resolvedDynamicRefUri,
+        uriToPointer
+      );
 
       if (pointer !== undefined) {
         schema.$dynamicRef = pointer.length > 0 ? `#${pointer}` : "#";
@@ -343,6 +375,77 @@ function convertValibotSchemaToJsonSchema(schema: unknown): JsonSchema {
   return toJsonSchema(schema as never, {
     target: "draft-2020-12"
   }) as JsonSchema;
+}
+
+function convertEffectSchemaToJsonSchema(schema: EffectSchema): JsonSchema {
+  // `effect` is an optional peer that is slow to load, so only load it when an Effect schema is provided.
+  const { toStandardJSONSchemaV1 } = createRequire(import.meta.url)(
+    "effect/Schema"
+  ) as typeof import("effect/Schema");
+
+  return toStandardJSONSchemaV1(schema)["~standard"].jsonSchema.input({
+    target: "draft-2020-12"
+  }) as JsonSchema;
+}
+
+/**
+ * Rewrites the boolean `exclusiveMinimum` and `exclusiveMaximum` keywords of draft-04 to their numeric draft-07 form.
+ */
+function convertDraft04Bounds<T>(schema: T): T {
+  return JSON.parse(JSON.stringify(schema), (_, value) => {
+    if (isSetObject(value)) {
+      const node = value as Record<string, unknown>;
+      for (const [exclusive, inclusive] of [
+        ["exclusiveMinimum", "minimum"],
+        ["exclusiveMaximum", "maximum"]
+      ] as const) {
+        if (node[exclusive] === true) {
+          node[exclusive] = node[inclusive];
+          delete node[inclusive];
+        } else if (node[exclusive] === false) {
+          delete node[exclusive];
+        }
+      }
+    }
+
+    return value;
+  }) as T;
+}
+
+function convertEffectDocumentToJsonSchema(
+  document: EffectJsonSchemaDocument
+): JsonSchema {
+  let { schema, definitions } = document;
+
+  if (document.dialect !== "draft-2020-12") {
+    const { fromSchemaDraft07, fromSchemaOpenApi3_0, fromSchemaOpenApi3_1 } =
+      createRequire(import.meta.url)(
+        "effect/JsonSchema"
+      ) as typeof import("effect/JsonSchema");
+
+    if (document.dialect.startsWith("openapi")) {
+      const convert = (value: typeof schema) =>
+        (document.dialect === "openapi-3.0"
+          ? fromSchemaOpenApi3_0(value)
+          : fromSchemaOpenApi3_1(value)
+        ).schema;
+
+      schema = convert(schema);
+      definitions = Object.fromEntries(
+        Object.entries(definitions).map(([key, value]) => [key, convert(value)])
+      );
+    } else {
+      const root = { ...schema, definitions };
+      ({ schema, definitions } = fromSchemaDraft07(
+        document.dialect === "draft-04" ? convertDraft04Bounds(root) : root
+      ));
+    }
+  }
+
+  return {
+    ...schema,
+    ...(Object.keys(definitions).length > 0 ? { $defs: definitions } : {})
+  } as JsonSchema;
 }
 
 function convertUntypedSchemaToJsonSchema(
@@ -485,6 +588,11 @@ export function extractHash(
     return murmurhash({ variant, input: unwrappedConfig });
   } else if (isBoolean(unwrappedConfig)) {
     return murmurhash({ variant, input: unwrappedConfig });
+  } else if (isEffectSchema(unwrappedConfig)) {
+    return murmurhash({
+      variant,
+      input: convertEffectSchemaToJsonSchema(unwrappedConfig)
+    });
   } else if (isSetObject(unwrappedConfig)) {
     if (isZod3Type(unwrappedConfig)) {
       return murmurhash({ variant, input: unwrappedConfig._def });
@@ -513,7 +621,7 @@ export function extractHash(
   }
 
   throw new Error(
-    `Failed to create an input hash for the provided schema definition input. The input must be a Zod schema, a Standard JSON Schema, a JSON Schema object, a Valibot BaseSchema, or a reflected Deepkit Type object.`
+    `Failed to create an input hash for the provided schema definition input. The input must be a Zod schema, a Standard JSON Schema, a JSON Schema object, a Valibot BaseSchema, an Effect Schema, or a reflected Deepkit Type object.`
   );
 }
 
@@ -529,12 +637,19 @@ export function extractReflection(reflection: Type): JsonSchema | undefined {
 }
 
 /**
- * Extracts a JSON Schema from Zod, Standard Schema, Valibot, untyped, or JSON Schema inputs.
+ * Extracts a JSON Schema from Zod, Standard Schema, Valibot, Effect, untyped, or JSON Schema inputs.
  *
  * @param schema - The schema input to extract a JSON Schema from.
  * @returns The extracted JSON Schema, or `undefined` if the input is not a supported schema type.
  */
 export function extractJsonSchema(schema: unknown): JsonSchema | undefined {
+  if (isEffectSchema(schema)) {
+    return convertEffectSchemaToJsonSchema(schema);
+  }
+  if (isEffectJsonSchemaDocument(schema)) {
+    return convertEffectDocumentToJsonSchema(schema);
+  }
+
   if (isSetObject(schema)) {
     if (isZod3Type(schema)) {
       return extractJsonSchemaZod(schema, {
@@ -573,6 +688,13 @@ export function extractJsonSchema(schema: unknown): JsonSchema | undefined {
 export function extractResolvedVariant(
   input: SchemaSourceConfig
 ): SchemaSourceVariant {
+  if (isEffectSchema(input)) {
+    return "effect";
+  }
+  if (isEffectJsonSchemaDocument(input)) {
+    return "json-schema";
+  }
+
   if (isSetObject(input)) {
     if (isZod3Type(input)) {
       return "zod3";
@@ -590,7 +712,7 @@ export function extractResolvedVariant(
   }
 
   throw new Error(
-    `Failed to determine the variant of the provided schema definition input. The input must be a Zod schema, a Standard JSON Schema, a JSON Schema object, a Valibot BaseSchema, a reflected Deepkit Type object, or an Untyped schema.`
+    `Failed to determine the variant of the provided schema definition input. The input must be a Zod schema, a Standard JSON Schema, a JSON Schema object, a Valibot BaseSchema, an Effect Schema, a reflected Deepkit Type object, or an Untyped schema.`
   );
 }
 
@@ -638,7 +760,8 @@ export async function extractSchema(
     resolvedVariant === "json-schema" ||
     resolvedVariant === "standard-schema" ||
     resolvedVariant === "untyped" ||
-    resolvedVariant === "valibot"
+    resolvedVariant === "valibot" ||
+    resolvedVariant === "effect"
   ) {
     schema = extractJsonSchema(input);
   } else if (resolvedVariant === "reflection") {
@@ -650,7 +773,7 @@ export async function extractSchema(
   }
 
   throw new Error(
-    `Failed to extract a valid schema from the provided input. The input must be a Zod schema, a Standard JSON Schema, a JSON Schema object, a Valibot BaseSchema, an untyped schema, or a reflected Deepkit Type object.`
+    `Failed to extract a valid schema from the provided input. The input must be a Zod schema, a Standard JSON Schema, a JSON Schema object, a Valibot BaseSchema, an Effect Schema, an untyped schema, or a reflected Deepkit Type object.`
   );
 }
 
@@ -695,6 +818,12 @@ export function extractSource(
       hash: extractHash(variant, input),
       variant: "valibot",
       schema: input as ValibotSchema
+    };
+  } else if (variant === "effect") {
+    return {
+      hash: extractHash(variant, input),
+      variant: "effect",
+      schema: input as EffectSchema
     };
   } else if (variant === "reflection") {
     return {
@@ -935,7 +1064,13 @@ export async function extractTSType(
     "storage",
     "tsconfig",
     "reflection",
-    "exclude"
+    "exclude",
+    // The schema module is the entry point and must be bundled with its imports,
+    // so the module resolution options of the calling build do not apply.
+    "packages",
+    "external",
+    "alias",
+    "inject"
   ]);
 
   try {
@@ -1047,7 +1182,7 @@ export async function extractTSType(
 }
 
 /**
- * Extracts a JSON Schema from a given schema definition input, which can be a Zod schema, a Valibot schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, a Deepkit Type object, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options. If the input is a {@link FileReferenceInput} (e.g. a file path with an export), the source code will be bundled with [esbuild](https://esbuild.github.io) using [\@deepkit/type-compiler](https://deepkit.io/en/documentation/runtime-types/getting-started) reflection to obtain the actual schema definition before extraction.
+ * Extracts a JSON Schema from a given schema definition input, which can be a Zod schema, a Valibot schema, an Effect Schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, a Deepkit Type object, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options. If the input is a {@link FileReferenceInput} (e.g. a file path with an export), the source code will be bundled with [esbuild](https://esbuild.github.io) using [\@deepkit/type-compiler](https://deepkit.io/en/documentation/runtime-types/getting-started) reflection to obtain the actual schema definition before extraction.
  *
  * @example
  * ```ts
@@ -1061,12 +1196,15 @@ export async function extractTSType(
  * const schema4 = await extract(context, zodSchema);
  * // Resolve a schema definition from a Valibot schema
  * const schema5 = await extract(context, valibotSchema);
+ * // Resolve a schema definition from an Effect Schema
+ * const schema6 = await extract(context, effectSchema);
  * // Resolve a schema definition from a reflected Deepkit Type object
- * const schema6 = await extract(context, reflectionType);
+ * const schema7 = await extract(context, reflectionType);
  * ```
  *
  * @see https://zod.dev/
  * @see https://valibot.dev/
+ * @see https://effect.website/docs/v4/schema/introduction
  * @see https://standardschema.dev/json-schema#what-schema-libraries-support-this-spec
  * @see https://json-schema.org/
  * @see https://ajv.js.org/json-type-definition.html
@@ -1074,7 +1212,7 @@ export async function extractTSType(
  * @see https://github.com/unjs/untyped
  * @see https://www.typescriptlang.org/docs/handbook/2/types-from-types.html
  *
- * @param input - The schema definition input to extract, which can be a Zod schema, a Valibot schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options.
+ * @param input - The schema definition input to extract, which can be a Zod schema, a Valibot schema, an Effect Schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options.
  * @param options - Optional overrides for the configuration used during extraction.
  * @returns A promise that resolves to the extracted and normalized schema as a JSON Schema object.
  * @throws Will throw an error if the input is not a valid schema definition or if the extraction process fails to produce a valid schema.
@@ -1170,9 +1308,12 @@ export async function extractSchemaWithSource<TSpec = any>(
     });
 
     try {
-      const type = reflect(resolved);
-      if (isType(type)) {
-        resolved = type as SchemaConfig;
+      // Effect schemas can be classes, which must not be reflected as Deepkit types.
+      if (!isEffectSchema(resolved)) {
+        const type = reflect(resolved);
+        if (isType(type)) {
+          resolved = type as SchemaConfig;
+        }
       }
     } catch {
       // If reflection fails, proceed with the resolved value as-is.
@@ -1200,6 +1341,7 @@ export async function extractSchemaWithSource<TSpec = any>(
       "zod3",
       "untyped",
       "valibot",
+      "effect",
       "reflection"
     ].includes(variant)
   ) {
@@ -1208,7 +1350,7 @@ export async function extractSchemaWithSource<TSpec = any>(
     throw new Error(
       `Invalid schema definition input "${
         variant
-      }". The variant must be one of "file-reference", "json-schema", "standard-schema", "zod3", "valibot", "untyped", or "reflection".`
+      }". The variant must be one of "file-reference", "json-schema", "standard-schema", "zod3", "valibot", "effect", "untyped", or "reflection".`
     );
   }
 
@@ -1221,7 +1363,7 @@ export async function extractSchemaWithSource<TSpec = any>(
 }
 
 /**
- * Extracts a JSON Schema from a given schema definition input, which can be a Zod schema, a Valibot schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, a Deepkit Type object, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options. If the input is a {@link FileReferenceInput} (e.g. a file path with an export), the source code will be bundled with [esbuild](https://esbuild.github.io) using [\@deepkit/type-compiler](https://deepkit.io/en/documentation/runtime-types/getting-started) reflection to obtain the actual schema definition before extraction.
+ * Extracts a JSON Schema from a given schema definition input, which can be a Zod schema, a Valibot schema, an Effect Schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, a Deepkit Type object, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options. If the input is a {@link FileReferenceInput} (e.g. a file path with an export), the source code will be bundled with [esbuild](https://esbuild.github.io) using [\@deepkit/type-compiler](https://deepkit.io/en/documentation/runtime-types/getting-started) reflection to obtain the actual schema definition before extraction.
  *
  * @example
  * ```ts
@@ -1235,12 +1377,15 @@ export async function extractSchemaWithSource<TSpec = any>(
  * const schema4 = await extract(context, zodSchema);
  * // Resolve a schema definition from a Valibot schema
  * const schema5 = await extract(context, valibotSchema);
+ * // Resolve a schema definition from an Effect Schema
+ * const schema6 = await extract(context, effectSchema);
  * // Resolve a schema definition from a reflected Deepkit Type object
- * const schema6 = await extract(context, reflectionType);
+ * const schema7 = await extract(context, reflectionType);
  * ```
  *
  * @see https://zod.dev/
  * @see https://valibot.dev/
+ * @see https://effect.website/docs/v4/schema/introduction
  * @see https://standardschema.dev/json-schema#what-schema-libraries-support-this-spec
  * @see https://json-schema.org/
  * @see https://ajv.js.org/json-type-definition.html
@@ -1248,7 +1393,7 @@ export async function extractSchemaWithSource<TSpec = any>(
  * @see https://github.com/unjs/untyped
  * @see https://www.typescriptlang.org/docs/handbook/2/types-from-types.html
  *
- * @param input - The schema definition input to extract, which can be a Zod schema, a Valibot schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options.
+ * @param input - The schema definition input to extract, which can be a Zod schema, a Valibot schema, an Effect Schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, or a {@link FileReferenceInput} to an exported TypeScript type definition or any of the previous options.
  * @param options - Optional overrides for the configuration used during extraction.
  * @returns A promise that resolves to the extracted and normalized schema as a JSON Schema object.
  * @throws Will throw an error if the input is not a valid schema definition or if the extraction process fails to produce a valid schema.
@@ -1272,7 +1417,7 @@ export async function extract<TSpec = any>(
 
   if (!result?.schema) {
     throw new Error(
-      `Failed to extract a valid schema from the provided input. The input must be a Zod schema, a Valibot schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, or a reflected Deepkit Type object.`
+      `Failed to extract a valid schema from the provided input. The input must be a Zod schema, a Valibot schema, an Effect Schema, any Standard JSON Schema type, a plain JSON Schema object, an untyped schema, or a reflected Deepkit Type object.`
     );
   }
 

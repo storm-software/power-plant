@@ -49,6 +49,9 @@
       "path": "./packages/generators/handlebars"
     },
     {
+      "path": "./packages/generators/effect"
+    },
+    {
       "path": "./packages/generators/terrazzo"
     },
     {
@@ -86,6 +89,9 @@
     },
     {
       "path": "./packages/inputs/prisma-input"
+    },
+    {
+      "path": "./packages/inputs/openapi-input"
     },
     {
       "path": "./packages/inputs/capnp-input"

@@ -21,6 +21,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { input } from "../src/input";
+import { loadTokenSources } from "../src/loaders";
 import { fromTokenNormalizedSet, toTokenFilename } from "../src/utilities";
 
 vi.mock("@power-plant/core", async importOriginal => {
@@ -184,6 +185,18 @@ describe("input", () => {
       }
     });
   });
+
+  it.each(["./fixtures/tokens.json", "fixtures/tokens.json"])(
+    "loads %s relative to the working directory",
+    async path => {
+      const [source] = await loadTokenSources(path, import.meta.dirname);
+
+      expect(source).toMatchObject({
+        filename: pathToFileURL(fixturePath),
+        src: { color: {}, space: {} }
+      });
+    }
+  );
 
   it("wraps parse failures with a descriptive error", async () => {
     await expect(

@@ -20,15 +20,20 @@ import type { GeneratorFunctionResult } from "@power-plant/core";
 import { defineGenerator, useExecution } from "@power-plant/core";
 import type { PrismaSchema } from "@power-plant/prisma-schema";
 import schema from "@power-plant/prisma-schema";
-import { defaultRegistry } from "@prisma/client-generator-registry";
 import { enginesVersion } from "@prisma/engines";
 import type { Generator } from "@prisma/internals";
 import prismaInternals from "@prisma/internals";
 import { readdir, readFile, stat } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import packageJson from "../package.json";
 
 const { getGenerators, parseEnvValue } = prismaInternals;
+
+// The registry's ESM build has extensionless relative imports that Node can't resolve
+const { defaultRegistry } = createRequire(import.meta.url)(
+  "@prisma/client-generator-registry"
+) as typeof import("@prisma/client-generator-registry");
 
 export interface Options {
   /**

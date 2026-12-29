@@ -18,12 +18,11 @@
 
 import type {
   ExtractedSchemaEnvelope,
-  SchemaEnvelopeOf,
-  SchemaSourceConfig
+  SchemaConfig
 } from "@power-plant/schema";
 import { mergeMetadata } from "@power-plant/schema";
-import { load } from "@stryke/resolve/load";
 import { isLoadReference } from "@stryke/resolve/type-checks";
+import { isFunction } from "@stryke/type-checks/is-function";
 import { resolveMeta, resolveMetaDescription } from "../helpers/meta";
 import { isOutputConfigObject } from "../helpers/type-checks";
 import type {
@@ -36,6 +35,7 @@ import type {
   SchemaConfigObject,
   SchemaOf
 } from "../types";
+import { load } from "./load";
 import { createSchema } from "./schema";
 
 /**
@@ -89,59 +89,43 @@ export async function createOutput<
 
   let resolvedSchema: SchemaOf<TSpec> = schema;
   if (configSchema) {
-    let resolvedConfigSchema:
-      | SchemaSourceConfig<TSpec>
-      | SchemaEnvelopeOf<TSpec>
-      | SchemaConfigObject<TSpec>
-      | undefined;
-
+    let resolvedConfigSchema: SchemaConfig<TSpec> | SchemaConfigObject<TSpec> =
+      configSchema;
     if (isLoadReference(configSchema)) {
       try {
         resolvedConfigSchema = await load<
-          | SchemaSourceConfig<TSpec>
-          | SchemaEnvelopeOf<TSpec>
-          | SchemaConfigObject<TSpec>
+          SchemaConfig<TSpec> | SchemaConfigObject<TSpec>
         >(configSchema, options);
       } catch {
-        // Do nothing
+        // The reference can point to a TypeScript type, which has no value to load. `createSchema` extracts it, or reports why it can not be resolved.
       }
+    }
+
+    resolvedSchema = await createSchema<TSpec>(resolvedConfigSchema, options);
+    resolvedSchema.schema = mergeMetadata<TSpec>(
+      resolvedSchema.schema,
+      schema.schema
+    );
+  }
+
+  let resolvedOutput: OutputFunction<TSpec, TOptions, TReturns>;
+  if (isFunction(output)) {
+    resolvedOutput = output;
+  } else {
+    const loaded = await load<
+      | OutputFunction<TSpec, TOptions, TReturns>
+      | OutputConfigObject<TSpec, TOptions, TReturns>
+    >(output, options);
+
+    if (isOutputConfigObject<TSpec, TOptions, TReturns>(loaded)) {
+      resolvedOutput = await createOutput<TSpec, TOptions, TReturns>(
+        resolvedSchema,
+        loaded.output,
+        options
+      ).then(s => s.output);
     } else {
-      resolvedConfigSchema = configSchema;
+      resolvedOutput = loaded;
     }
-
-    if (resolvedConfigSchema) {
-      resolvedSchema = await createSchema<TSpec>(resolvedConfigSchema, options);
-      resolvedSchema.schema = mergeMetadata<TSpec>(
-        resolvedSchema.schema,
-        schema.schema
-      );
-    }
-  }
-
-  let resolvedOutput!: OutputFunction<TSpec, TOptions, TReturns>;
-  if (isLoadReference(output)) {
-    try {
-      const loaded = await load<
-        | OutputFunction<TSpec, TOptions, TReturns>
-        | OutputConfigObject<TSpec, TOptions, TReturns>
-      >(output, options);
-
-      if (isOutputConfigObject<TSpec, TOptions, TReturns>(loaded)) {
-        resolvedOutput = await createOutput<TSpec, TOptions, TReturns>(
-          resolvedSchema,
-          loaded.output,
-          options
-        ).then(s => s.output);
-      } else {
-        resolvedOutput = loaded;
-      }
-    } catch {
-      // Do nothing
-    }
-  }
-
-  if (!resolvedOutput) {
-    resolvedOutput = output as OutputFunction<TSpec, TOptions, TReturns>;
   }
 
   return {

@@ -16,8 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { load } from "@stryke/resolve/load";
-import { isLoadReference } from "@stryke/resolve/type-checks";
+import { isFunction } from "@stryke/type-checks/is-function";
 import { isFormatterConfigObject } from "../helpers/type-checks";
 import type {
   Formatter,
@@ -26,6 +25,7 @@ import type {
   FormatterFunction,
   InferCreateFormatterOptions
 } from "../types";
+import { load } from "./load";
 
 /**
  * Normalizes any accepted formatter config into a concrete formatter descriptor.
@@ -42,29 +42,23 @@ export async function createFormatter<TSpec, TOptions extends object>(
     ? config
     : { format: config, meta: undefined };
 
-  let resolvedFormatter!: FormatterFunction<TSpec, TOptions>;
+  let resolvedFormatter: FormatterFunction<TSpec, TOptions>;
   let resolvedMeta = meta;
-  if (isLoadReference(format)) {
-    try {
-      const loaded = await load<
-        | FormatterFunction<TSpec, TOptions>
-        | FormatterConfigObject<TSpec, TOptions>
-      >(format, options);
+  if (isFunction(format)) {
+    resolvedFormatter = format;
+  } else {
+    const loaded = await load<
+      | FormatterFunction<TSpec, TOptions>
+      | FormatterConfigObject<TSpec, TOptions>
+    >(format, options);
 
-      if (isFormatterConfigObject<TSpec, TOptions>(loaded)) {
-        const created = await createFormatter<TSpec, TOptions>(loaded, options);
-        resolvedFormatter = created.format;
-        resolvedMeta ??= created.meta;
-      } else {
-        resolvedFormatter = loaded;
-      }
-    } catch {
-      // Do nothing
+    if (isFormatterConfigObject<TSpec, TOptions>(loaded)) {
+      const created = await createFormatter<TSpec, TOptions>(loaded, options);
+      resolvedFormatter = created.format;
+      resolvedMeta ??= created.meta;
+    } else {
+      resolvedFormatter = loaded;
     }
-  }
-
-  if (!resolvedFormatter) {
-    resolvedFormatter = format as FormatterFunction<TSpec, TOptions>;
   }
 
   return {

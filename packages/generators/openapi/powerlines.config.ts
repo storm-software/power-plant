@@ -17,17 +17,37 @@
  ------------------------------------------------------------------- */
 
 import { defineConfig } from "@power-plant/tools-config/powerlines.shared";
+import { plugin as babel } from "@powerlines/plugin-babel";
 import { plugin as tsdown } from "@powerlines/plugin-tsdown";
 
 const config = defineConfig({
-  input: ["src/*.ts", "src/contexts/*.ts", "src/components/*{.tsx,.ts}"],
+  input: ["src/*{.tsx,.ts}", "src/contexts/*.ts", "src/components/*{.tsx,.ts}"],
   output: {
-    format: ["cjs", "esm"]
+    // `@alloy-js/core` uses top-level await, so it can never be loaded with `require()`
+    format: "esm"
   },
   resolve: {
     external: ["@power-plant/alloy-js", "@alloy-js/core"]
   },
-  plugins: [tsdown()]
+  plugins: [tsdown(), babel()],
+  babel: {
+    skipConfigResolution: true,
+    presets: [
+      "@babel/preset-typescript",
+      [
+        "@alloy-js/babel-preset",
+        {},
+        (_: string, id: string) => id.endsWith(".tsx")
+      ]
+    ]
+  },
+  tsdown: {
+    inputOptions: {
+      transform: {
+        jsx: "preserve"
+      }
+    }
+  }
 });
 
 export default config;

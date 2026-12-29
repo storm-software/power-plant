@@ -252,7 +252,7 @@ declare module "@asyncapi/generator" {
    */
   export type GeneratorHooks = Record<string, GeneratorHook[]>;
 
-  export class Generator {
+  export default class Generator {
     /**
      * Instantiates a new Generator object.
      *

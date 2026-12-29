@@ -16,6 +16,7 @@
 
  ------------------------------------------------------------------- */
 
+import { isEffectJsonSchemaDocument } from "@power-plant/schema";
 import { isSetObject } from "@stryke/type-checks/is-set-object";
 import type {
   FormatterConfigObject,
@@ -95,6 +96,9 @@ export function isSchemaConfigObject<TSpec>(
   config: unknown
 ): config is SchemaConfigObject<TSpec> {
   return (
-    isSetObject(config) && "schema" in config && config.schema !== undefined
+    isSetObject(config) &&
+    "schema" in config &&
+    config.schema !== undefined &&
+    !isEffectJsonSchemaDocument(config)
   );
 }

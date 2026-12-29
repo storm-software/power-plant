@@ -37,6 +37,8 @@ const config = defineConfig({
     ]
   },
   output: {
+    // `@alloy-js/core` uses top-level await, so it can never be loaded with `require()`
+    format: "esm",
     minify: false
   },
   tsdown: {

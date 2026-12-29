@@ -16,16 +16,12 @@
 
  ------------------------------------------------------------------- */
 
-import { schemas } from "@asyncapi/specs";
+import specs from "@asyncapi/specs";
 import { defineSchema } from "@power-plant/core";
-import { z } from "zod";
+import type { SchemaConfig } from "@power-plant/schema";
 import packageJson from "../package.json";
 
-const asyncapiSchema = z.fromJSONSchema(
-  schemas["3.1.0"] as z.core.JSONSchema.JSONSchema,
-  { defaultTarget: "draft-7" }
-);
-export type AsyncAPISchema = z.infer<typeof asyncapiSchema>;
+export type AsyncAPISchema = unknown;
 
 export default defineSchema<AsyncAPISchema>({
   meta: {
@@ -50,5 +46,6 @@ export default defineSchema<AsyncAPISchema>({
       }
     ]
   },
-  schema: asyncapiSchema
+  // Kept as JSON Schema because `z.fromJSONSchema` rejects its absolute `$ref`s
+  schema: specs.schemas["3.1.0"] as SchemaConfig<AsyncAPISchema>
 });

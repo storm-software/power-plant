@@ -17,11 +17,14 @@
  ------------------------------------------------------------------- */
 
 import type { UnnormalizedTypeDefPointer } from "@graphql-tools/load";
+import { extractFileReference } from "@stryke/convert/extract-file-reference";
+import { loadSafe } from "@stryke/resolve/load";
 import { isFileReference } from "@stryke/resolve/type-checks";
 import type { LoadReference } from "@stryke/resolve/types";
 import { isString } from "@stryke/type-checks/is-string";
 import { isURL } from "@stryke/type-checks/is-url";
 import { GraphQLError } from "graphql";
+import { resolve } from "node:path";
 
 /**
  * Converts a Power Plant {@link LoadReference} into a pointer understood by `@graphql-tools/load`.
@@ -45,6 +48,34 @@ export function toSchemaPointer(
   }
 
   return String(reference);
+}
+
+/**
+ * Loads the export that a reference such as `"./operations.ts#Viewer"` points to.
+ *
+ * @param reference - The reference to load.
+ * @param cwd - The working directory used to resolve relative paths.
+ * @returns The exported value, or `undefined` if the reference does not name an export of a script or it can not be loaded.
+ */
+export async function loadModuleExport(
+  reference: LoadReference,
+  cwd: string
+): Promise<unknown> {
+  if (!isString(reference) && !isFileReference(reference)) {
+    return undefined;
+  }
+
+  const fileReference = extractFileReference(reference);
+  if (!fileReference?.export || !/\.[cm]?[jt]sx?$/.test(fileReference.file)) {
+    return undefined;
+  }
+
+  // The loader does not accept paths that start with `./` or `../`.
+  const file = /^\.{1,2}[/\\]/.test(fileReference.file)
+    ? resolve(cwd, fileReference.file)
+    : fileReference.file;
+
+  return loadSafe({ file, export: fileReference.export }, { cwd });
 }
 
 /**

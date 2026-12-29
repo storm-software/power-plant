@@ -97,6 +97,7 @@
   "dependencies": {
     "@power-plant/core": "workspace:*",
     "@power-plant/schema": "workspace:*",
+    "@stryke/convert": "catalog:",
     "@stryke/path": "catalog:",
     "@stryke/resolve": "catalog:",
     "@stryke/type-checks": "catalog:",

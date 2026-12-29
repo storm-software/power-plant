@@ -19,7 +19,6 @@
 import type { SchemaConfig } from "@power-plant/schema";
 import { mapStorageToFileSystem } from "@power-plant/schema/storage";
 import { toArray } from "@stryke/convert/to-array";
-import { load } from "@stryke/resolve/load";
 import { isFunction } from "@stryke/type-checks/is-function";
 import type { UserConfig } from "vite";
 import { callAsyncExecutionContext } from "../context";
@@ -30,11 +29,13 @@ import type {
   GeneratorConfigObject,
   GeneratorFunction,
   InferCreateGeneratorOptions,
+  InputConfigObject,
   SessionContext
 } from "../types";
 import { createExecutionContext } from "./context";
 import { createFormatter } from "./formatter";
 import { createInput } from "./input";
+import { load } from "./load";
 import { createOutput } from "./output";
 import {
   assertGeneratorConfigSchemasDoNotContradict,
@@ -90,7 +91,11 @@ export async function createGenerator<
   let inputConfig = configObject.input;
   if (!inputConfig) {
     if ((options as { inputPath: any }).inputPath) {
-      inputConfig = "@power-plant/unstorage-input";
+      // Loaded here because `createInput` treats a string that can not be loaded as the specification.
+      inputConfig = await load<InputConfigObject<TSpec, TOptions>>(
+        "@power-plant/unstorage-input",
+        { cwd: sessionContext.cwd }
+      );
     } else {
       throw new Error(
         "No input configuration provided. Please provide an input configuration, a valid specification, or a `inputPath` option that points to a valid input file."

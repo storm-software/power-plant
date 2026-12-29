@@ -1,3 +1,4 @@
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import {
   generateParserCode,
@@ -57,31 +58,17 @@ describe("schema/src/codegen.ts", () => {
   const compileParserSource = (
     source: string
   ): ((value: unknown) => unknown) => {
-    // Remove the TypeScript class definition and keep only the executable JavaScript
-    let executable = source;
-
-    // Remove "export " keyword prefix
-    executable = executable.replace(/^export\s+/gm, "");
-
-    // Find and remove the "class ParserError" TypeScript definition
-    // It starts with "export class ParserError" or "class ParserError" and continues until we see a function
-    const classStart = executable.indexOf("class ParserError");
-    if (classStart >= 0) {
-      const classEnd = executable.indexOf("function", classStart);
-      if (classEnd >= 0) {
-        executable =
-          executable.substring(0, classStart) + executable.substring(classEnd);
+    const { outputText } = ts.transpileModule(source, {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2022
       }
-    }
-
-    // Remove TypeScript "as" type assertions with their types (including generics)
-    // Matches: " as SomeType" or " as SomeType<...>"
-    executable = executable.replace(/\s+as\s+\w+(?:<[^>]+>)*/g, "");
+    });
 
     // eslint-disable-next-line no-new-func
-    return new Function(`${executable}\nreturn parse;`)() as (
-      value: unknown
-    ) => unknown;
+    return new Function(
+      `const exports = {};\n${outputText}\nreturn exports.parse;`
+    )() as (value: unknown) => unknown;
   };
 
   it("generateParserCode returns standalone parser source", () => {
@@ -92,8 +79,8 @@ describe("schema/src/codegen.ts", () => {
     });
 
     expect(typeof code).toBe("string");
-    expect(code).toContain("export class ParserError");
-    expect(code).toContain("export function parse");
+    expect(code).toContain("export function parseSafe(");
+    expect(code).toContain("export function parse(");
   });
 
   it("generateParserCode parser handles coercion and defaults", () => {
@@ -117,31 +104,19 @@ describe("schema/src/codegen.ts", () => {
     });
   });
 
-  /**
-   * Extracts the generated standalone parser from {@link generateParserCode} output
-   * and evaluates it into a callable `parse` function.
-   */
-  const compileParser = async (
-    schema: Parameters<typeof generateParserCode>[0]
-  ): Promise<(value: unknown) => unknown> => {
-    const code = await generateParserCode(schema);
-    const parserStart = code.indexOf("export class ParserError");
-    const parserSource = parserStart >= 0 ? code.slice(parserStart) : "";
-
-    return compileParserSource(parserSource);
-  };
-
-  it("generateParserCode parser coerces primitives and applies defaults", async () => {
-    const parse = await compileParser({
-      $id: "example",
-      type: "object",
-      properties: {
-        name: { type: "string", default: "anonymous" },
-        age: { type: "integer" },
-        active: { type: "boolean" }
-      },
-      required: ["age"]
-    });
+  it("generateParserCode parser coerces primitives and applies defaults", () => {
+    const parse = compileParserSource(
+      generateParserCode({
+        $id: "example",
+        type: "object",
+        properties: {
+          name: { type: "string", default: "anonymous" },
+          age: { type: "integer" },
+          active: { type: "boolean" }
+        },
+        required: ["age"]
+      })
+    );
 
     expect(parse({ age: "42", active: "true" })).toEqual({
       name: "anonymous",
@@ -150,13 +125,15 @@ describe("schema/src/codegen.ts", () => {
     });
   });
 
-  it("generateParserCode parser throws for input that cannot be converted", async () => {
-    const parse = await compileParser({
-      $id: "example",
-      type: "object",
-      properties: { age: { type: "integer" } },
-      required: ["age"]
-    });
+  it("generateParserCode parser throws for input that cannot be converted", () => {
+    const parse = compileParserSource(
+      generateParserCode({
+        $id: "example",
+        type: "object",
+        properties: { age: { type: "integer" } },
+        required: ["age"]
+      })
+    );
 
     expect(() => parse({})).toThrowError(/Required property is missing/u);
     expect(() => parse({ age: "not-a-number" })).toThrowError(
@@ -164,18 +141,20 @@ describe("schema/src/codegen.ts", () => {
     );
   });
 
-  it("generateParserCode parser resolves local $ref definitions", async () => {
-    const parse = await compileParser({
-      $id: "example",
-      type: "object",
-      properties: { child: { $ref: "#/$defs/Child" } },
-      $defs: {
-        Child: {
-          type: "object",
-          properties: { count: { type: "integer" } }
+  it("generateParserCode parser resolves local $ref definitions", () => {
+    const parse = compileParserSource(
+      generateParserCode({
+        $id: "example",
+        type: "object",
+        properties: { child: { $ref: "#/$defs/Child" } },
+        $defs: {
+          Child: {
+            type: "object",
+            properties: { count: { type: "integer" } }
+          }
         }
-      }
-    });
+      })
+    );
 
     expect(parse({ child: { count: "7" } })).toEqual({ child: { count: 7 } });
   });

@@ -114,6 +114,7 @@ catalog:
   c12: ^3.3.4
   copyfiles: ^2.4.1
   defu: ^6.1.7
+  effect: ^4.2.2
   eslint: ^10.17.0
   graphql: ^17.1.0
   handlebars: ^4.7.10
@@ -159,6 +160,7 @@ overrides:
   "@power-plant/dtcg-schema": workspace:*
   "@power-plant/prisma-schema": workspace:*
   "@power-plant/prisma-input": workspace:*
+  "@power-plant/openapi-input": workspace:*
   "@power-plant/capnp-schema": workspace:*
   "@power-plant/capnp-input": workspace:*
   "@power-plant/hey-api": workspace:*
@@ -166,6 +168,7 @@ overrides:
   "@power-plant/graphql-codegen": workspace:*
   "@power-plant/alloy-js": workspace:*
   "@power-plant/handlebars": workspace:*
+  "@power-plant/effect": workspace:*
   "@power-plant/terrazzo": workspace:*
   "@power-plant/style-dictionary": workspace:*
   "@power-plant/content-collections": workspace:*

@@ -18,9 +18,14 @@
 
 import { getSchemaSources } from "@power-plant/graphql-schema/codegen";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { input } from "../src/input";
-import { toSchemaPointer } from "../src/pointer";
+import { toSchemaPointer } from "../src/utilities";
+
+vi.mock("@power-plant/core/context", async importOriginal => ({
+  ...(await importOriginal<typeof import("@power-plant/core/context")>()),
+  useExecution: () => ({ cwd: import.meta.dirname })
+}));
 
 const fixturePath = fileURLToPath(
   new URL("./fixtures/schema.graphql", import.meta.url)

@@ -18,11 +18,9 @@
 
 import type {
   ExtractedSchemaEnvelope,
-  SchemaEnvelopeOf,
-  SchemaSourceConfig
+  SchemaConfig
 } from "@power-plant/schema";
 import { mergeMetadata } from "@power-plant/schema";
-import { load } from "@stryke/resolve/load";
 import { isLoadReference } from "@stryke/resolve/type-checks";
 import { resolveMeta, resolveMetaDescription } from "../helpers/meta";
 import { isInputConfigObject } from "../helpers/type-checks";
@@ -36,6 +34,7 @@ import type {
   SchemaConfigObject,
   SchemaOf
 } from "../types";
+import { load } from "./load";
 import { createSchema } from "./schema";
 
 /**
@@ -85,33 +84,23 @@ export async function createInput<TSpec, TOptions extends object>(
 
   let resolvedSchema: SchemaOf<TSpec> = schema;
   if (inputSchema) {
-    let resolvedInputSchema:
-      | SchemaSourceConfig<TSpec>
-      | SchemaEnvelopeOf<TSpec>
-      | SchemaConfigObject<TSpec>
-      | undefined;
-
+    let resolvedInputSchema: SchemaConfig<TSpec> | SchemaConfigObject<TSpec> =
+      inputSchema;
     if (isLoadReference(inputSchema)) {
       try {
         resolvedInputSchema = await load<
-          | SchemaSourceConfig<TSpec>
-          | SchemaEnvelopeOf<TSpec>
-          | SchemaConfigObject<TSpec>
+          SchemaConfig<TSpec> | SchemaConfigObject<TSpec>
         >(inputSchema, options);
       } catch {
-        // Do nothing
+        // The reference can point to a TypeScript type, which has no value to load. `createSchema` extracts it, or reports why it can not be resolved.
       }
-    } else {
-      resolvedInputSchema = inputSchema;
     }
 
-    if (resolvedInputSchema) {
-      resolvedSchema = await createSchema<TSpec>(resolvedInputSchema, options);
-      resolvedSchema.schema = mergeMetadata<TSpec>(
-        resolvedSchema.schema,
-        schema.schema
-      );
-    }
+    resolvedSchema = await createSchema<TSpec>(resolvedInputSchema, options);
+    resolvedSchema.schema = mergeMetadata<TSpec>(
+      resolvedSchema.schema,
+      schema.schema
+    );
   }
 
   let resolvedInput!: InputFunction<TSpec, TOptions> | TSpec;

@@ -19,12 +19,17 @@
 import type { CodeFileLoaderConfig } from "@graphql-tools/code-file-loader";
 import type { LoadSchemaOptions } from "@graphql-tools/load";
 import type { LoadReference } from "@stryke/resolve/types";
+import type { EffectOperations } from "./effect";
 
 export interface Options
   extends Omit<LoadSchemaOptions, "loaders" | "cwd">, CodeFileLoaderConfig {
   /**
    * Pointer to the GraphQL schema source. Supports local files, globs, URLs,
    * introspection JSON, and remote schema endpoints.
+   *
+   * Also accepts operations or groups defined with `effect/graphql`, either directly or
+   * as a reference to a module export (for example `"./operations.ts#Viewer"`). The
+   * resulting schema only contains what those operations use.
    */
-  inputPath: LoadReference;
+  inputPath: LoadReference | EffectOperations;
 }

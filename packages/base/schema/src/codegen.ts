@@ -264,7 +264,8 @@ export function generateParserCode(
           ...rootSchema.$defs
         };
 
-  const tempCounter = {} as Record<string, number>;
+  // The generated functions already have parameters named `value` and `path`.
+  const tempCounter: Record<string, number> = { value: 1, path: 1 };
   function nextTemp(prefix: string): string {
     const id = tempCounter[prefix] ?? 0;
     tempCounter[prefix] = id + 1;

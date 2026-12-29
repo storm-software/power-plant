@@ -26,8 +26,8 @@ import {
 } from "@stryke/type-checks";
 import type { FileReference } from "@stryke/types/configuration";
 import type {
-  FunctionArg as UntypedFunctionArg,
   InputObject as UntypedConfigObject,
+  FunctionArg as UntypedFunctionArg,
   Schema as UntypedSchema,
   TypeDescriptor as UntypedTypeDescriptor
 } from "untyped";
@@ -38,7 +38,8 @@ import {
   JSON_SCHEMA_TYPES
 } from "./constants";
 import type {
-  ExtractedSchemaEnvelope as SchemaWithSource,
+  EffectJsonSchemaDocument,
+  EffectSchema,
   JsonSchema,
   JsonSchemaAllOf,
   JsonSchemaAny,
@@ -71,8 +72,19 @@ import type {
   JsonSchemaUnion,
   JsonSchemaUnknown,
   SchemaEnvelope,
-  SchemaEnvelopeOf
+  SchemaEnvelopeOf,
+  ExtractedSchemaEnvelope as SchemaWithSource
 } from "./types";
+
+const EFFECT_SCHEMA_TYPE_ID = "~effect/Schema/Schema";
+
+const EFFECT_JSON_SCHEMA_DIALECTS = [
+  "draft-04",
+  "draft-07",
+  "draft-2020-12",
+  "openapi-3.0",
+  "openapi-3.1"
+];
 
 /**
  * Checks if the provided entry is a file reference.
@@ -1241,6 +1253,43 @@ export function isValibotSchema(
     isFunction(schema.reference) &&
     isSetString(schema.expects) &&
     isFunction(schema["~run"])
+  );
+}
+
+/**
+ * Type guard for [Effect](https://effect.website/docs/v4/schema/introduction) (v4) Schema values.
+ *
+ * @remarks
+ * Effect schemas are functions at runtime, so object-based guards such as `isSetObject` reject them. The check uses Effect's type identifier rather than `Schema.isSchema` so that the optional `effect` package is not loaded.
+ *
+ * @param input - The value to check.
+ * @returns True if the input is an Effect Schema, false otherwise.
+ */
+export function isEffectSchema(input: unknown): input is EffectSchema {
+  return (
+    (isFunction(input) || isSetObject(input)) &&
+    (input as unknown as Record<string, unknown>)[EFFECT_SCHEMA_TYPE_ID] ===
+      EFFECT_SCHEMA_TYPE_ID
+  );
+}
+
+/**
+ * Type guard for the `Document` type of Effect's `JsonSchema` module.
+ *
+ * @param input - The value to check.
+ * @returns True if the input is an Effect JSON Schema document, false otherwise.
+ */
+export function isEffectJsonSchemaDocument(
+  input: unknown
+): input is EffectJsonSchemaDocument {
+  return (
+    isSetObject(input) &&
+    "dialect" in input &&
+    EFFECT_JSON_SCHEMA_DIALECTS.includes(input.dialect as string) &&
+    "schema" in input &&
+    typeof input.schema === "object" &&
+    "definitions" in input &&
+    typeof input.definitions === "object"
   );
 }
 

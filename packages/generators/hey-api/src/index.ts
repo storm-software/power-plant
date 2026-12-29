@@ -17,7 +17,6 @@
  ------------------------------------------------------------------- */
 
 import type { UserConfig } from "@hey-api/openapi-ts";
-import { createClient } from "@hey-api/openapi-ts";
 import type { GeneratorFunctionResult } from "@power-plant/core";
 import { defineGenerator, useExecution } from "@power-plant/core";
 import type { OpenAPISchema } from "@power-plant/openapi-schema";
@@ -51,6 +50,8 @@ export default defineGenerator<OpenAPISchema, Arrayable<UserConfig>, void>({
     options
   ): Promise<GeneratorFunctionResult<OpenAPISchema, Arrayable<UserConfig>>> => {
     const { cwd } = useExecution();
+    // ESM-only package, so a static import would break the CJS build
+    const { createClient } = await import("@hey-api/openapi-ts");
 
     const context = await createClient(
       toArray(options).map(option => ({
