@@ -676,20 +676,6 @@
       }
     },
     "./package.json": "./package.json",
-    "./render": {
-      "require": {
-        "types": "./dist/render.d.cts",
-        "default": "./dist/render.cjs"
-      },
-      "import": {
-        "types": "./dist/render.d.mts",
-        "default": "./dist/render.mjs"
-      },
-      "default": {
-        "types": "./dist/render.d.mts",
-        "default": "./dist/render.mjs"
-      }
-    },
     "./python": {
       "require": {
         "types": "./dist/python/index.d.cts",
@@ -730,6 +716,20 @@
       "default": {
         "types": "./dist/python/components/python-file.d.mts",
         "default": "./dist/python/components/python-file.mjs"
+      }
+    },
+    "./render": {
+      "require": {
+        "types": "./dist/render.d.cts",
+        "default": "./dist/render.cjs"
+      },
+      "import": {
+        "types": "./dist/render.d.mts",
+        "default": "./dist/render.mjs"
+      },
+      "default": {
+        "types": "./dist/render.d.mts",
+        "default": "./dist/render.mjs"
       }
     },
     "./rust": {
