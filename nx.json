@@ -34,5 +34,8 @@
     "applyChanges": true,
     "globalGenerators": ["@nx/js:typescript-sync"]
   },
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  }
 }

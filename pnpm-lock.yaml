@@ -217,15 +217,24 @@ catalogs:
     '@alloy-js/core':
       specifier: ^0.26.0
       version: 0.26.0
+    '@alloy-js/csharp':
+      specifier: ^0.26.0
+      version: 0.26.0
     '@alloy-js/go':
       specifier: ^0.3.3
       version: 0.3.3
+    '@alloy-js/java':
+      specifier: ^0.26.0
+      version: 0.26.0
     '@alloy-js/json':
       specifier: ^0.26.0
       version: 0.26.0
     '@alloy-js/markdown':
       specifier: ^0.26.0
       version: 0.26.0
+    '@alloy-js/python':
+      specifier: ^0.7.0
+      version: 0.7.0
     '@alloy-js/rust':
       specifier: ^0.1.0
       version: 0.1.0
@@ -1058,15 +1067,24 @@ importers:
       '@alloy-js/core':
         specifier: 'catalog:'
         version: 0.26.0
+      '@alloy-js/csharp':
+        specifier: 'catalog:'
+        version: 0.26.0
       '@alloy-js/go':
         specifier: 'catalog:'
         version: 0.3.3
+      '@alloy-js/java':
+        specifier: 'catalog:'
+        version: 0.26.0
       '@alloy-js/json':
         specifier: 'catalog:'
         version: 0.26.0
       '@alloy-js/markdown':
         specifier: 'catalog:'
         version: 0.26.0
+      '@alloy-js/python':
+        specifier: 'catalog:'
+        version: 0.7.0
       '@alloy-js/rust':
         specifier: 'catalog:'
         version: 0.1.0
@@ -2100,14 +2118,26 @@ packages:
   '@alloy-js/core@0.26.0':
     resolution: {integrity: sha512-E1QloOz5kJgcmAVhOGxgaROIYRO8/B44L3WiftoFEld4SdFpwDCdYSgojjLF9THuPpezRtz8PhTfLgk4pS8SMw==}
 
+  '@alloy-js/csharp@0.26.0':
+    resolution: {integrity: sha512-hqyH55izq9WKAJlTxCmP1SEZcv7BBeH56aL2EeiiKOu9qxy+ViOuPSYVV7Mi1toUxputfQaf4R9JgTByW+Tb8A==}
+
   '@alloy-js/go@0.3.3':
     resolution: {integrity: sha512-FHuNhhOUFDk0ystOJAl/4d7q+ZXr5/tgFFL0mC8DKw1tOKtuTezJXF+HJjZKwkLyrzepQ2fAy+AZAVmYM+WExA==}
+
+  '@alloy-js/java@0.26.0':
+    resolution: {integrity: sha512-Ta22Jx3+9OcI/aVvlq5mYU6JsX8P3PZuUrmPeOTiKnvOm0hb0Yf2FTjtslfXdiOnMHd6EBE+DE+Xbjt7BEDojA==}
 
   '@alloy-js/json@0.26.0':
     resolution: {integrity: sha512-mE6zFwGL9/5Vyssl5i8OdzHMxqZIcNcM7far8+0MBOfZ/w2MNp8zgxF/AZx/6LSdOqCkQDkN/0sP/ir1Z+PNFg==}
 
   '@alloy-js/markdown@0.26.0':
     resolution: {integrity: sha512-N5SE+mX/dwbELL0ljIJYJ+t9dbGjz/uB48xZEmS7uzoPMIAo3rmQxYed+47PO66o3kBC0iFAJauoWzlMYk8F7w==}
+
+  '@alloy-js/msbuild@0.26.0':
+    resolution: {integrity: sha512-xEAaN9iAMM22QO3AnEUiY8Hy4w1J7QcjSiSos7hNod3u19xP0nupYDGF1Nu8bvEHWBiGsiWFLKot1utUwsEESg==}
+
+  '@alloy-js/python@0.7.0':
+    resolution: {integrity: sha512-YIEwSDJKFLqt0lAmVAZpcXYrfkaLvPhv/1E9eLOkTcyNhGdyxqgSR1k3J/80DuPA6WKG6LmOV1V0GYg2hteboA==}
 
   '@alloy-js/rust@0.1.0':
     resolution: {integrity: sha512-Qi2O40gACzJs+F5yHkYZQ96jnpzj7x9NcdmnZh7CZ1kDgZzh405QFKAo9raaVKZ/r8pf+ieLfeBzqOzRma5sow==}
@@ -12783,6 +12813,11 @@ packages:
     resolution: {integrity: sha512-UKybllYNheWac61Ia7T6fzuQNDZimFIpCg2w6hHjgV1Qu0w1TV0LlSgryUGzM0bkKQCBhy2FDhEELB73Kb0kAg==}
     engines: {node: '>=20'}
 
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
+    engines: {node: '>= 20'}
+    hasBin: true
+
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
@@ -17015,7 +17050,27 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
+  '@alloy-js/csharp@0.26.0':
+    dependencies:
+      '@alloy-js/core': 0.26.0
+      '@alloy-js/msbuild': 0.26.0
+      change-case: 5.4.4
+      marked: 18.4.4
+      pathe: 2.0.3
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
   '@alloy-js/go@0.3.3':
+    dependencies:
+      '@alloy-js/core': 0.26.0
+      change-case: 5.4.4
+      pathe: 2.0.3
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@alloy-js/java@0.26.0':
     dependencies:
       '@alloy-js/core': 0.26.0
       change-case: 5.4.4
@@ -17036,6 +17091,25 @@ snapshots:
     dependencies:
       '@alloy-js/core': 0.26.0
       yaml: 2.9.1
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@alloy-js/msbuild@0.26.0':
+    dependencies:
+      '@alloy-js/core': 0.26.0
+      change-case: 5.4.4
+      marked: 18.4.4
+      pathe: 2.0.3
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@alloy-js/python@0.7.0':
+    dependencies:
+      '@alloy-js/core': 0.26.0
+      change-case: 5.4.4
+      pathe: 2.0.3
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -30972,6 +31046,8 @@ snapshots:
       string-width: 8.1.0
     transitivePeerDependencies:
       - supports-color
+
+  marked@18.4.4: {}
 
   math-intrinsics@1.1.0: {}
 

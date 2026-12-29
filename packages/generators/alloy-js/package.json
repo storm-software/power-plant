@@ -297,6 +297,48 @@
         "default": "./dist/core/types/components.mjs"
       }
     },
+    "./csharp": {
+      "require": {
+        "types": "./dist/csharp/index.d.cts",
+        "default": "./dist/csharp/index.cjs"
+      },
+      "import": {
+        "types": "./dist/csharp/index.d.mts",
+        "default": "./dist/csharp/index.mjs"
+      },
+      "default": {
+        "types": "./dist/csharp/index.d.mts",
+        "default": "./dist/csharp/index.mjs"
+      }
+    },
+    "./csharp/components": {
+      "require": {
+        "types": "./dist/csharp/components/index.d.cts",
+        "default": "./dist/csharp/components/index.cjs"
+      },
+      "import": {
+        "types": "./dist/csharp/components/index.d.mts",
+        "default": "./dist/csharp/components/index.mjs"
+      },
+      "default": {
+        "types": "./dist/csharp/components/index.d.mts",
+        "default": "./dist/csharp/components/index.mjs"
+      }
+    },
+    "./csharp/components/csharp-file": {
+      "require": {
+        "types": "./dist/csharp/components/csharp-file.d.cts",
+        "default": "./dist/csharp/components/csharp-file.cjs"
+      },
+      "import": {
+        "types": "./dist/csharp/components/csharp-file.d.mts",
+        "default": "./dist/csharp/components/csharp-file.mjs"
+      },
+      "default": {
+        "types": "./dist/csharp/components/csharp-file.d.mts",
+        "default": "./dist/csharp/components/csharp-file.mjs"
+      }
+    },
     "./generate": {
       "require": {
         "types": "./dist/generate.d.cts",
@@ -451,6 +493,48 @@
         "default": "./dist/hcl/components/terraform-file.mjs"
       }
     },
+    "./java": {
+      "require": {
+        "types": "./dist/java/index.d.cts",
+        "default": "./dist/java/index.cjs"
+      },
+      "import": {
+        "types": "./dist/java/index.d.mts",
+        "default": "./dist/java/index.mjs"
+      },
+      "default": {
+        "types": "./dist/java/index.d.mts",
+        "default": "./dist/java/index.mjs"
+      }
+    },
+    "./java/components": {
+      "require": {
+        "types": "./dist/java/components/index.d.cts",
+        "default": "./dist/java/components/index.cjs"
+      },
+      "import": {
+        "types": "./dist/java/components/index.d.mts",
+        "default": "./dist/java/components/index.mjs"
+      },
+      "default": {
+        "types": "./dist/java/components/index.d.mts",
+        "default": "./dist/java/components/index.mjs"
+      }
+    },
+    "./java/components/java-file": {
+      "require": {
+        "types": "./dist/java/components/java-file.d.cts",
+        "default": "./dist/java/components/java-file.cjs"
+      },
+      "import": {
+        "types": "./dist/java/components/java-file.d.mts",
+        "default": "./dist/java/components/java-file.mjs"
+      },
+      "default": {
+        "types": "./dist/java/components/java-file.d.mts",
+        "default": "./dist/java/components/java-file.mjs"
+      }
+    },
     "./markdown": {
       "require": {
         "types": "./dist/markdown/index.d.cts",
@@ -590,6 +674,48 @@
       "default": {
         "types": "./dist/render.d.mts",
         "default": "./dist/render.mjs"
+      }
+    },
+    "./python": {
+      "require": {
+        "types": "./dist/python/index.d.cts",
+        "default": "./dist/python/index.cjs"
+      },
+      "import": {
+        "types": "./dist/python/index.d.mts",
+        "default": "./dist/python/index.mjs"
+      },
+      "default": {
+        "types": "./dist/python/index.d.mts",
+        "default": "./dist/python/index.mjs"
+      }
+    },
+    "./python/components": {
+      "require": {
+        "types": "./dist/python/components/index.d.cts",
+        "default": "./dist/python/components/index.cjs"
+      },
+      "import": {
+        "types": "./dist/python/components/index.d.mts",
+        "default": "./dist/python/components/index.mjs"
+      },
+      "default": {
+        "types": "./dist/python/components/index.d.mts",
+        "default": "./dist/python/components/index.mjs"
+      }
+    },
+    "./python/components/python-file": {
+      "require": {
+        "types": "./dist/python/components/python-file.d.cts",
+        "default": "./dist/python/components/python-file.cjs"
+      },
+      "import": {
+        "types": "./dist/python/components/python-file.d.mts",
+        "default": "./dist/python/components/python-file.mjs"
+      },
+      "default": {
+        "types": "./dist/python/components/python-file.d.mts",
+        "default": "./dist/python/components/python-file.mjs"
       }
     },
     "./rust": {
@@ -978,9 +1104,12 @@
   "files": ["dist"],
   "dependencies": {
     "@alloy-js/core": "catalog:",
+    "@alloy-js/csharp": "catalog:",
     "@alloy-js/go": "catalog:",
+    "@alloy-js/java": "catalog:",
     "@alloy-js/json": "catalog:",
     "@alloy-js/markdown": "catalog:",
+    "@alloy-js/python": "catalog:",
     "@alloy-js/rust": "catalog:",
     "@alloy-js/typescript": "catalog:",
     "@power-plant/core": "workspace:*",

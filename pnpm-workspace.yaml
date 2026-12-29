@@ -13,9 +13,12 @@ catalog:
   "@ai-sdk/provider-utils": ^5.0.99
   "@alloy-js/babel-preset": ^0.4.0
   "@alloy-js/core": ^0.26.0
+  "@alloy-js/csharp": ^0.26.0
   "@alloy-js/go": ^0.3.3
+  "@alloy-js/java": ^0.26.0
   "@alloy-js/json": ^0.26.0
   "@alloy-js/markdown": ^0.26.0
+  "@alloy-js/python": ^0.7.0
   "@alloy-js/rust": ^0.1.0
   "@alloy-js/typescript": ^0.26.0
   "@asyncapi/generator": 3.3.0
