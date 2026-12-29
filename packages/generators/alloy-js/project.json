@@ -4,9 +4,24 @@
   "projectType": "library",
   "sourceRoot": "packages/generators/alloy-js/src",
   "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "inputs": [
+        "default",
+        "^production"
+      ],
+      "cache": true,
+      "options": {
+        "cwd": "packages/generators/alloy-js",
+        "command": "vitest run --config vitest.config.mts"
+      }
+    },
     "nx-release-publish": {
       "executor": "@storm-software/workspace-tools:npm-publish",
-      "dependsOn": ["build", "^nx-release-publish"]
+      "dependsOn": [
+        "build",
+        "^nx-release-publish"
+      ]
     }
   }
 }

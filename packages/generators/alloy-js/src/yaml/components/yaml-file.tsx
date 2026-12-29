@@ -17,8 +17,7 @@
  ------------------------------------------------------------------- */
 
 import type { Children } from "@alloy-js/core";
-import { code, For, Show, splitProps } from "@alloy-js/core";
-import { isSetObject } from "@stryke/type-checks";
+import { For, Show, splitProps } from "@alloy-js/core";
 import { SingleLineComment } from "../../core/components/single-line-comment";
 import type { SourceFileProps } from "../../core/components/source-file";
 import { SourceFile } from "../../core/components/source-file";
@@ -31,55 +30,65 @@ import type {
   SourceFileHeaderProps
 } from "../../core/types/components";
 
+export type YamlValue =
+  string | number | boolean | null | undefined | YamlData | YamlValue[];
+
 export interface YamlData {
-  [key: string]: string | number | boolean | YamlData | YamlData[];
+  [key: string]: YamlValue;
 }
 
-interface YamlFileDataItemProps {
-  value: string | number | boolean | YamlData | YamlData[];
-  key?: string;
+function toYamlKey(key: string): string {
+  return /^[a-z_][\w-]*$/i.test(key) &&
+    !/^(?:true|false|null|yes|no|on|off|y|n)$/i.test(key)
+    ? key
+    : JSON.stringify(key);
 }
 
-function YamlFileDataItem({ key, value }: YamlFileDataItemProps) {
-  return (
-    <>
-      <Show when={Boolean(key)}>{code`${key}:`}</Show>
-      <Show
-        when={
-          typeof value === "string" ||
-          typeof value === "number" ||
-          typeof value === "boolean"
-        }>
-        {code`  ${String(value)}`}
-      </Show>
-      <Show when={isSetObject(value) && !Array.isArray(value)}>
-        <For each={Object.entries(value as YamlData)}>
-          {([nestedKey, nestedValue]) => (
-            <YamlFileDataItem key={nestedKey} value={nestedValue} />
-          )}
-        </For>
-      </Show>
-      <Show when={Array.isArray(value)}>
-        <For each={value as YamlData[]}>
-          {item => <YamlFileDataItem value={item} />}
-        </For>
-      </Show>
-    </>
-  );
+/**
+ * Converts a value to block-style YAML lines. Scalars are emitted as JSON, which is valid YAML and avoids ambiguous plain strings.
+ */
+function toYamlLines(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.length > 0
+      ? value.flatMap(item =>
+          toYamlLines(item).map((line, i) => `${i === 0 ? "- " : "  "}${line}`)
+        )
+      : ["[]"];
+  }
+
+  if (typeof value === "object" && value !== null) {
+    const entries = Object.entries(value).filter(
+      ([, item]) => item !== undefined
+    );
+
+    return entries.length > 0
+      ? entries.flatMap(([key, item]) => {
+          const lines = toYamlLines(item);
+
+          return typeof item === "object" &&
+            item !== null &&
+            lines[0] !== "{}" &&
+            lines[0] !== "[]"
+            ? [`${toYamlKey(key)}:`, ...lines.map(line => `  ${line}`)]
+            : [`${toYamlKey(key)}: ${lines[0]}`];
+        })
+      : ["{}"];
+  }
+
+  return [JSON.stringify(value) ?? "null"];
 }
 
 interface YamlFileDataProps {
-  data?: YamlData;
+  data: YamlData;
 }
 
-function YamlFileData({ data }: YamlFileDataProps) {
+function YamlFileData(props: YamlFileDataProps) {
   return (
     <>
-      <Show when={Boolean(data)}>
-        <For each={Object.entries(data ?? {})}>
-          {([key, value]) => <YamlFileDataItem key={key} value={value} />}
-        </For>
-      </Show>
+      <For each={toYamlLines(props.data)} hardline>
+        {line => line}
+      </For>
+      <hbr />
     </>
   );
 }
@@ -114,7 +123,7 @@ export function YamlFile(props: YamlFileProps) {
       header={<YamlFileHeader>{header}</YamlFileHeader>}
       filetype="yaml">
       <Show when={Boolean(data)}>
-        <YamlFileData data={data} />
+        <YamlFileData data={data ?? {}} />
       </Show>
       <Show when={Boolean(children)}>
         <>
@@ -143,7 +152,7 @@ export function YamlFileHeader(props: SourceFileHeaderProps) {
           <hbr />
         </>
       </Show>
-      <SingleLineComment>{HEADER_TEXT_LINE_1}</SingleLineComment>
+      <SingleLineComment variant="yaml">{HEADER_TEXT_LINE_1}</SingleLineComment>
       <hbr />
       <SingleLineComment variant="yaml">{HEADER_TEXT_LINE_2}</SingleLineComment>
       <hbr />

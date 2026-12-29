@@ -49,11 +49,9 @@ export function stringifyValue(
       : type === "boolean" || isBoolean(value)
         ? String(toBool(value))
         : type === "number" || isNumber(value)
-          ? Number.parseFloat(String(value)).toLocaleString(undefined, {
-              maximumFractionDigits: 20
-            })
+          ? String(Number.parseFloat(String(value)))
           : type === "integer"
-            ? Number.parseInt(String(value)).toLocaleString()
+            ? String(Number.parseInt(String(value)))
             : type === "string" || type === "object" || type === "array"
               ? JSON.stringify(value)
               : String(value);
@@ -823,16 +821,17 @@ export function generateParserCode(
     return lines;
   }
 
-
-  return `${Object.entries(definitions).map(
-    ([name, definition]) =>
-      `function ${toParserIdentifier(name)}(value: unknown, path: string, errors: { path: string; failure: string }[]) {
+  return `${Object.entries(definitions)
+    .map(
+      ([name, definition]) =>
+        `function ${toParserIdentifier(name)}(value: unknown, path: string, errors: { path: string; failure: string }[]) {
 let result;
 ${generateStatements(definition, "value", "path", "result", "errors").join("\n")}
 
   return result;
 }`
-  ).join("\n\n")}
+    )
+    .join("\n\n")}
 
 /**
  * Safely parses an input value into the type described by the JSON Schema, returning an array of validation errors when the value cannot be converted into a valid result.

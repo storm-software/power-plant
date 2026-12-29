@@ -57,10 +57,18 @@ export function SingleLineComment(props: SingleLineCommentProps) {
               ? "# "
               : "// ";
 
+  // Block comments are only opened once, so wrapped lines are padded instead of repeating the opener.
+  const linePrefix =
+    variant === "slash-star" ||
+    variant === "slash-star-star" ||
+    variant === "markdown"
+      ? " ".repeat(commentStart.length)
+      : commentStart;
+
   return (
     <>
       {commentStart}
-      <align string={commentStart}>
+      <align string={linePrefix}>
         <Prose>{children}</Prose>
 
         {variant === "slash-star" || variant === "slash-star-star"

@@ -19,7 +19,6 @@
 import type { Children, Namekey, Refkey } from "@alloy-js/core";
 import {
   Block,
-  code,
   For,
   MemberDeclaration,
   Name,
@@ -129,7 +128,8 @@ export function ClassDeclaration(props: ClassDeclarationProps) {
       </Show>
       <Declaration symbol={sym} export={props.export} default={props.default}>
         <MemberScope ownerSymbol={sym}>
-          {props.abstract && code`abstract `} class <Name />
+          {props.abstract ? "abstract class " : "class "}
+          <Name />
           {props.typeParameters && (
             <TypeParameters parameters={props.typeParameters} />
           )}

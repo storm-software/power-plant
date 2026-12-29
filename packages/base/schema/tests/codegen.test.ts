@@ -13,6 +13,8 @@ describe("schema/src/codegen.ts", () => {
     expect(stringifyValue("true", "boolean")).toBe("true");
     expect(stringifyValue("12.5", "number")).toBe("12.5");
     expect(stringifyValue("12", "integer")).toBe("12");
+    expect(stringifyValue(1234567.5)).toBe("1234567.5");
+    expect(stringifyValue(1000, "integer")).toBe("1000");
     expect(stringifyValue({ ok: true }, "object")).toBe('{"ok":true}');
   });
 

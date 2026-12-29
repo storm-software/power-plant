@@ -10,11 +10,13 @@ packages:
   - docs/*
 catalog:
   "@ai-sdk/provider": ^4.0.43
-  "@ai-sdk/provider-utils": ^5.0.97
+  "@ai-sdk/provider-utils": ^5.0.99
   "@alloy-js/babel-preset": ^0.4.0
   "@alloy-js/core": ^0.26.0
+  "@alloy-js/go": ^0.3.3
   "@alloy-js/json": ^0.26.0
   "@alloy-js/markdown": ^0.26.0
+  "@alloy-js/rust": ^0.1.0
   "@alloy-js/typescript": ^0.26.0
   "@asyncapi/generator": 3.3.0
   "@asyncapi/generator-hooks": ^0.1.2
@@ -45,13 +47,13 @@ catalog:
   micromatch: ^4.0.8
   openapi-typescript: ^7.13.0
   "@ls-lint/ls-lint": ^2.3.2
-  "@nx/devkit": 23.1.1
-  "@nx/eslint-plugin": 23.1.1
-  "@nx/js": 23.1.1
-  "@nx/plugin": 23.1.1
-  "@nx/vite": 23.1.1
-  "@nx/vitest": 23.1.1
-  "@nx/workspace": 23.1.1
+  "@nx/devkit": 24.2.1
+  "@nx/eslint-plugin": 24.2.1
+  "@nx/js": 24.2.1
+  "@nx/plugin": 24.2.1
+  "@nx/vite": 24.2.1
+  "@nx/vitest": 24.2.1
+  "@nx/workspace": 24.2.1
   "@deepkit/core": ^1.1.0
   "@deepkit/type": ^1.1.0
   "@deepkit/type-spec": ^1.1.0
@@ -78,28 +80,29 @@ catalog:
   "@storm-software/tsconfig": ^0.48.229
   "@storm-software/untyped": ^0.24.305
   "@storm-software/workspace-tools": ^1.297.35
-  "@stryke/convert": ^0.7.49
-  "@stryke/capnp": ^0.12.147
-  "@stryke/date": ^0.0.30
-  "@stryke/env": ^0.20.137
-  "@stryke/fs": ^0.33.120
-  "@stryke/hash": ^0.13.73
-  "@stryke/helpers": ^0.10.58
-  "@stryke/json": ^0.15.42
-  "@stryke/path": ^0.29.45
-  "@stryke/resolve": ^0.0.35
-  "@stryke/string-format": ^0.17.60
-  "@stryke/type-checks": ^0.6.51
-  "@stryke/types": ^0.12.46
-  "@stryke/unique-id": ^0.3.131
-  "@stryke/url": ^0.4.70
-  "@stryke/zod": ^0.3.64
+  "@stryke/convert": ^0.7.50
+  "@stryke/capnp": ^0.12.148
+  "@stryke/date": ^0.0.31
+  "@stryke/env": ^0.20.138
+  "@stryke/fs": ^0.33.121
+  "@stryke/hash": ^0.13.74
+  "@stryke/helpers": ^0.10.59
+  "@stryke/json": ^0.15.43
+  "@stryke/path": ^0.29.46
+  "@stryke/resolve": ^0.0.36
+  "@stryke/string-format": ^0.17.61
+  "@stryke/type-checks": ^0.6.52
+  "@stryke/types": ^0.12.47
+  "@stryke/unique-id": ^0.3.132
+  "@stryke/url": ^0.4.71
+  "@stryke/zod": ^0.3.65
   "@terrazzo/parser": ^2.11.0
   "@types/node": ^25.9.13
   "@typescript/native-preview": 7.0.0-dev.20251218.3
   "@valibot/to-json-schema": ^1.8.1
+  "@wasm-fmt/gofmt": ^0.8.0
   typescript: ^6.0.3
-  ai: ^7.1.16
+  ai: ^7.1.21
   c12: ^3.3.4
   copyfiles: ^2.4.1
   defu: ^6.1.7
@@ -109,7 +112,7 @@ catalog:
   jiti: ^2.7.0
   lefthook: ^1.13.6
   log4brains: ^1.1.0
-  nx: 23.1.1
+  nx: 24.2.1
   picomatch: ^4.0.7
   powerlines: ^0.47.220
   prettier: ^3.10.3
@@ -122,7 +125,7 @@ catalog:
   untyped: ^1.5.2
   valibot: ^1.6.0
   verdaccio: 6.0.5
-  vite: ^8.4.5
+  vite: ^8.4.6
   vitest: ~4.1.12
   zod: ^4.6.7
   zx: ^8.8.5

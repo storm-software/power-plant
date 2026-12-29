@@ -31,6 +31,7 @@ import {
   getSourceDirectoryData,
   ImportStatements,
   PackageContext,
+  Reference,
   SourceFileContext,
   TSModuleScope,
   useSourceFile
@@ -119,6 +120,7 @@ export function TypescriptFile(props: TypescriptFileProps) {
         <SourceFile
           {...rest}
           path={modulePath}
+          reference={rest.reference ?? Reference}
           header={
             header ?? (
               <TypescriptFileHeader hashbang={hashbang}>

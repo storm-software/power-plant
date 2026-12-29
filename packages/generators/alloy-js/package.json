@@ -311,6 +311,62 @@
         "default": "./dist/generate.mjs"
       }
     },
+    "./go": {
+      "require": {
+        "types": "./dist/go/index.d.cts",
+        "default": "./dist/go/index.cjs"
+      },
+      "import": {
+        "types": "./dist/go/index.d.mts",
+        "default": "./dist/go/index.mjs"
+      },
+      "default": {
+        "types": "./dist/go/index.d.mts",
+        "default": "./dist/go/index.mjs"
+      }
+    },
+    "./go/components": {
+      "require": {
+        "types": "./dist/go/components/index.d.cts",
+        "default": "./dist/go/components/index.cjs"
+      },
+      "import": {
+        "types": "./dist/go/components/index.d.mts",
+        "default": "./dist/go/components/index.mjs"
+      },
+      "default": {
+        "types": "./dist/go/components/index.d.mts",
+        "default": "./dist/go/components/index.mjs"
+      }
+    },
+    "./go/components/go-file": {
+      "require": {
+        "types": "./dist/go/components/go-file.d.cts",
+        "default": "./dist/go/components/go-file.cjs"
+      },
+      "import": {
+        "types": "./dist/go/components/go-file.d.mts",
+        "default": "./dist/go/components/go-file.mjs"
+      },
+      "default": {
+        "types": "./dist/go/components/go-file.d.mts",
+        "default": "./dist/go/components/go-file.mjs"
+      }
+    },
+    "./go/format": {
+      "require": {
+        "types": "./dist/go/format.d.cts",
+        "default": "./dist/go/format.cjs"
+      },
+      "import": {
+        "types": "./dist/go/format.d.mts",
+        "default": "./dist/go/format.mjs"
+      },
+      "default": {
+        "types": "./dist/go/format.d.mts",
+        "default": "./dist/go/format.mjs"
+      }
+    },
     "./hcl": {
       "require": {
         "types": "./dist/hcl/index.d.cts",
@@ -534,6 +590,48 @@
       "default": {
         "types": "./dist/render.d.mts",
         "default": "./dist/render.mjs"
+      }
+    },
+    "./rust": {
+      "require": {
+        "types": "./dist/rust/index.d.cts",
+        "default": "./dist/rust/index.cjs"
+      },
+      "import": {
+        "types": "./dist/rust/index.d.mts",
+        "default": "./dist/rust/index.mjs"
+      },
+      "default": {
+        "types": "./dist/rust/index.d.mts",
+        "default": "./dist/rust/index.mjs"
+      }
+    },
+    "./rust/components": {
+      "require": {
+        "types": "./dist/rust/components/index.d.cts",
+        "default": "./dist/rust/components/index.cjs"
+      },
+      "import": {
+        "types": "./dist/rust/components/index.d.mts",
+        "default": "./dist/rust/components/index.mjs"
+      },
+      "default": {
+        "types": "./dist/rust/components/index.d.mts",
+        "default": "./dist/rust/components/index.mjs"
+      }
+    },
+    "./rust/components/rust-file": {
+      "require": {
+        "types": "./dist/rust/components/rust-file.d.cts",
+        "default": "./dist/rust/components/rust-file.cjs"
+      },
+      "import": {
+        "types": "./dist/rust/components/rust-file.d.mts",
+        "default": "./dist/rust/components/rust-file.mjs"
+      },
+      "default": {
+        "types": "./dist/rust/components/rust-file.d.mts",
+        "default": "./dist/rust/components/rust-file.mjs"
       }
     },
     "./typescript": {
@@ -880,8 +978,10 @@
   "files": ["dist"],
   "dependencies": {
     "@alloy-js/core": "catalog:",
+    "@alloy-js/go": "catalog:",
     "@alloy-js/json": "catalog:",
     "@alloy-js/markdown": "catalog:",
+    "@alloy-js/rust": "catalog:",
     "@alloy-js/typescript": "catalog:",
     "@power-plant/core": "workspace:*",
     "@power-plant/schema": "workspace:*",
@@ -893,6 +993,7 @@
     "@stryke/unique-id": "catalog:",
     "@stryke/type-checks": "catalog:",
     "@stryke/types": "catalog:",
+    "@wasm-fmt/gofmt": "catalog:",
     "defu": "catalog:"
   },
   "devDependencies": {

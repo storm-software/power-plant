@@ -18,8 +18,8 @@
 
 import {
   computed,
-  createSymbolSlot,
   Declaration as CoreDeclaration,
+  createSymbolSlot,
   For,
   Name,
   Show,
@@ -73,29 +73,23 @@ export function ObjectDeclaration(props: ObjectDeclarationProps) {
       getPropertiesList(schema).map(property => [
         property.name,
         property.default
-      ]) || {}
+      ])
     )
   );
+  const getDefaultValue = (
+    property: ReturnType<typeof getPropertiesList>[number]
+  ): unknown =>
+    [property.name, ...(property.alias ?? [])]
+      .map(key => defaultValues.value[key])
+      .find(value => !isUndefined(value));
+
   const properties = computed(() =>
     getPropertiesList(schema)
       .filter(
         property =>
           !property?.ignore &&
           !property?.runtime &&
-          !isUndefined(
-            defaultValues.value[property.name] ??
-              property?.alias?.reduce((ret, alias) => {
-                if (
-                  isUndefined(ret) &&
-                  !isUndefined(defaultValues.value[alias])
-                ) {
-                  return defaultValues.value[alias];
-                }
-
-                return ret;
-              }, undefined as any) ??
-              property?.default
-          )
+          !isUndefined(getDefaultValue(property))
       )
       .sort((a, b) =>
         (a?.readOnly && b?.readOnly) || (!a?.readOnly && !b?.readOnly)
@@ -132,7 +126,7 @@ export function ObjectDeclaration(props: ObjectDeclarationProps) {
   return (
     <Show when={!!schema}>
       <SchemaContext.Provider value={schema}>
-        <Show when={!!name.value && !!type}>
+        <Show when={!!name.value}>
           <TSDocObjectSchema schema={schema} />
           <CoreDeclaration symbol={sym}>
             {props.export ? "export " : ""}
@@ -150,6 +144,7 @@ export function ObjectDeclaration(props: ObjectDeclarationProps) {
                       <ObjectDeclarationProperty
                         name={property.name}
                         schema={property}
+                        value={getDefaultValue(property)}
                       />
                     )}
                   </For>
@@ -195,7 +190,6 @@ export function ObjectDeclarationProperty(
           )}
           {...rest}
         />
-        <hbr />
       </SchemaPropertyContext.Provider>
     </Show>
   );
