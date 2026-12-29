@@ -30,7 +30,7 @@ catalog:
   "@content-collections/core": ^0.15.6
   "@dprint/csharpier": ^0.3.3
   "@dprint/formatter": ^0.6.0
-  "@dprint/rustfmt": ^0.7.1
+  "@dprint/rustfmt": ^0.8.0
   "@dprint/terraform": ^0.3.0
   "@graphql-codegen/core": ^6.2.2
   "@graphql-codegen/plugin-helpers": ^7.4.2
@@ -191,6 +191,7 @@ cleanupUnusedCatalogs: true
 minimumReleaseAge: 2160
 minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude:
+  - "@dprint/rustfmt@0.8.0"
   - "@storm-software/*"
   - conventional-changelog-storm-software
   - "@stryke/*"

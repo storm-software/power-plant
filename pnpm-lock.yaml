@@ -281,8 +281,8 @@ catalogs:
       specifier: ^0.6.0
       version: 0.6.0
     '@dprint/rustfmt':
-      specifier: ^0.7.1
-      version: 0.7.1
+      specifier: ^0.8.0
+      version: 0.8.0
     '@dprint/terraform':
       specifier: ^0.3.0
       version: 0.3.0
@@ -1117,7 +1117,7 @@ importers:
         version: 0.6.0
       '@dprint/rustfmt':
         specifier: 'catalog:'
-        version: 0.7.1
+        version: 0.8.0
       '@dprint/terraform':
         specifier: 'catalog:'
         version: 0.3.0
@@ -3490,8 +3490,8 @@ packages:
   '@dprint/formatter@0.6.0':
     resolution: {integrity: sha512-otnYh2jmGWbekYkAd4xiF416lpdZwNCbhkDrLQcAanvvutp0PhTNSJrwJ4DKBEu6xtP36NUX70t9YQw3oC/ONg==}
 
-  '@dprint/rustfmt@0.7.1':
-    resolution: {integrity: sha512-ZczUeRpjvLSsz5YAAIhvn95fBatNP//L05LfLfYmsIxNiGs5Vr3YMeUkd/QN+Ipk3ctW48oVfGuDQgebVhG7zg==}
+  '@dprint/rustfmt@0.8.0':
+    resolution: {integrity: sha512-rZX4Cfn0sHY+RQoDyqPKyklEcVnd9zb0sotqYh47P2daxIpmahhwZCbWeeEKBzpphCOiHH5Sav5Cj/iEBxZARA==}
 
   '@dprint/terraform@0.3.0':
     resolution: {integrity: sha512-fkCnxcBczj1rwb+HwQhsOFzquXuKra7ZYF6ADw9BeUyOTscu3aHXWwYOJkvmLdVgZbk3EQ+RpB6iXbCbZuGCFA==}
@@ -19450,7 +19450,7 @@ snapshots:
 
   '@dprint/formatter@0.6.0': {}
 
-  '@dprint/rustfmt@0.7.1': {}
+  '@dprint/rustfmt@0.8.0': {}
 
   '@dprint/terraform@0.3.0': {}
 
