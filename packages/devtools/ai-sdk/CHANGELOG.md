@@ -2,6 +2,23 @@
 
 # Changelog for Power Plant - AI SDK
 
+## [0.0.95](https://github.com/storm-software/power-plant/releases/tag/ai-sdk%400.0.95) (12/29/2026)
+
+### Miscellaneous
+
+- [nx migration] update-24-0-0-migrate-config-helpers ([8fc24b64](https://github.com/storm-software/power-plant/commit/8fc24b64))
+- [nx migration] update-23-2-0-use-import-meta-dirname ([1cf4dbd7](https://github.com/storm-software/power-plant/commit/1cf4dbd7))
+- **monorepo:** Update workspace's README.md files ([40288453](https://github.com/storm-software/power-plant/commit/40288453))
+
+### Bug Fixes
+
+- **monorepo:** Format workspace packages ([ca067884](https://github.com/storm-software/power-plant/commit/ca067884))
+- **core:** Resolve issue with deprecated `format` function name ([898a9fc7](https://github.com/storm-software/power-plant/commit/898a9fc7))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.99**
+
 ## [0.0.94](https://github.com/storm-software/power-plant/releases/tag/ai-sdk%400.0.94) (10/20/2026)
 
 ### Updated Dependencies

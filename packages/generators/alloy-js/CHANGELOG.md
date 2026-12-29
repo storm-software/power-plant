@@ -2,6 +2,29 @@
 
 # Changelog for Power Plant - Alloy Js
 
+## [0.0.96](https://github.com/storm-software/power-plant/releases/tag/alloy-js%400.0.96) (12/29/2026)
+
+### Miscellaneous
+
+- [nx migration] final validation ([2053f6a0](https://github.com/storm-software/power-plant/commit/2053f6a0))
+- [nx migration] update-24-1-0-add-verdaccio-jwt-security ([833e0137](https://github.com/storm-software/power-plant/commit/833e0137))
+- [nx migration] update-24-0-0-migrate-config-helpers ([8fc24b64](https://github.com/storm-software/power-plant/commit/8fc24b64))
+- [nx migration] 24-0-0-enable-legacy-affected ([e170e64d](https://github.com/storm-software/power-plant/commit/e170e64d))
+- [nx migration] update-23-2-0-use-import-meta-dirname ([1cf4dbd7](https://github.com/storm-software/power-plant/commit/1cf4dbd7))
+- [nx migration] checkpoint before running migrations ([8d618e74](https://github.com/storm-software/power-plant/commit/8d618e74))
+- **monorepo:** Update `storm-ops` and `alloy-js` packages ([c6d16723](https://github.com/storm-software/power-plant/commit/c6d16723))
+- **monorepo:** Update workspace's README.md files ([40288453](https://github.com/storm-software/power-plant/commit/40288453))
+
+### Bug Fixes
+
+- **prettier-formatter:** Resolve issue in prettier formatter ([7410a16f](https://github.com/storm-software/power-plant/commit/7410a16f))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.99**
+- Updated **noop-output** to **v0.0.78**
+- Updated **schema** to **v0.0.97**
+
 ## [0.0.95](https://github.com/storm-software/power-plant/releases/tag/alloy-js%400.0.95) (10/20/2026)
 
 ### Updated Dependencies

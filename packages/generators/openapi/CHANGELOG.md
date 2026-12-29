@@ -2,6 +2,20 @@
 
 # Changelog for Power Plant - Openapi
 
+## [0.0.30](https://github.com/storm-software/power-plant/releases/tag/openapi%400.0.30) (12/29/2026)
+
+### Miscellaneous
+
+- [nx migration] update-24-0-0-migrate-config-helpers ([8fc24b64](https://github.com/storm-software/power-plant/commit/8fc24b64))
+- [nx migration] update-23-2-0-use-import-meta-dirname ([1cf4dbd7](https://github.com/storm-software/power-plant/commit/1cf4dbd7))
+
+### Updated Dependencies
+
+- Updated **alloy-js** to **v0.0.96**
+- Updated **core** to **v0.0.99**
+- Updated **noop-output** to **v0.0.78**
+- Updated **schema** to **v0.0.97**
+
 ## [0.0.29](https://github.com/storm-software/power-plant/releases/tag/openapi%400.0.29) (10/20/2026)
 
 ### Updated Dependencies

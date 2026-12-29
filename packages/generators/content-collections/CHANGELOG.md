@@ -2,6 +2,23 @@
 
 # Changelog for Power Plant - Content Collections
 
+## [0.0.77](https://github.com/storm-software/power-plant/releases/tag/content-collections%400.0.77) (12/29/2026)
+
+### Miscellaneous
+
+- [nx migration] update-24-0-0-migrate-config-helpers ([8fc24b64](https://github.com/storm-software/power-plant/commit/8fc24b64))
+- [nx migration] update-23-2-0-use-import-meta-dirname ([1cf4dbd7](https://github.com/storm-software/power-plant/commit/1cf4dbd7))
+- **monorepo:** Update workspace's README.md files ([40288453](https://github.com/storm-software/power-plant/commit/40288453))
+
+### Bug Fixes
+
+- **prettier-formatter:** Resolve issue in prettier formatter ([7410a16f](https://github.com/storm-software/power-plant/commit/7410a16f))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.99**
+- Updated **schema** to **v0.0.97**
+
 ## [0.0.76](https://github.com/storm-software/power-plant/releases/tag/content-collections%400.0.76) (10/20/2026)
 
 ### Updated Dependencies

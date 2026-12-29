@@ -2,6 +2,18 @@
 
 # Changelog for Power Plant - Capnp
 
+## [0.0.81](https://github.com/storm-software/power-plant/releases/tag/capnp%400.0.81) (12/29/2026)
+
+### Miscellaneous
+
+- [nx migration] update-24-0-0-migrate-config-helpers ([8fc24b64](https://github.com/storm-software/power-plant/commit/8fc24b64))
+- [nx migration] update-23-2-0-use-import-meta-dirname ([1cf4dbd7](https://github.com/storm-software/power-plant/commit/1cf4dbd7))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.99**
+- Updated **schema** to **v0.0.97**
+
 ## [0.0.80](https://github.com/storm-software/power-plant/releases/tag/capnp%400.0.80) (10/20/2026)
 
 ### Updated Dependencies

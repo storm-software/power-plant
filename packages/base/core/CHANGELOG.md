@@ -2,6 +2,27 @@
 
 # Changelog for Power Plant - Core
 
+## [0.0.99](https://github.com/storm-software/power-plant/releases/tag/core%400.0.99) (12/29/2026)
+
+### Miscellaneous
+
+- [nx migration] update-24-0-0-migrate-config-helpers ([8fc24b64](https://github.com/storm-software/power-plant/commit/8fc24b64))
+- [nx migration] update-23-2-0-use-import-meta-dirname ([1cf4dbd7](https://github.com/storm-software/power-plant/commit/1cf4dbd7))
+- **monorepo:** Update workspace's README.md files ([40288453](https://github.com/storm-software/power-plant/commit/40288453))
+
+### Bug Fixes
+
+- **prettier-formatter:** Resolve issue in prettier formatter ([7410a16f](https://github.com/storm-software/power-plant/commit/7410a16f))
+- **core:** Resolve issue with deprecated `format` function name ([898a9fc7](https://github.com/storm-software/power-plant/commit/898a9fc7))
+
+### Features
+
+- **core:** Added `formatters` to generation processing ([33986fc3](https://github.com/storm-software/power-plant/commit/33986fc3))
+
+### Updated Dependencies
+
+- Updated **schema** to **v0.0.97**
+
 ## [0.0.98](https://github.com/storm-software/power-plant/releases/tag/core%400.0.98) (10/20/2026)
 
 ### Updated Dependencies
