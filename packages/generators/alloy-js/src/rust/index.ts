@@ -16,8 +16,6 @@
 
  ------------------------------------------------------------------- */
 
-import { alloc, core, std } from "@alloy-js/rust/builtins";
-
 export * from "./components";
 export * from "@alloy-js/rust";
-export { alloc, core, std };
+export { alloc, core, std } from "@alloy-js/rust/builtins";
