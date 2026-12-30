@@ -2,6 +2,16 @@
 
 # Changelog for Power Plant - AI SDK
 
+## [0.0.96](https://github.com/storm-software/power-plant/releases/tag/ai-sdk%400.0.96) (12/29/2026)
+
+### Features
+
+- **protobuf:** Add support for protobuf and grpc generation ([e057681f](https://github.com/storm-software/power-plant/commit/e057681f))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+
 ## [0.0.95](https://github.com/storm-software/power-plant/releases/tag/ai-sdk%400.0.95) (12/29/2026)
 
 ### Miscellaneous

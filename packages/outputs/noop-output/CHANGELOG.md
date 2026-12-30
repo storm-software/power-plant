@@ -2,6 +2,16 @@
 
 # Changelog for Power Plant - Noop Output
 
+## [0.0.79](https://github.com/storm-software/power-plant/releases/tag/noop-output%400.0.79) (12/29/2026)
+
+### Features
+
+- **protobuf:** Add support for protobuf and grpc generation ([e057681f](https://github.com/storm-software/power-plant/commit/e057681f))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+
 ## [0.0.78](https://github.com/storm-software/power-plant/releases/tag/noop-output%400.0.78) (12/29/2026)
 
 ### Miscellaneous

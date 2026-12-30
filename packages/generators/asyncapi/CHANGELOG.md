@@ -2,6 +2,18 @@
 
 # Changelog for Power Plant - Asyncapi
 
+## [0.0.96](https://github.com/storm-software/power-plant/releases/tag/asyncapi%400.0.96) (12/29/2026)
+
+### Features
+
+- **protobuf:** Add support for protobuf and grpc generation ([e057681f](https://github.com/storm-software/power-plant/commit/e057681f))
+- **effect:** Add support for various `effect` schema types and codegen ([cb2fc372](https://github.com/storm-software/power-plant/commit/cb2fc372))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+- Updated **schema** to **v0.0.98**
+
 ## [0.0.95](https://github.com/storm-software/power-plant/releases/tag/asyncapi%400.0.95) (12/29/2026)
 
 ### Miscellaneous

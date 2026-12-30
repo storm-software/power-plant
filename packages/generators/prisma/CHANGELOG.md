@@ -2,6 +2,17 @@
 
 # Changelog for Power Plant - Prisma
 
+## [0.0.81](https://github.com/storm-software/power-plant/releases/tag/prisma%400.0.81) (12/29/2026)
+
+### Features
+
+- **effect:** Add support for various `effect` schema types and codegen ([cb2fc372](https://github.com/storm-software/power-plant/commit/cb2fc372))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+- Updated **schema** to **v0.0.98**
+
 ## [0.0.80](https://github.com/storm-software/power-plant/releases/tag/prisma%400.0.80) (12/29/2026)
 
 ### Miscellaneous

@@ -2,6 +2,13 @@
 
 # Changelog for Power Plant - Openapi Typescript
 
+## [0.0.80](https://github.com/storm-software/power-plant/releases/tag/openapi-typescript%400.0.80) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+- Updated **schema** to **v0.0.98**
+
 ## [0.0.79](https://github.com/storm-software/power-plant/releases/tag/openapi-typescript%400.0.79) (12/29/2026)
 
 ### Miscellaneous

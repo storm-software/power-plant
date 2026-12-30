@@ -2,6 +2,13 @@
 
 # Changelog for Power Plant - Prisma Input
 
+## [0.0.81](https://github.com/storm-software/power-plant/releases/tag/prisma-input%400.0.81) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+- Updated **schema** to **v0.0.98**
+
 ## [0.0.80](https://github.com/storm-software/power-plant/releases/tag/prisma-input%400.0.80) (12/29/2026)
 
 ### Miscellaneous

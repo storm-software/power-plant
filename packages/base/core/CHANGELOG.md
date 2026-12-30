@@ -2,6 +2,17 @@
 
 # Changelog for Power Plant - Core
 
+## [0.0.100](https://github.com/storm-software/power-plant/releases/tag/core%400.0.100) (12/29/2026)
+
+### Features
+
+- **protobuf:** Add support for protobuf and grpc generation ([e057681f](https://github.com/storm-software/power-plant/commit/e057681f))
+- **effect:** Add support for various `effect` schema types and codegen ([cb2fc372](https://github.com/storm-software/power-plant/commit/cb2fc372))
+
+### Updated Dependencies
+
+- Updated **schema** to **v0.0.98**
+
 ## [0.0.99](https://github.com/storm-software/power-plant/releases/tag/core%400.0.99) (12/29/2026)
 
 ### Miscellaneous

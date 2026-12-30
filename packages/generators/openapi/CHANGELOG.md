@@ -2,6 +2,19 @@
 
 # Changelog for Power Plant - Openapi
 
+## [0.0.31](https://github.com/storm-software/power-plant/releases/tag/openapi%400.0.31) (12/29/2026)
+
+### Features
+
+- **effect:** Add support for various `effect` schema types and codegen ([cb2fc372](https://github.com/storm-software/power-plant/commit/cb2fc372))
+
+### Updated Dependencies
+
+- Updated **alloy-js** to **v0.0.97**
+- Updated **core** to **v0.0.100**
+- Updated **noop-output** to **v0.0.79**
+- Updated **schema** to **v0.0.98**
+
 ## [0.0.30](https://github.com/storm-software/power-plant/releases/tag/openapi%400.0.30) (12/29/2026)
 
 ### Miscellaneous

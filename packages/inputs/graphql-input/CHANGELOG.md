@@ -2,6 +2,17 @@
 
 # Changelog for Power Plant - Graphql Input
 
+## [0.0.96](https://github.com/storm-software/power-plant/releases/tag/graphql-input%400.0.96) (12/29/2026)
+
+### Features
+
+- **effect:** Add support for various `effect` schema types and codegen ([cb2fc372](https://github.com/storm-software/power-plant/commit/cb2fc372))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+- Updated **schema** to **v0.0.98**
+
 ## [0.0.95](https://github.com/storm-software/power-plant/releases/tag/graphql-input%400.0.95) (12/29/2026)
 
 ### Miscellaneous

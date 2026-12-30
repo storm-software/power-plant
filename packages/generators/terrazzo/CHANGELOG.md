@@ -2,6 +2,18 @@
 
 # Changelog for Power Plant - Terrazzo
 
+## [0.0.86](https://github.com/storm-software/power-plant/releases/tag/terrazzo%400.0.86) (12/29/2026)
+
+### Features
+
+- **protobuf:** Add support for protobuf and grpc generation ([e057681f](https://github.com/storm-software/power-plant/commit/e057681f))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.0.100**
+- Updated **schema** to **v0.0.98**
+- Updated **terrazzo-input** to **v0.0.86**
+
 ## [0.0.85](https://github.com/storm-software/power-plant/releases/tag/terrazzo%400.0.85) (12/29/2026)
 
 ### Miscellaneous
