@@ -70,6 +70,9 @@ import type { GeneratedDocument, GeneratorConfig } from "./types/generator";
  * @template TSpec - The type of the specification that the generator will produce.
  * @template TOptions - The type of the options that will be passed to the generator during generation.
  * @template TReturns - The type of the returns that the generator will produce.
+ * @template TInputOptions - The type of the options used by the input. Defaults to the options of the generator.
+ * @template TOutputOptions - The type of the options used by the output. Defaults to the options of the generator.
+ * @template TFormatterOptions - The type of the options used by the formatters. Defaults to the options of the generator.
  * @param userConfig - The user configuration for the engine.
  * @returns A promise that resolves to an execution function.
  */
@@ -78,19 +81,42 @@ export async function createExecute(
 ): Promise<ExecuteFunction> {
   const context = await createSessionContext(userConfig);
 
-  const execute = async <TSpec, TOptions extends object, TReturns = void>(
-    config: GeneratorConfig<TSpec, TOptions, TReturns>,
+  const execute = async <
+    TSpec,
+    TOptions extends object,
+    TReturns = void,
+    TInputOptions extends object = TOptions,
+    TOutputOptions extends object = TOptions,
+    TFormatterOptions extends object = TOptions
+  >(
+    config: GeneratorConfig<
+      TSpec,
+      TOptions,
+      TReturns,
+      TInputOptions,
+      TOutputOptions,
+      TFormatterOptions
+    >,
     options: InferExecuteOptions<typeof config> &
-      TOptions = {} as InferExecuteOptions<typeof config> & TOptions
+      TOptions &
+      NoInfer<TInputOptions> &
+      NoInfer<TOutputOptions> &
+      NoInfer<TFormatterOptions> = {} as InferExecuteOptions<typeof config> &
+      TOptions &
+      NoInfer<TInputOptions> &
+      NoInfer<TOutputOptions> &
+      NoInfer<TFormatterOptions>
   ): Promise<TReturns> =>
     callAsyncSessionContext<TReturns>(context, async () => {
       const executionId = uuid();
-      const { generator } = await createGenerator<TSpec, TOptions, TReturns>(
-        executionId,
-        context,
-        config,
-        options
-      );
+      const { generator } = await createGenerator<
+        TSpec,
+        TOptions,
+        TReturns,
+        TInputOptions,
+        TOutputOptions,
+        TFormatterOptions
+      >(executionId, context, config, options);
 
       const {
         documents,
@@ -162,16 +188,47 @@ export async function createExecute(
  * @template TSpec - The type of the specification that the generator will produce.
  * @template TOptions - The type of the options that will be passed to the generator during generation.
  * @template TReturns - The type of the returns that the generator will produce.
+ * @template TInputOptions - The type of the options used by the input. Defaults to the options of the generator.
+ * @template TOutputOptions - The type of the options used by the output. Defaults to the options of the generator.
+ * @template TFormatterOptions - The type of the options used by the formatters. Defaults to the options of the generator.
  * @param config - The configuration for the generator.
  * @param options - The options for the generator.
  * @returns A promise that resolves to the returns of the generator.
  */
-export async function execute<TSpec, TOptions extends object, TReturns = void>(
-  config: GeneratorConfig<TSpec, TOptions, TReturns>,
+export async function execute<
+  TSpec,
+  TOptions extends object,
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
+>(
+  config: GeneratorConfig<
+    TSpec,
+    TOptions,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >,
   options: InferExecuteOptions<typeof config> &
-    TOptions = {} as InferExecuteOptions<typeof config> & TOptions
+    TOptions &
+    NoInfer<TInputOptions> &
+    NoInfer<TOutputOptions> &
+    NoInfer<TFormatterOptions> = {} as InferExecuteOptions<typeof config> &
+    TOptions &
+    NoInfer<TInputOptions> &
+    NoInfer<TOutputOptions> &
+    NoInfer<TFormatterOptions>
 ): Promise<TReturns> {
   const innerExecute = await createExecute(options);
 
-  return innerExecute<TSpec, TOptions, TReturns>(config, options);
+  return innerExecute<
+    TSpec,
+    TOptions,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >(config, options);
 }

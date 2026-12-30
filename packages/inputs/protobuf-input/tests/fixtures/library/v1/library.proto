@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package library.v1;
+
+import "google/protobuf/timestamp.proto";
+import "library/v1/common.proto";
+
+// A book in the library.
+message Book {
+  // The parts of a book.
+  message Chapter {
+    string title = 1;
+    repeated Chapter sections = 2;
+  }
+
+  string id = 1;
+  optional string subtitle = 2;
+  Genre genre = 3;
+  map<string, int32> copies = 4;
+  oneof owner {
+    string member = 5;
+    int64 branch = 6;
+  }
+  repeated Chapter chapters = 7;
+  google.protobuf.Timestamp published = 8;
+}
+
+message GetBookRequest {
+  string id = 1;
+}
+
+message AddBooksResponse {
+  int32 count = 1;
+}
+
+service LibraryService {
+  rpc GetBook(GetBookRequest) returns (Book);
+  rpc ListBooks(GetBookRequest) returns (stream Book);
+  rpc AddBooks(stream Book) returns (AddBooksResponse);
+  rpc Exchange(stream Book) returns (stream Book);
+}

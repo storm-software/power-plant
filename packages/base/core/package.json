@@ -124,6 +124,20 @@
         "default": "./dist/helpers/index.mjs"
       }
     },
+    "./helpers/load-options": {
+      "require": {
+        "types": "./dist/helpers/load-options.d.cts",
+        "default": "./dist/helpers/load-options.cjs"
+      },
+      "import": {
+        "types": "./dist/helpers/load-options.d.mts",
+        "default": "./dist/helpers/load-options.mjs"
+      },
+      "default": {
+        "types": "./dist/helpers/load-options.d.mts",
+        "default": "./dist/helpers/load-options.mjs"
+      }
+    },
     "./helpers/meta": {
       "require": {
         "types": "./dist/helpers/meta.d.cts",

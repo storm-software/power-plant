@@ -27,6 +27,12 @@ catalog:
   "@asyncapi/specs": ^6.11.1
   "@babel/core": ^8.1.9
   "@babel/preset-typescript": ^8.1.8
+  "@bufbuild/buf": ^1.76.0
+  # protoc-gen-es pins its runtime, so these two must stay on the same exact version.
+  "@bufbuild/protobuf": 2.17.0
+  "@bufbuild/protoc-gen-es": 2.17.0
+  "@connectrpc/connect": ^2.4.2
+  "@connectrpc/connect-node": ^2.4.2
   "@content-collections/core": ^0.15.6
   "@dprint/csharpier": ^0.3.3
   "@dprint/formatter": ^0.6.0
@@ -45,6 +51,7 @@ catalog:
   "@graphql-tools/utils": ^11.2.2
   "@graphql-typed-document-node/core": ^3.3.0
   "@hey-api/openapi-ts": ^0.99.0
+  "@lambdalisue/connectrpc-grpcreflect": ^0.5.0
   "@marcj/ts-clone-node": ^2.2.0
   braces: ^3.0.3
   compatfactory: ^4.0.4
@@ -87,22 +94,22 @@ catalog:
   "@storm-software/tsconfig": ^0.48.229
   "@storm-software/untyped": ^0.24.305
   "@storm-software/workspace-tools": ^1.297.35
-  "@stryke/convert": ^0.7.50
-  "@stryke/capnp": ^0.12.148
-  "@stryke/date": ^0.0.31
-  "@stryke/env": ^0.20.138
-  "@stryke/fs": ^0.33.121
-  "@stryke/hash": ^0.13.74
-  "@stryke/helpers": ^0.10.59
-  "@stryke/json": ^0.15.43
-  "@stryke/path": ^0.29.46
-  "@stryke/resolve": ^0.0.36
-  "@stryke/string-format": ^0.17.61
-  "@stryke/type-checks": ^0.6.52
-  "@stryke/types": ^0.12.47
-  "@stryke/unique-id": ^0.3.132
-  "@stryke/url": ^0.4.71
-  "@stryke/zod": ^0.3.65
+  "@stryke/convert": ^0.7.51
+  "@stryke/capnp": ^0.12.149
+  "@stryke/date": ^0.0.32
+  "@stryke/env": ^0.20.139
+  "@stryke/fs": ^0.33.122
+  "@stryke/hash": ^0.13.75
+  "@stryke/helpers": ^0.10.60
+  "@stryke/json": ^0.15.44
+  "@stryke/path": ^0.29.47
+  "@stryke/resolve": ^0.0.37
+  "@stryke/string-format": ^0.17.62
+  "@stryke/type-checks": ^0.6.53
+  "@stryke/types": ^0.12.48
+  "@stryke/unique-id": ^0.3.133
+  "@stryke/url": ^0.4.72
+  "@stryke/zod": ^0.3.66
   "@terrazzo/parser": ^2.11.0
   "@types/node": ^25.9.13
   "@typescript/native-preview": 7.0.0-dev.20251218.3
@@ -163,6 +170,8 @@ overrides:
   "@power-plant/openapi-input": workspace:*
   "@power-plant/capnp-schema": workspace:*
   "@power-plant/capnp-input": workspace:*
+  "@power-plant/protobuf-schema": workspace:*
+  "@power-plant/protobuf-input": workspace:*
   "@power-plant/hey-api": workspace:*
   "@power-plant/asyncapi": workspace:*
   "@power-plant/graphql-codegen": workspace:*
@@ -174,6 +183,8 @@ overrides:
   "@power-plant/content-collections": workspace:*
   "@power-plant/prisma": workspace:*
   "@power-plant/capnp": workspace:*
+  "@power-plant/protobuf": workspace:*
+  "@power-plant/grpc": workspace:*
   "@power-plant/openapi-typescript": workspace:*
   "@power-plant/openapi": workspace:*
   "@power-plant/ai-sdk": workspace:*
@@ -236,6 +247,7 @@ minimumReleaseAgeExclude:
   - "@microsoft/tsdoc-config@0.18.2"
   - "@microsoft/tsdoc@0.17.0"
 allowBuilds:
+  "@bufbuild/buf": false
   "@deepkit/type-compiler": false
   "@hyperjump/json-pointer": true
   "@hyperjump/json-schema": true

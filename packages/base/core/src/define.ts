@@ -177,11 +177,37 @@ export function defineSchema<TSpec>(
 export function defineGenerator<
   TSpec,
   TOptions extends object,
-  TReturns = void
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
 >(
-  generator: GeneratorConfigObject<TSpec, TOptions, TReturns>
-): GeneratorConfigObject<TSpec, TOptions, TReturns> {
-  if (!isGeneratorConfigObject<TSpec, TOptions, TReturns>(generator)) {
+  generator: GeneratorConfigObject<
+    TSpec,
+    TOptions,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >
+): GeneratorConfigObject<
+  TSpec,
+  TOptions,
+  TReturns,
+  TInputOptions,
+  TOutputOptions,
+  TFormatterOptions
+> {
+  if (
+    !isGeneratorConfigObject<
+      TSpec,
+      TOptions,
+      TReturns,
+      TInputOptions,
+      TOutputOptions,
+      TFormatterOptions
+    >(generator)
+  ) {
     throw new TypeError(
       "An invalid generator configuration was provided - at minimum, a generator function is required."
     );

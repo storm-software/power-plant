@@ -17,13 +17,12 @@
  ------------------------------------------------------------------- */
 
 import type { FileSystemInterface } from "@stryke/types/fs";
-import type { Buffer } from "node:buffer";
 import { EventEmitter } from "node:events";
 import type { FSWatcher, PathLike } from "node:fs";
 import * as nodeFs from "node:fs";
 import { callbackify } from "node:util";
 import type { Storage } from "unstorage";
-import { normalizeKey, runSync } from "./helpers";
+import { createFsError, normalizeKey } from "./helpers";
 import { createStoragePromises } from "./promises";
 
 function bindCallback<T extends (...args: never[]) => Promise<unknown>>(
@@ -42,9 +41,22 @@ function createNoopAsync(): () => Promise<void> {
   return async () => undefined;
 }
 
-function createNoopSync(): () => void {
-  return () => undefined;
-}
+// TODO: Remove the synchronous methods and return a type without them. Schema extraction passes this file system to `resolveSafe` in `../extract`, so make sure it does not depend on them first.
+const unsupportedSyncMethods = Object.fromEntries(
+  Object.keys(nodeFs)
+    .filter(name => name.endsWith("Sync"))
+    .map(name => [
+      name,
+      () => {
+        throw createFsError(
+          "ENOSYS",
+          name,
+          undefined,
+          `"${name}" is not supported, because a storage can only be accessed asynchronously. Use an asynchronous method instead.`
+        );
+      }
+    ])
+);
 
 export function mapStorageToFileSystem(storage: Storage): FileSystemInterface {
   const core = createStoragePromises(storage);
@@ -170,180 +182,7 @@ export function mapStorageToFileSystem(storage: Storage): FileSystemInterface {
     writeFile: bindCallback(promises.writeFile),
     writev: bindCallback(core.writevFd),
 
-    accessSync: ((path, mode) =>
-      runSync(async () =>
-        promises.access(path, mode)
-      )) as FileSystemInterface["accessSync"],
-    appendFileSync: ((path, data, options) =>
-      runSync(async () =>
-        promises.appendFile(path as PathLike, data, options)
-      )) as FileSystemInterface["appendFileSync"],
-    chmodSync: ((path, mode) =>
-      runSync(async () =>
-        promises.chmod(path, mode)
-      )) as FileSystemInterface["chmodSync"],
-    chownSync: ((path, uid, gid) =>
-      runSync(async () =>
-        promises.chown(path, uid, gid)
-      )) as FileSystemInterface["chownSync"],
-    closeSync: (fd =>
-      runSync(async () =>
-        core.closeFd(fd)
-      )) as FileSystemInterface["closeSync"],
-    copyFileSync: ((src, dest, mode) =>
-      runSync(async () =>
-        promises.copyFile(src, dest, mode)
-      )) as FileSystemInterface["copyFileSync"],
-    cpSync: ((src, dest, options) =>
-      runSync(async () =>
-        promises.cp(src, dest, options)
-      )) as FileSystemInterface["cpSync"],
-    existsSync: (path => {
-      try {
-        runSync(async () => promises.access(path));
-        return true;
-      } catch {
-        return false;
-      }
-    }) as FileSystemInterface["existsSync"],
-    fchmodSync: createNoopSync() as FileSystemInterface["fchmodSync"],
-    fchownSync: createNoopSync() as FileSystemInterface["fchownSync"],
-    fdatasyncSync: createNoopSync() as FileSystemInterface["fdatasyncSync"],
-    fstatSync: ((fd, options) =>
-      runSync(async () =>
-        core.fstatFd(fd, options as never)
-      )) as FileSystemInterface["fstatSync"],
-    fsyncSync: createNoopSync() as FileSystemInterface["fsyncSync"],
-    ftruncateSync: ((fd, len) =>
-      runSync(async () =>
-        core.ftruncateFd(fd, len)
-      )) as FileSystemInterface["ftruncateSync"],
-    futimesSync: ((fd, atime, mtime) =>
-      runSync(async () =>
-        core.futimesFd(fd, atime, mtime)
-      )) as FileSystemInterface["futimesSync"],
-    globSync: ((pattern, options) =>
-      runSync(async () =>
-        globAsync(pattern, options as never)
-      )) as FileSystemInterface["globSync"],
-    lchmodSync: ((path, mode) =>
-      runSync(async () =>
-        promises.lchmod(path, mode)
-      )) as FileSystemInterface["lchmodSync"],
-    lchownSync: ((path, uid, gid) =>
-      runSync(async () =>
-        promises.lchown(path, uid, gid)
-      )) as FileSystemInterface["lchownSync"],
-    lutimesSync: ((path, atime, mtime) =>
-      runSync(async () =>
-        promises.lutimes(path, atime, mtime)
-      )) as FileSystemInterface["lutimesSync"],
-    linkSync: ((existingPath, newPath) =>
-      runSync(async () =>
-        promises.link(existingPath, newPath)
-      )) as FileSystemInterface["linkSync"],
-    lstatSync: ((path, options) =>
-      runSync(async () =>
-        promises.lstat(path, options as never)
-      )) as FileSystemInterface["lstatSync"],
-    mkdirSync: ((path, options) =>
-      runSync(async () =>
-        promises.mkdir(path, options)
-      )) as FileSystemInterface["mkdirSync"],
-    mkdtempSync: ((prefix, options) =>
-      runSync(async () =>
-        promises.mkdtemp(prefix, options as never)
-      )) as FileSystemInterface["mkdtempSync"],
-    openSync: ((path, flags, mode) =>
-      runSync(async () =>
-        core.openFd(path, flags, mode ?? undefined)
-      )) as FileSystemInterface["openSync"],
-    opendirSync: ((path, options) =>
-      runSync(async () =>
-        promises.opendir(path, options)
-      )) as FileSystemInterface["opendirSync"],
-    readdirSync: ((path, options) =>
-      runSync(async () =>
-        promises.readdir(path, options as never)
-      )) as FileSystemInterface["readdirSync"],
-    readFileSync: ((path, options) =>
-      runSync(async () =>
-        promises.readFile(path as never, options as never)
-      )) as FileSystemInterface["readFileSync"],
-    readlinkSync: ((path, options) =>
-      runSync(async () =>
-        promises.readlink(path, options as never)
-      )) as FileSystemInterface["readlinkSync"],
-    readSync: ((fd, buffer, offset, length, position) =>
-      runSync(async () =>
-        core.readFd(
-          fd,
-          buffer as Buffer,
-          offset ?? 0,
-          length ?? buffer.byteLength,
-          position == null ? null : Number(position)
-        )
-      ).bytesRead) as FileSystemInterface["readSync"],
-    readvSync: ((fd, buffers, position) =>
-      runSync(async () => core.readvFd(fd, [...buffers], position))
-        .bytesRead) as FileSystemInterface["readvSync"],
-    realpathSync: ((path, options) =>
-      runSync(async () =>
-        promises.realpath(path, options as never)
-      )) as FileSystemInterface["realpathSync"],
-    renameSync: ((oldPath, newPath) =>
-      runSync(async () =>
-        promises.rename(oldPath, newPath)
-      )) as FileSystemInterface["renameSync"],
-    rmdirSync: (path =>
-      runSync(async () =>
-        promises.rm(path, { recursive: false })
-      )) as FileSystemInterface["rmdirSync"],
-    rmSync: ((path, options) =>
-      runSync(async () =>
-        promises.rm(path, options)
-      )) as FileSystemInterface["rmSync"],
-    statSync: ((path, options) =>
-      runSync(async () =>
-        promises.stat(path, options as never)
-      )) as FileSystemInterface["statSync"],
-    statfsSync: ((path, options) =>
-      runSync(async () =>
-        promises.statfs(path, options as never)
-      )) as FileSystemInterface["statfsSync"],
-    symlinkSync: ((target, path, type) =>
-      runSync(async () =>
-        promises.symlink(target, path, type)
-      )) as FileSystemInterface["symlinkSync"],
-    truncateSync: ((path, len) =>
-      runSync(async () =>
-        promises.truncate(path, len)
-      )) as FileSystemInterface["truncateSync"],
-    unlinkSync: (path =>
-      runSync(async () =>
-        promises.unlink(path)
-      )) as FileSystemInterface["unlinkSync"],
-    utimesSync: ((path, atime, mtime) =>
-      runSync(async () =>
-        promises.utimes(path, atime, mtime)
-      )) as FileSystemInterface["utimesSync"],
-    writeFileSync: ((file, data, options) =>
-      runSync(async () =>
-        promises.writeFile(file as PathLike, data, options)
-      )) as FileSystemInterface["writeFileSync"],
-    writeSync: ((fd, buffer, offset, length, position) =>
-      runSync(async () =>
-        core.writeFd(
-          fd,
-          buffer as Buffer,
-          offset ?? 0,
-          length ?? buffer.byteLength,
-          position == null ? null : Number(position)
-        )
-      ).bytesWritten) as FileSystemInterface["writeSync"],
-    writevSync: ((fd, buffers, position) =>
-      runSync(async () => core.writevFd(fd, [...buffers], position))
-        .bytesWritten) as FileSystemInterface["writevSync"]
+    ...unsupportedSyncMethods
   };
 
   return fileSystem as unknown as FileSystemInterface;

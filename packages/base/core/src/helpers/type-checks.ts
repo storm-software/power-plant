@@ -35,8 +35,20 @@ import type {
 export function isGeneratorConfigObject<
   TSpec,
   TOptions extends object,
-  TReturns = void
->(config: unknown): config is GeneratorConfigObject<TSpec, TOptions, TReturns> {
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
+>(
+  config: unknown
+): config is GeneratorConfigObject<
+  TSpec,
+  TOptions,
+  TReturns,
+  TInputOptions,
+  TOutputOptions,
+  TFormatterOptions
+> {
   return (
     isSetObject(config) &&
     "generator" in config &&

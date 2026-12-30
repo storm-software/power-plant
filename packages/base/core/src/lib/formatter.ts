@@ -16,7 +16,9 @@
 
  ------------------------------------------------------------------- */
 
+import { load } from "@stryke/resolve/load";
 import { isFunction } from "@stryke/type-checks/is-function";
+import { getLoadOptions } from "../helpers/load-options";
 import { isFormatterConfigObject } from "../helpers/type-checks";
 import type {
   Formatter,
@@ -25,7 +27,6 @@ import type {
   FormatterFunction,
   InferCreateFormatterOptions
 } from "../types";
-import { load } from "./load";
 
 /**
  * Normalizes any accepted formatter config into a concrete formatter descriptor.
@@ -50,7 +51,7 @@ export async function createFormatter<TSpec, TOptions extends object>(
     const loaded = await load<
       | FormatterFunction<TSpec, TOptions>
       | FormatterConfigObject<TSpec, TOptions>
-    >(format, options);
+    >(format, getLoadOptions(options));
 
     if (isFormatterConfigObject<TSpec, TOptions>(loaded)) {
       const created = await createFormatter<TSpec, TOptions>(loaded, options);

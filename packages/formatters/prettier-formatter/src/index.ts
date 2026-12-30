@@ -22,6 +22,7 @@ import { appendPath, findFileExtension } from "@stryke/path";
 import defu from "defu";
 import type { Config } from "prettier";
 import { format, getFileInfo, resolveConfig } from "prettier";
+// @ts-expect-error The package does not provide type declarations.
 import organizeImports from "prettier-plugin-organize-imports";
 import packageJson from "../package.json";
 

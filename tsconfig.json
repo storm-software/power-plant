@@ -34,6 +34,9 @@
       "path": "./packages/schemas/capnp-schema"
     },
     {
+      "path": "./packages/schemas/protobuf-schema"
+    },
+    {
       "path": "./packages/generators/hey-api"
     },
     {
@@ -62,6 +65,12 @@
     },
     {
       "path": "./packages/generators/capnp"
+    },
+    {
+      "path": "./packages/generators/protobuf"
+    },
+    {
+      "path": "./packages/generators/grpc"
     },
     {
       "path": "./packages/generators/openapi-typescript"
@@ -95,6 +104,9 @@
     },
     {
       "path": "./packages/inputs/capnp-input"
+    },
+    {
+      "path": "./packages/inputs/protobuf-input"
     },
     {
       "path": "./packages/devtools/ai-sdk"

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package collisions;
+
+message Client {}
+message Transport {}
+
+service Users {
+  rpc Get(Client) returns (Transport);
+}
+
+service UsersClient {
+  rpc Get(Client) returns (Transport);
+}
+
+service ConnectRouter {
+  rpc Get(Client) returns (Transport);
+}

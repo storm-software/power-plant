@@ -21,8 +21,10 @@ import type {
   SchemaConfig
 } from "@power-plant/schema";
 import { mergeMetadata } from "@power-plant/schema";
+import { load } from "@stryke/resolve/load";
 import { isLoadReference } from "@stryke/resolve/type-checks";
 import { isFunction } from "@stryke/type-checks/is-function";
+import { getLoadOptions } from "../helpers/load-options";
 import { resolveMeta, resolveMetaDescription } from "../helpers/meta";
 import { isOutputConfigObject } from "../helpers/type-checks";
 import type {
@@ -35,7 +37,6 @@ import type {
   SchemaConfigObject,
   SchemaOf
 } from "../types";
-import { load } from "./load";
 import { createSchema } from "./schema";
 
 /**
@@ -95,7 +96,7 @@ export async function createOutput<
       try {
         resolvedConfigSchema = await load<
           SchemaConfig<TSpec> | SchemaConfigObject<TSpec>
-        >(configSchema, options);
+        >(configSchema, getLoadOptions(options));
       } catch {
         // The reference can point to a TypeScript type, which has no value to load. `createSchema` extracts it, or reports why it can not be resolved.
       }
@@ -115,7 +116,7 @@ export async function createOutput<
     const loaded = await load<
       | OutputFunction<TSpec, TOptions, TReturns>
       | OutputConfigObject<TSpec, TOptions, TReturns>
-    >(output, options);
+    >(output, getLoadOptions(options));
 
     if (isOutputConfigObject<TSpec, TOptions, TReturns>(loaded)) {
       resolvedOutput = await createOutput<TSpec, TOptions, TReturns>(

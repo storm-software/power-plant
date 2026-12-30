@@ -1,0 +1,107 @@
+{
+  "name": "@power-plant/protobuf",
+  "version": "0.0.1",
+  "private": false,
+  "description": "A Power Plant generator that compiles Protocol Buffers definitions into source code, and writes `.proto` files from schemas.",
+  "keywords": [
+    "protobuf",
+    "protocol-buffers",
+    "protoc",
+    "protoc-gen-es",
+    "power-plant-generator",
+    "power-plant",
+    "storm-software"
+  ],
+  "homepage": "https://stormsoftware.com",
+  "bugs": {
+    "url": "https://stormsoftware.com/support",
+    "email": "support@stormsoftware.com"
+  },
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/power-plant.git",
+    "directory": "packages/generators/protobuf"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/storm-software"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Storm Software",
+    "email": "contact@stormsoftware.com",
+    "url": "https://stormsoftware.com"
+  },
+  "maintainers": [
+    {
+      "name": "Storm Software",
+      "email": "contact@stormsoftware.com",
+      "url": "https://stormsoftware.com"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Storm Software",
+      "email": "contact@stormsoftware.com",
+      "url": "https://stormsoftware.com"
+    }
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "default": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./proto": {
+      "require": {
+        "types": "./dist/proto.d.cts",
+        "default": "./dist/proto.cjs"
+      },
+      "import": {
+        "types": "./dist/proto.d.mts",
+        "default": "./dist/proto.mjs"
+      },
+      "default": {
+        "types": "./dist/proto.d.mts",
+        "default": "./dist/proto.mjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "typings": "dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@bufbuild/protobuf": "catalog:",
+    "@bufbuild/protoc-gen-es": "catalog:",
+    "@power-plant/core": "workspace:*",
+    "@power-plant/protobuf-input": "workspace:*",
+    "@power-plant/protobuf-schema": "workspace:*",
+    "@power-plant/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@power-plant/tools-config": "workspace:*",
+    "@powerlines/plugin-tsdown": "catalog:",
+    "@types/node": "catalog:",
+    "powerlines": "catalog:",
+    "typescript": "^6.0.3",
+    "zod": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

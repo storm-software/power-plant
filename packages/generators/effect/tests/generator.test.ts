@@ -17,7 +17,12 @@
  ------------------------------------------------------------------- */
 
 import type { GeneratedDocument } from "@power-plant/core";
-import { execute } from "@power-plant/core";
+import {
+  defineFormatter,
+  defineInput,
+  defineOutput,
+  execute
+} from "@power-plant/core";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import packageJson from "../package.json";
 import type { Build } from "../src";
@@ -83,6 +88,54 @@ describe("createEffectGenerator", () => {
       }
     });
     expect(output).toHaveBeenCalledOnce();
+  });
+
+  it("accepts an input, output, and formatter that have their own options", async () => {
+    const fileInput = defineInput<any, { source: string }>({
+      input: (options: { source: string }) => ({ greeting: options.source })
+    });
+    const directoryOutput = defineOutput<any, { directory?: string }, string>({
+      output: (_spec, { directory }, documents) =>
+        `${directory}/${Object.keys(documents).join()}`
+    });
+    const formatter = defineFormatter<any, { prefix?: string }>({
+      format: (_spec, { prefix }, documents) =>
+        Object.fromEntries(
+          Object.entries(documents).map(([key, value]) => [prefix + key, value])
+        )
+    });
+    const options = { settings, source: "Hi", directory: "out", prefix: "_" };
+    const inferred = createEffectGenerator({
+      input: fileInput,
+      output: directoryOutput,
+      format: formatter,
+      build
+    });
+    const explicit = createEffectGenerator<Spec, string>({
+      input: fileInput,
+      output: directoryOutput,
+      format: formatter,
+      build(spec, module, Codegen) {
+        expectTypeOf(spec).toEqualTypeOf<Spec>();
+        return build(spec, module, Codegen);
+      }
+    });
+
+    await expect(execute(inferred, options)).resolves.toBe("out/_generated.ts");
+    await expect(execute(explicit, options)).resolves.toBe("out/_generated.ts");
+
+    // @ts-expect-error The input requires `source`.
+    await execute(inferred, { settings, directory: "out" });
+  });
+
+  it("infers the specification from the input when the output accepts any", () => {
+    createEffectGenerator({
+      input,
+      output: defineOutput<any, { directory?: string }>({ output: () => {} }),
+      build(spec) {
+        expectTypeOf(spec).toEqualTypeOf<Spec>();
+      }
+    });
   });
 
   it("writes to generated.ts by default", async () => {

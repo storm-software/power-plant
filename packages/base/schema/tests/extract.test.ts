@@ -2,6 +2,8 @@ import { JsonSchema, Schema } from "effect";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
+import * as z from "zod";
+import * as zm from "zod/mini";
 import {
   bundleReferences,
   extract,
@@ -104,6 +106,46 @@ describe("schema/src/extract.ts", () => {
     expect(extracted.variant).toBe("json-schema");
     expect(extracted.schema).toEqual({ type: "string" });
     expect(extracted.hash.length).toBeGreaterThan(0);
+  });
+
+  describe.each([
+    ["zod", z],
+    ["zod/mini", zm]
+  ])("%s schemas", (_, { array, bigint, custom, number, object, string }) => {
+    it("extracts the input JSON Schema", async () => {
+      const result = await extractSchemaWithSource(
+        object({ name: string(), tags: array(string()) }) as any
+      );
+
+      expect(result.variant).toBe("standard-schema");
+      expect(result.schema).toMatchObject({
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          tags: { type: "array", items: { type: "string" } }
+        },
+        required: ["name", "tags"]
+      });
+      expect(result.schema).not.toHaveProperty("def");
+    });
+
+    it("accepts any value for types that JSON Schema can not express", async () => {
+      const result = await extractSchemaWithSource(
+        object({ id: bigint(), node: custom() }) as any
+      );
+
+      expect(result.schema).toMatchObject({ properties: { id: {}, node: {} } });
+    });
+
+    it("hashes by schema structure", () => {
+      const hash = (schema: unknown) =>
+        extractHash("standard-schema", schema as any);
+
+      expect(hash(object({ a: string() }))).toBe(hash(object({ a: string() })));
+      expect(hash(object({ a: string() }))).not.toBe(
+        hash(object({ a: number() }))
+      );
+    });
   });
 
   describe("effect schemas", () => {

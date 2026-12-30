@@ -121,6 +121,37 @@ export const greeting = "Hello";
 
 `outputFile` defaults to `generated.ts`. `@power-plant/unstorage-output` resolves it from the `outputPath` option, or from the current working directory when `outputPath` is not set. Provide `format` to format the source before it is written.
 
+### Using an input, output, or formatter with its own options
+
+Inputs, outputs, and formatters declare the options they use, and `execute` accepts them together with the options of the generator. Leave out the type arguments of `createEffectGenerator` to have all of them checked:
+
+```ts
+import { execute } from "@power-plant/core";
+import { createEffectGenerator } from "@power-plant/effect";
+import output from "@power-plant/unstorage-output";
+
+const generator = createEffectGenerator({
+  input: { input: () => ({ greeting: "Hello" }) },
+  output,
+  build(spec, module, Codegen) {
+    const name = module.declare("greeting");
+
+    module.define(
+      name,
+      [Codegen.code`export const ${name} = ${Codegen.literal(spec.greeting)}`],
+      []
+    );
+  }
+});
+
+await execute(generator, {
+  outputFile: "greeting.ts",
+  outputPath: "generated"
+});
+```
+
+With only the specification type, as in `createEffectGenerator<Spec>(...)`, TypeScript cannot infer the options of the input, output, and formatters, so the options of `execute` are not checked when they differ from those of the generator.
+
 ### Reading the specification from a file
 
 Without an `input`, the specification is read from the `inputPath` option by `@power-plant/unstorage-input`. This example also uses the default export, which accepts `build` as an option:

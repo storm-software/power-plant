@@ -92,9 +92,38 @@ export type InferExecuteOptions<
 > = (TGeneratorConfig extends LoadReference
   ? InferLoadOptions<TGeneratorConfig> & UserConfig
   : UserConfig) &
-  BaseExtractOptions;
+  BaseExtractOptions & {
+    /**
+     * The path that `@power-plant/unstorage-input` reads the specification from, which is used when the generator does not have an input. Its type is declared by the input.
+     */
+    inputPath?: unknown;
 
-export type ExecuteFunction = <TSpec, TOptions extends object, TReturns = void>(
-  generatorConfig: GeneratorConfig<TSpec, TOptions, TReturns>,
-  options?: InferExecuteOptions<typeof generatorConfig> & TOptions
+    /**
+     * The directory that `@power-plant/unstorage-output` writes to, which is used when the generator does not have an output. Its type is declared by the output.
+     */
+    outputPath?: unknown;
+  };
+
+// TypeScript only infers from an intersection with a single type parameter, so `NoInfer` keeps `TOptions` inferable from the options of a generator that is loaded by name.
+export type ExecuteFunction = <
+  TSpec,
+  TOptions extends object,
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
+>(
+  generatorConfig: GeneratorConfig<
+    TSpec,
+    TOptions,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >,
+  options?: InferExecuteOptions<typeof generatorConfig> &
+    TOptions &
+    NoInfer<TInputOptions> &
+    NoInfer<TOutputOptions> &
+    NoInfer<TFormatterOptions>
 ) => Promise<TReturns>;

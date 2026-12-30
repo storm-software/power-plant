@@ -41,7 +41,8 @@ import { isSetObject } from "@stryke/type-checks/is-set-object";
 import type { FileReferenceInput, FileSystemInterface } from "@stryke/types";
 import {
   extractJsonSchema as extractJsonSchemaZod,
-  isZod3Type
+  isZod3Type,
+  isZod4Type
 } from "@stryke/zod";
 import { toJsonSchema } from "@valibot/to-json-schema";
 import defu from "defu";
@@ -53,6 +54,7 @@ import { createRequire } from "node:module";
 import { isAbsolute, resolve } from "node:path";
 import ts, { DiagnosticCategory } from "typescript";
 import type * as z3 from "zod/v3";
+import { toJSONSchema as convertZod4SchemaToJsonSchema } from "zod/v4/core";
 import { JSON_SCHEMA_TYPES } from "./constants";
 import {
   Cache,
@@ -596,6 +598,9 @@ export function extractHash(
   } else if (isSetObject(unwrappedConfig)) {
     if (isZod3Type(unwrappedConfig)) {
       return murmurhash({ variant, input: unwrappedConfig._def });
+    } else if (isZod4Type(unwrappedConfig)) {
+      // The `~standard` property is the same for every Zod schema, so it can not identify one.
+      return murmurhash({ variant, input: extractJsonSchema(unwrappedConfig) });
     } else if (isType(unwrappedConfig)) {
       return murmurhash({ variant, input: stringifyType(unwrappedConfig) });
     } else if (isStandardJsonSchema(unwrappedConfig)) {
@@ -656,6 +661,14 @@ export function extractJsonSchema(schema: unknown): JsonSchema | undefined {
         target: "draft-2020-12"
       }) as JsonSchema;
     }
+    // Zod Mini schemas have no `~standard.jsonSchema`, and resemble untyped and JSON schemas.
+    if (isZod4Type(schema)) {
+      return convertZod4SchemaToJsonSchema(schema, {
+        target: "draft-2020-12",
+        io: "input",
+        unrepresentable: "any"
+      }) as JsonSchema;
+    }
     if (isUntypedConfigStrict(schema)) {
       return convertUntypedConfigToJsonSchema(schema);
     }
@@ -698,6 +711,8 @@ export function extractResolvedVariant(
   if (isSetObject(input)) {
     if (isZod3Type(input)) {
       return "zod3";
+    } else if (isZod4Type(input)) {
+      return "standard-schema";
     } else if (isType(input)) {
       return "reflection";
     } else if (isUntypedConfigStrict(input) || isUntypedSchemaStrict(input)) {

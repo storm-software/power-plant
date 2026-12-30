@@ -40,8 +40,21 @@ export interface Options {
   outputFile?: string;
 }
 
-export type EffectGeneratorConfig<TSpec, TReturns = void> = Omit<
-  GeneratorConfigObject<TSpec, Options, TReturns>,
+export type EffectGeneratorConfig<
+  TSpec,
+  TReturns = void,
+  TInputOptions extends object = Options,
+  TOutputOptions extends object = Options,
+  TFormatterOptions extends object = Options
+> = Omit<
+  GeneratorConfigObject<
+    TSpec,
+    Options,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >,
   "generator"
 > & {
   /**
@@ -106,12 +119,43 @@ async function generate<TSpec>(
  * @param config - The generator configuration, with a `build` function in place of `generator`.
  * @returns A generator configuration that can be passed to `execute`.
  */
+export function createEffectGenerator<
+  TSpec,
+  TReturns = void,
+  TInputOptions extends object = Options,
+  TOutputOptions extends object = Options,
+  TFormatterOptions extends object = Options
+>(
+  config: EffectGeneratorConfig<
+    TSpec,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >
+): GeneratorConfigObject<
+  TSpec,
+  Options,
+  TReturns,
+  TInputOptions,
+  TOutputOptions,
+  TFormatterOptions
+>;
+/**
+ * Creates a generator with an input, output, or formatter that has its own options.
+ *
+ * @remarks
+ * TypeScript does not infer the option types when only the specification type is provided, as in `createEffectGenerator<Spec>(...)`. The options passed to `execute` are not checked in that case. Omit the type arguments or provide all of them to have the options checked.
+ */
 export function createEffectGenerator<TSpec, TReturns = void>(
-  config: EffectGeneratorConfig<TSpec, TReturns>
-): GeneratorConfigObject<TSpec, Options, TReturns> {
+  config: EffectGeneratorConfig<TSpec, TReturns, any, any, any>
+): GeneratorConfigObject<TSpec, Options, TReturns, any, any, any>;
+export function createEffectGenerator<TSpec, TReturns>(
+  config: EffectGeneratorConfig<TSpec, TReturns, any, any, any>
+): GeneratorConfigObject<TSpec, Options, TReturns, any, any, any> {
   const { build, meta, ...rest } = config;
 
-  return defineGenerator<TSpec, Options, TReturns>({
+  return defineGenerator<TSpec, Options, TReturns, any, any, any>({
     ...rest,
     meta: {
       ...defaultMeta,

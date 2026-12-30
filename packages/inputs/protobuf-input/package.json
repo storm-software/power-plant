@@ -1,0 +1,149 @@
+{
+  "name": "@power-plant/protobuf-input",
+  "version": "0.0.1",
+  "private": false,
+  "description": "A Power Plant input for reading Protocol Buffers definitions from files, Buf modules, and gRPC server reflection.",
+  "keywords": [
+    "protobuf",
+    "protocol-buffers",
+    "protoc",
+    "buf",
+    "grpc",
+    "power-plant-input",
+    "power-plant",
+    "storm-software"
+  ],
+  "homepage": "https://stormsoftware.com",
+  "bugs": {
+    "url": "https://stormsoftware.com/support",
+    "email": "support@stormsoftware.com"
+  },
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/storm-software/power-plant.git",
+    "directory": "packages/inputs/protobuf-input"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/storm-software"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Storm Software",
+    "email": "contact@stormsoftware.com",
+    "url": "https://stormsoftware.com"
+  },
+  "maintainers": [
+    {
+      "name": "Storm Software",
+      "email": "contact@stormsoftware.com",
+      "url": "https://stormsoftware.com"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Storm Software",
+      "email": "contact@stormsoftware.com",
+      "url": "https://stormsoftware.com"
+    }
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "default": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      }
+    },
+    "./compile": {
+      "require": {
+        "types": "./dist/compile.d.cts",
+        "default": "./dist/compile.cjs"
+      },
+      "import": {
+        "types": "./dist/compile.d.mts",
+        "default": "./dist/compile.mjs"
+      },
+      "default": {
+        "types": "./dist/compile.d.mts",
+        "default": "./dist/compile.mjs"
+      }
+    },
+    "./input": {
+      "require": {
+        "types": "./dist/input.d.cts",
+        "default": "./dist/input.cjs"
+      },
+      "import": {
+        "types": "./dist/input.d.mts",
+        "default": "./dist/input.mjs"
+      },
+      "default": {
+        "types": "./dist/input.d.mts",
+        "default": "./dist/input.mjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./reflection": {
+      "require": {
+        "types": "./dist/reflection.d.cts",
+        "default": "./dist/reflection.cjs"
+      },
+      "import": {
+        "types": "./dist/reflection.d.mts",
+        "default": "./dist/reflection.mjs"
+      },
+      "default": {
+        "types": "./dist/reflection.d.mts",
+        "default": "./dist/reflection.mjs"
+      }
+    },
+    "./types": {
+      "require": {
+        "types": "./dist/types.d.cts",
+        "default": "./dist/types.cjs"
+      },
+      "import": {
+        "types": "./dist/types.d.mts",
+        "default": "./dist/types.mjs"
+      },
+      "default": {
+        "types": "./dist/types.d.mts",
+        "default": "./dist/types.mjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "typings": "dist/index.d.mts",
+  "files": ["dist"],
+  "dependencies": {
+    "@bufbuild/buf": "catalog:",
+    "@bufbuild/protobuf": "catalog:",
+    "@connectrpc/connect": "catalog:",
+    "@connectrpc/connect-node": "catalog:",
+    "@lambdalisue/connectrpc-grpcreflect": "catalog:",
+    "@power-plant/core": "workspace:*",
+    "@power-plant/protobuf-schema": "workspace:*",
+    "@stryke/convert": "catalog:",
+    "@stryke/types": "catalog:"
+  },
+  "devDependencies": {
+    "@power-plant/tools-config": "workspace:*",
+    "@powerlines/plugin-tsdown": "catalog:",
+    "@types/node": "catalog:",
+    "powerlines": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

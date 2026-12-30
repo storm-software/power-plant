@@ -21,7 +21,9 @@ import type {
   SchemaConfig
 } from "@power-plant/schema";
 import { mergeMetadata } from "@power-plant/schema";
+import { load } from "@stryke/resolve/load";
 import { isLoadReference } from "@stryke/resolve/type-checks";
+import { getLoadOptions } from "../helpers/load-options";
 import { resolveMeta, resolveMetaDescription } from "../helpers/meta";
 import { isInputConfigObject } from "../helpers/type-checks";
 import type {
@@ -34,7 +36,6 @@ import type {
   SchemaConfigObject,
   SchemaOf
 } from "../types";
-import { load } from "./load";
 import { createSchema } from "./schema";
 
 /**
@@ -90,7 +91,7 @@ export async function createInput<TSpec, TOptions extends object>(
       try {
         resolvedInputSchema = await load<
           SchemaConfig<TSpec> | SchemaConfigObject<TSpec>
-        >(inputSchema, options);
+        >(inputSchema, getLoadOptions(options));
       } catch {
         // The reference can point to a TypeScript type, which has no value to load. `createSchema` extracts it, or reports why it can not be resolved.
       }
@@ -110,7 +111,7 @@ export async function createInput<TSpec, TOptions extends object>(
         | InputFunction<TSpec, TOptions>
         | TSpec
         | InputConfigObject<TSpec, TOptions>
-      >(input, options);
+      >(input, getLoadOptions(options));
 
       if (isInputConfigObject<TSpec, TOptions>(loaded)) {
         resolvedInput = await createInput<TSpec, TOptions>(

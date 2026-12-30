@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package library.v1;
+
+// The shelf a book belongs to.
+enum Genre {
+  GENRE_UNSPECIFIED = 0;
+  GENRE_FICTION = 1;
+  GENRE_HISTORY = 2;
+}

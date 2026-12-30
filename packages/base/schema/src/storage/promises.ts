@@ -45,7 +45,7 @@ import type {
   WriteStreamOptions,
   WriteVResult
 } from "node:fs";
-import { constants as fsConstants, existsSync, Stats } from "node:fs";
+import { existsSync, constants as fsConstants, Stats } from "node:fs";
 import type { FileHandle } from "node:fs/promises";
 import { readFile } from "node:fs/promises";
 import { Readable, Writable } from "node:stream";
@@ -66,7 +66,6 @@ import {
   parentPrefix,
   randomSuffix,
   resolveKey,
-  runSync,
   shouldReadRaw,
   toBuffer
 } from "./helpers";
@@ -795,11 +794,6 @@ export function createStoragePromises(storage: Storage): StorageFileSystemCore {
         path: directory,
         async [Symbol.asyncDispose]() {
           await removePath(directory, { recursive: true, force: true });
-        },
-        [Symbol.dispose]() {
-          runSync(async () =>
-            removePath(directory, { recursive: true, force: true })
-          );
         }
       };
     },

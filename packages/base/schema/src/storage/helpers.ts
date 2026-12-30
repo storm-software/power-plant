@@ -19,7 +19,6 @@
 import { correctPath } from "@stryke/path/correct-path";
 import { Buffer } from "node:buffer";
 import { Stats } from "node:fs";
-import { MessageChannel, receiveMessageOnPort } from "node:worker_threads";
 import type { StorageMeta } from "unstorage";
 
 export type EntryType = "file" | "directory" | "symlink";
@@ -122,33 +121,6 @@ export function createFsError(
     error.path = path;
   }
   return error;
-}
-
-export function runSync<T>(operation: () => Promise<T>): T {
-  const { port1, port2 } = new MessageChannel();
-
-  operation().then(
-    value => {
-      port1.postMessage({ ok: true as const, value });
-    },
-    error => {
-      port1.postMessage({ ok: false as const, error });
-    }
-  );
-
-  const response = receiveMessageOnPort(port2);
-  port1.close();
-  port2.close();
-
-  if (!response) {
-    throw new Error("Storage operation did not complete.");
-  }
-
-  if (!response.message.ok) {
-    throw response.message.error;
-  }
-
-  return response.message.value;
 }
 
 export function toBuffer(

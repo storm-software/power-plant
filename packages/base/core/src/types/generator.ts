@@ -73,10 +73,26 @@ export interface GeneratorResult<
   returns: TReturns;
 }
 
+/**
+ * The configuration of a generator.
+ *
+ * @remarks
+ * The generator, its input, its output, and its formatters each declare the options they use. The input, output, and formatter options default to the generator options, and a caller of `execute` provides all of them in one object.
+ *
+ * @template TSpec - The type of the specification.
+ * @template TOptions - The options used by the generator.
+ * @template TReturns - The type of the value returned by the output.
+ * @template TInputOptions - The options used by the input.
+ * @template TOutputOptions - The options used by the output.
+ * @template TFormatterOptions - The options used by the formatters.
+ */
 export interface GeneratorConfigObject<
   TSpec,
   TOptions extends object,
-  TReturns = void
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
 > {
   /**
    * Optional metadata about the generator, such as a description of the output it produces.
@@ -91,18 +107,23 @@ export interface GeneratorConfigObject<
   /**
    * The input config for the generator specification.
    */
-  input?: InputConfig<TSpec, TOptions>;
+  input?: InputConfig<TSpec, TInputOptions>;
 
   /**
    * The output config that consumes generated output.
    */
-  output?: OutputConfig<TSpec, TOptions, TReturns>;
+  // The output and formatters only consume the specification, so one that accepts `any` must not determine its type.
+  output?: OutputConfig<NoInfer<TSpec>, TOutputOptions, TReturns>;
 
   /**
    * The formatter config(s) applied, in order, to the generated documents before they are passed to the output.
+   *
+   * @remarks
+   * TypeScript does not combine the option types of different formatters by itself. Declare an array of formatters that have different options as `FormatterConfig<any, FirstOptions & SecondOptions>[]`.
    */
   format?:
-    FormatterConfig<TSpec, TOptions> | FormatterConfig<TSpec, TOptions>[];
+    | FormatterConfig<NoInfer<TSpec>, TFormatterOptions>
+    | FormatterConfig<NoInfer<TSpec>, TFormatterOptions>[];
 
   /**
    * The generate implementation, either as a callable function or a file reference.
@@ -110,8 +131,23 @@ export interface GeneratorConfigObject<
   generator: GeneratorFunction<TSpec, TOptions> | LoadReference;
 }
 
-export type GeneratorConfig<TSpec, TOptions extends object, TReturns = void> =
-  LoadReference | GeneratorConfigObject<TSpec, TOptions, TReturns>;
+export type GeneratorConfig<
+  TSpec,
+  TOptions extends object,
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
+> =
+  | LoadReference
+  | GeneratorConfigObject<
+      TSpec,
+      TOptions,
+      TReturns,
+      TInputOptions,
+      TOutputOptions,
+      TFormatterOptions
+    >;
 
 export type InferCreateGeneratorOptions<
   T extends GeneratorConfig<any, any, any>
@@ -121,7 +157,14 @@ export type InferCreateGeneratorOptions<
     {}) &
   BaseExtractOptions;
 
-export interface Generator<TSpec, TOptions extends object, TReturns = void> {
+export interface Generator<
+  TSpec,
+  TOptions extends object,
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
+> {
   /**
    * Optional metadata about the generator, such as a description of the output it produces.
    */
@@ -135,17 +178,17 @@ export interface Generator<TSpec, TOptions extends object, TReturns = void> {
   /**
    * The input of the generator, which can be used to specify where the generator retrieves its input data from. This can be defined as a function that takes the specification and returns a value, or it can be a static value.
    */
-  input: Input<TSpec, TOptions>;
+  input: Input<TSpec, TInputOptions>;
 
   /**
    * The output of the generator, which can be used to specify where the generator sends its output data. This can be defined as a function that takes the specification and returns a value, or it can be a static value.
    */
-  output: Output<TSpec, TOptions, TReturns>;
+  output: Output<TSpec, TOutputOptions, TReturns>;
 
   /**
    * The formatters applied, in order, to the generated documents before they are passed to the output.
    */
-  formatters: Formatter<TSpec, TOptions>[];
+  formatters: Formatter<TSpec, TFormatterOptions>[];
 
   /**
    * The generator function that executes the generator logic, taking in options and producing output based on the input and output definitions.
@@ -157,7 +200,11 @@ export interface Generator<TSpec, TOptions extends object, TReturns = void> {
    * @returns A promise that resolves to the result of the generator execution, which includes the generated output and any additional metadata.
    */
   generator: (
-    options: TOptions & UserConfig
+    options: TOptions &
+      TInputOptions &
+      TOutputOptions &
+      TFormatterOptions &
+      UserConfig
   ) => Promise<GeneratorResult<TSpec, TOptions, TReturns>>;
 }
 

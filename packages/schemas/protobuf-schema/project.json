@@ -1,0 +1,15 @@
+{
+  "name": "protobuf-schema",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/schemas/protobuf-schema/src",
+  "targets": {
+    "nx-release-publish": {
+      "executor": "@storm-software/workspace-tools:npm-publish",
+      "dependsOn": [
+        "build",
+        "^nx-release-publish"
+      ]
+    }
+  }
+}

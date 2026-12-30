@@ -11,5 +11,6 @@
 
   packages = with pkgs; [
     capnproto
+    protobuf
   ];
 }

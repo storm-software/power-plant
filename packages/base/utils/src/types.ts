@@ -30,8 +30,15 @@ export type InferGeneratorSpec<T extends AnyGeneratorConfig> =
   T extends GeneratorConfigObject<infer TSpec, any, any> ? TSpec : unknown;
 
 export type InferGeneratorOptions<T extends AnyGeneratorConfig> =
-  T extends GeneratorConfigObject<any, infer TOptions, any>
-    ? TOptions
+  T extends GeneratorConfigObject<
+    any,
+    infer TOptions,
+    any,
+    infer TInputOptions,
+    infer TOutputOptions,
+    infer TFormatterOptions
+  >
+    ? TOptions & TInputOptions & TOutputOptions & TFormatterOptions
     : // eslint-disable-next-line ts/no-empty-object-type
       {};
 

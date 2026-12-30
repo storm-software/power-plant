@@ -50,7 +50,7 @@ beforeAll(async () => {
     writeFile(join(cwd, "value.ts"), 'export const from: string = "ts";'),
     writeFile(
       join(cwd, "spec.ts"),
-      'import { from } from "./value.ts";\nexport default { from };\nexport const named = { from: "named" };'
+      'import { from } from "./value";\nexport default { from };\nexport const named = { from: "named" };'
     )
   ]);
 });
@@ -89,8 +89,12 @@ describe("input", () => {
   });
 
   it("reads remote URLs", async () => {
-    const server = createServer((_, response) => {
-      response.end('{"from":"http"}');
+    const server = createServer((request, response) => {
+      response.end(
+        request.url === "/spec.ts"
+          ? 'export const named = { from: "script" as string };'
+          : '{"from":"http"}'
+      );
     });
     await new Promise<void>(resolve => {
       server.listen(0, "127.0.0.1", resolve);
@@ -102,6 +106,10 @@ describe("input", () => {
       for (const inputPath of [url, new URL(url)]) {
         await expect(read({ inputPath })).resolves.toEqual({ from: "http" });
       }
+
+      await expect(
+        read({ inputPath: new URL("/spec.ts#named", url).href })
+      ).resolves.toEqual({ from: "script" });
     } finally {
       server.close();
     }
@@ -113,8 +121,9 @@ describe("input", () => {
     await storage.setItem("nested/spec.yaml", "from: storage");
     await storage.setItem(
       "spec.ts",
-      'export default { from: "storage" as string };'
+      'import { from } from "./value";\nexport default { from };'
     );
+    await storage.setItem("value.ts", 'export const from: string = "storage";');
 
     for (const inputPath of ["./spec.json", "nested/spec.yaml", "spec.ts"]) {
       await expect(read({ inputPath, [option]: storage })).resolves.toEqual({

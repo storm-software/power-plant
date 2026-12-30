@@ -17,11 +17,12 @@
  ------------------------------------------------------------------- */
 
 import type { SchemaConfig } from "@power-plant/schema";
-import { mapStorageToFileSystem } from "@power-plant/schema/storage";
 import { toArray } from "@stryke/convert/to-array";
+import { load } from "@stryke/resolve/load";
 import { isFunction } from "@stryke/type-checks/is-function";
 import type { UserConfig } from "vite";
 import { callAsyncExecutionContext } from "../context";
+import { getLoadOptions } from "../helpers/load-options";
 import { isGeneratorConfigObject } from "../helpers/type-checks";
 import type {
   Generator,
@@ -35,7 +36,6 @@ import type {
 import { createExecutionContext } from "./context";
 import { createFormatter } from "./formatter";
 import { createInput } from "./input";
-import { load } from "./load";
 import { createOutput } from "./output";
 import {
   assertGeneratorConfigSchemasDoNotContradict,
@@ -50,6 +50,10 @@ import {
  *
  * @template TSpec - The type of the specification that the generator will produce.
  * @template TOptions - The type of the options that will be passed to the generator during generation.
+ * @template TReturns - The type of the returns that the generator will produce.
+ * @template TInputOptions - The type of the options used by the input. Defaults to the options of the generator.
+ * @template TOutputOptions - The type of the options used by the output. Defaults to the options of the generator.
+ * @template TFormatterOptions - The type of the options used by the formatters. Defaults to the options of the generator.
  * @param config - The generator configuration containing schema, input, output, and optional meta information.
  * @param options - Optional extraction options for schema, input, and output.
  * @returns A promise that resolves to a fully constructed generator.
@@ -57,24 +61,62 @@ import {
 export async function createGenerator<
   TSpec,
   TOptions extends object,
-  TReturns = void
+  TReturns = void,
+  TInputOptions extends object = TOptions,
+  TOutputOptions extends object = TOptions,
+  TFormatterOptions extends object = TOptions
 >(
   executionId: string,
   sessionContext: SessionContext,
-  config: GeneratorConfig<TSpec, TOptions, TReturns>,
+  config: GeneratorConfig<
+    TSpec,
+    TOptions,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >,
   options: InferCreateGeneratorOptions<typeof config> = {}
-): Promise<Generator<TSpec, TOptions, TReturns>> {
-  let configObject!: GeneratorConfigObject<TSpec, TOptions, TReturns>;
-  if (isGeneratorConfigObject<TSpec, TOptions, TReturns>(config)) {
+): Promise<
+  Generator<
+    TSpec,
+    TOptions,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >
+> {
+  let configObject!: GeneratorConfigObject<
+    TSpec,
+    TOptions,
+    TReturns,
+    TInputOptions,
+    TOutputOptions,
+    TFormatterOptions
+  >;
+  if (
+    isGeneratorConfigObject<
+      TSpec,
+      TOptions,
+      TReturns,
+      TInputOptions,
+      TOutputOptions,
+      TFormatterOptions
+    >(config)
+  ) {
     configObject = config;
   } else {
-    configObject = await load<GeneratorConfigObject<TSpec, TOptions, TReturns>>(
-      config,
-      {
-        fs: mapStorageToFileSystem(sessionContext.storage),
-        ...options
-      }
-    );
+    configObject = await load<
+      GeneratorConfigObject<
+        TSpec,
+        TOptions,
+        TReturns,
+        TInputOptions,
+        TOutputOptions,
+        TFormatterOptions
+      >
+    >(config, getLoadOptions(options));
   }
 
   // Default to unconstrained JsonSchemaAny (`{}`) when no schema is provided.
@@ -92,7 +134,7 @@ export async function createGenerator<
   if (!inputConfig) {
     if ((options as { inputPath: any }).inputPath) {
       // Loaded here because `createInput` treats a string that can not be loaded as the specification.
-      inputConfig = await load<InputConfigObject<TSpec, TOptions>>(
+      inputConfig = await load<InputConfigObject<TSpec, TInputOptions>>(
         "@power-plant/unstorage-input",
         { cwd: sessionContext.cwd }
       );
@@ -109,39 +151,46 @@ export async function createGenerator<
   }
 
   const [input, output, ...formatters] = await Promise.all([
-    createInput<TSpec, TOptions>(schema, inputConfig, {
+    createInput<TSpec, TInputOptions>(schema, inputConfig, {
       storage: sessionContext.storage,
       ...options
     }),
-    createOutput<TSpec, TOptions, TReturns>(schema, outputConfig, {
+    createOutput<TSpec, TOutputOptions, TReturns>(schema, outputConfig, {
       storage: sessionContext.storage,
       ...options
     }),
     ...toArray(configObject.format ?? []).map(async formatterConfig =>
-      createFormatter<TSpec, TOptions>(formatterConfig, {
+      createFormatter<TSpec, TFormatterOptions>(formatterConfig, {
         storage: sessionContext.storage,
         ...options
       })
     )
   ]);
 
-  assertGeneratorConfigSchemasDoNotContradict(schema, input, output);
+  assertGeneratorConfigSchemasDoNotContradict<
+    TSpec,
+    TOptions & TInputOptions & TOutputOptions & TFormatterOptions,
+    TReturns
+  >(schema, input, output);
 
-  const generator = async (options: TOptions & UserConfig) => {
-    const context = await createExecutionContext<TSpec, TOptions, TReturns>(
-      executionId,
-      sessionContext,
-      options,
-      schema,
-      input,
-      output
-    );
+  const generator = async (
+    options: TOptions &
+      TInputOptions &
+      TOutputOptions &
+      TFormatterOptions &
+      UserConfig
+  ) => {
+    const context = await createExecutionContext<
+      TSpec,
+      TOptions & TInputOptions & TOutputOptions & TFormatterOptions,
+      TReturns
+    >(executionId, sessionContext, options, schema, input, output);
 
     return callAsyncExecutionContext(context, async () => {
       const spec = isFunction(input.input)
         ? await (
             input.input as unknown as (
-              options: TOptions
+              options: TInputOptions
             ) => TSpec | Promise<TSpec>
           )({ storage: context.storage, ...options })
         : input.input;
@@ -154,7 +203,7 @@ export async function createGenerator<
       } else {
         generatorFn = await load<GeneratorFunction<TSpec, TOptions>>(
           configObject.generator,
-          { storage: context.storage, ...options }
+          getLoadOptions(options)
         );
       }
 

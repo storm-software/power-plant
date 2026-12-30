@@ -76,6 +76,10 @@ beforeAll(async () => {
     `export interface User { fromType: string }
      export const user = { type: "object", properties: { fromValue: { type: "string" } } };`
   );
+  await writeFile(
+    join(cwd, "generator.ts"),
+    "export default (): object => ({});"
+  );
   await writePackage(
     "@fixture/generator",
     `export default {
@@ -103,6 +107,19 @@ describe("loading packages by name", () => {
     ).resolves.toEqual(expected);
   });
 
+  it("loads local scripts when generator options are provided", async () => {
+    await expect(
+      execute<any, any, any>(
+        {
+          input: { input: () => ({}) },
+          generator: "./generator.ts",
+          output: "./output.ts" as any
+        },
+        { cwd, settings, outputPath: "generated", outputFile: "a.ts" } as any
+      )
+    ).resolves.toBe("local");
+  });
+
   it("loads formatters", async () => {
     await expect(
       execute(
@@ -125,7 +142,7 @@ describe("loading packages by name", () => {
 
   it.each([
     ["output", { output: "@fixture/missing" }, "@fixture/missing"],
-    ["export", { output: "@fixture/output#missing" }, '"missing" export'],
+    ["export", { output: "@fixture/output#missing" }, 'export "missing"'],
     ["file", { output: "./missing.ts" }, "./missing.ts"],
     ["formatter", { output, format: "@fixture/missing" }, "@fixture/missing"]
   ])("reports a missing %s", async (_, config, message) => {
